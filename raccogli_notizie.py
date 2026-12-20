@@ -43,11 +43,25 @@ ORA = datetime.now(timezone.utc)
 PUBBLICATE = DATI / "pubblicate.csv"
 MAX_GIORNI = 120
 ULTIMO_ERRORE = ""
-# Proxy di base (proxy_it.py, uguale nelle altre repo): ogni pagina https si legge prima tramite un proxy pubblico
-# italiano; la lettura diretta si usa solo se nessun proxy risponde. Un rifiuto esplicito del sito (403, 202,
+# Proxy (proxy_it.py, uguale nelle altre repo): solo le pagine https dei siti di DOMINI_PROXY si leggono prima
+# tramite un proxy pubblico italiano (la lettura diretta si usa solo se nessun proxy risponde); tutti gli altri siti
+# si leggono direttamente. Un rifiuto esplicito del sito (403, 202,
 # 429...) non si aggira cambiando proxy né leggendo direttamente: un sito che rifiuta le letture automatiche resta
 # escluso. Solo indirizzi https, con verifica del certificato: il proxy fa da tunnel cifrato e non può leggere né
 # cambiare le pagine.
+DOMINI_PROXY = ("anci.it", "vigilfuoco.it", "gse.it", "organismo-am.it", "consiglionazionaleforense.it", "senato.it",
+                "echa.europa.eu", "consilium.europa.eu", "ingegneri.info", "geometra.info", "notariato.it",
+                "cassageometri.it")
+
+
+def usa_proxy(url: str) -> bool:
+    """Vero se l'indirizzo è https ed è di uno dei siti di DOMINI_PROXY (o di un loro sottodominio)."""
+    if not url.startswith("https://"):
+        return False
+    host = (urlparse(url).hostname or "").lower()
+    return any(host == d or host.endswith("." + d) for d in DOMINI_PROXY)
+
+
 CAMPI = ["id", "data", "trovata", "fonte", "tipo_fonte", "ambito", "titolo", "sommario", "link", "macro",
          "specializzazioni", "duplicato_di", "gia_pubblicata"]
 PAROLE_VUOTE = set("""il lo la i gli le un uno una di a da in con su per tra fra e o ed che del dello della dei degli delle
@@ -57,11 +71,13 @@ al allo alla ai agli alle dal dallo dalla dai dagli dalle nel nello nella nei ne
 
 def get(url: str) -> requests.Response | None:
     """Pagina con risposta 200, altrimenti None; il motivo resta in ULTIMO_ERRORE.
-    Le pagine https passano prima dal proxy di base; se nessun proxy risponde si legge direttamente.
+    Le pagine https dei siti di DOMINI_PROXY passano prima dal proxy; se nessun proxy risponde si legge
+    direttamente. Gli altri siti si leggono direttamente.
     403, 404, 410, 429 e 202 (di solito un controllo anti-bot) non si ritentano; un timeout si ritenta una volta."""
     global ULTIMO_ERRORE
+    proxy = usa_proxy(url)
     try:
-        r = proxy_it.get(S, url, timeout=(8, 30))
+        r = proxy_it.get(S, url, timeout=(8, 30)) if proxy else None
     except requests.exceptions.SSLError:
         # il certificato non valido è del sito, non del proxy
         ULTIMO_ERRORE = f"certificato https non valido per {url}"
@@ -74,7 +90,7 @@ def get(url: str) -> requests.Response | None:
         ULTIMO_ERRORE = f"risposta {r.status_code} da {url} (tramite proxy)"
         print(f"  {ULTIMO_ERRORE}")
         return None  # il sito ha risposto: un rifiuto non si aggira cambiando proxy
-    if url.startswith("https://"):
+    if proxy:
         print("  nessun proxy ha risposto: lettura diretta")
     timeout = 0
     for n in range(3):
