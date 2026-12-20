@@ -1,5 +1,5 @@
 {
- "_nota": "Fonti delle novità. 'ufficiale': enti pubblici; si salvano titolo, data, link e breve sommario del feed. 'rivista': riviste di settore; si salvano solo titolo, data, fonte e link, e solo dal feed RSS. 'macro_predefinite': macro-categorie da dare sempre alle novità della fonte. 'attiva': false per spegnere una fonte. Prima di ogni lettura lo script controlla il robots.txt del sito. 'associazione': associazioni di categoria; si salvano solo titolo, data e link ('solo_titoli'). Non si usano come fonte le notizie dei portali immobiliari concorrenti. 'ambito': IT per le fonti italiane, UE per le istituzioni dell'Unione europea, che valgono in tutti i Paesi dell'UE.",
+ "_nota": "Fonti delle novità. 'ufficiale': enti pubblici; si salvano titolo, data, link e breve sommario del feed. 'rivista': riviste di settore; si salvano solo titolo, data, fonte e link, e solo dal feed RSS. 'macro_predefinite': macro-categorie da dare sempre alle novità della fonte. 'attiva': false per spegnere una fonte. 'associazione': associazioni di categoria; si salvano solo titolo, data e link ('solo_titoli'). Non si usano come fonte le notizie dei portali immobiliari concorrenti. 'ambito': IT per le fonti italiane, UE per le istituzioni dell'Unione europea, che valgono in tutti i Paesi dell'UE. 'feed': indirizzo del feed RSS, letto per primo (senza passare dalla home). 'filtro_link': espressione regolare che i link delle notizie di una pagina devono rispettare. 'solo_con_categoria': true per le fonti generaliste, di cui si tengono solo le novità a cui le parole chiave assegnano una categoria.",
  "fonti": {
   "modifiche_norme": {
    "nome": "norme-portale, leggi modificate",
@@ -33,7 +33,8 @@
    "macro_predefinite": [
     "Impianti"
    ],
-   "ambito": "IT"
+   "ambito": "IT",
+   "filtro_link": "vi-segnaliamo/"
   },
   "gse": {
    "nome": "GSE",
@@ -60,7 +61,8 @@
    "url": "https://www.mimit.gov.it/it/notizie-stampa",
    "tipo": "ufficiale",
    "macro_predefinite": [],
-   "ambito": "IT"
+   "ambito": "IT",
+   "solo_con_categoria": true
   },
   "mase": {
    "nome": "Ministero dell'Ambiente e della Sicurezza Energetica",
@@ -69,7 +71,8 @@
    "macro_predefinite": [],
    "attiva": true,
    "nota": "robots.txt non permette la lettura automatica",
-   "ambito": "IT"
+   "ambito": "IT",
+   "solo_con_categoria": true
   },
   "mit": {
    "nome": "Ministero delle Infrastrutture e dei Trasporti",
@@ -94,7 +97,8 @@
    "url": "https://www.inail.it/portale/it/inail-comunica/news.html",
    "tipo": "ufficiale",
    "macro_predefinite": [],
-   "ambito": "IT"
+   "ambito": "IT",
+   "solo_con_categoria": true
   },
   "ispettorato": {
    "nome": "Ispettorato Nazionale del Lavoro",
@@ -121,7 +125,8 @@
    "url": "https://www.isprambiente.gov.it/it/news",
    "tipo": "ufficiale",
    "macro_predefinite": [],
-   "ambito": "IT"
+   "ambito": "IT",
+   "solo_con_categoria": true
   },
   "vigili_fuoco": {
    "nome": "Vigili del Fuoco",
@@ -231,14 +236,16 @@
    "url": "https://www.edilportale.com/",
    "tipo": "rivista",
    "macro_predefinite": [],
-   "ambito": "IT"
+   "ambito": "IT",
+   "feed": "https://www.edilportale.com/rss.xml"
   },
   "ingenio": {
    "nome": "Ingenio",
    "url": "https://www.ingenio-web.it/",
    "tipo": "rivista",
    "macro_predefinite": [],
-   "ambito": "IT"
+   "ambito": "IT",
+   "feed": "https://www.ingenio-web.it/feed.xml"
   },
   "lavori_pubblici": {
    "nome": "LavoriPubblici.it",
@@ -309,7 +316,8 @@
    "macro_predefinite": [
     "Cura della casa"
    ],
-   "ambito": "IT"
+   "ambito": "IT",
+   "solo_con_categoria": true
   },
   "salute": {
    "nome": "Ministero della Salute, notizie",
@@ -327,7 +335,8 @@
    "url": "https://www.regioni.it/",
    "tipo": "ufficiale",
    "macro_predefinite": [],
-   "ambito": "IT"
+   "ambito": "IT",
+   "solo_con_categoria": true
   },
   "ance": {
    "nome": "ANCE, costruttori edili",
@@ -487,7 +496,8 @@
    "url": "https://www.monitorimmobiliare.it/",
    "tipo": "rivista",
    "macro_predefinite": [],
-   "ambito": "IT"
+   "ambito": "IT",
+   "solo_con_categoria": true
   },
   "quotidiano_immobiliare": {
    "nome": "Il Quotidiano Immobiliare",
@@ -503,7 +513,8 @@
    "url": "https://www.requadro.com/",
    "tipo": "rivista",
    "macro_predefinite": [],
-   "ambito": "IT"
+   "ambito": "IT",
+   "solo_con_categoria": true
   },
   "condominioweb": {
    "nome": "Condominioweb",
@@ -530,7 +541,8 @@
    "url": "https://www.europarl.europa.eu/rss/doc/top-stories/it.xml",
    "tipo": "ufficiale",
    "ambito": "UE",
-   "macro_predefinite": []
+   "macro_predefinite": [],
+   "solo_con_categoria": true
   },
   "ue_consiglio": {
    "nome": "Consiglio dell'UE, comunicati",
@@ -546,7 +558,8 @@
    "url": "https://environment.ec.europa.eu/news_en",
    "tipo": "ufficiale",
    "ambito": "UE",
-   "macro_predefinite": []
+   "macro_predefinite": [],
+   "solo_con_categoria": true
   },
   "ue_mercato_interno": {
    "nome": "Commissione europea, mercato interno e prodotti da costruzione",
@@ -565,21 +578,24 @@
    "macro_predefinite": [
     "Edilizia e finiture",
     "Impianti"
-   ]
+   ],
+   "filtro_link": "news-and-events/news/[^/]+$|/node/\\d+$"
   },
   "ue_jrc": {
    "nome": "Centro comune di ricerca (JRC)",
    "url": "https://joint-research-centre.ec.europa.eu/jrc-news-and-updates_en",
    "tipo": "ufficiale",
    "ambito": "UE",
-   "macro_predefinite": []
+   "macro_predefinite": [],
+   "solo_con_categoria": true
   },
   "ue_eea": {
    "nome": "Agenzia europea dell'ambiente",
    "url": "https://www.eea.europa.eu/en/newsroom/news",
    "tipo": "ufficiale",
    "ambito": "UE",
-   "macro_predefinite": []
+   "macro_predefinite": [],
+   "solo_con_categoria": true
   },
   "ue_osha": {
    "nome": "EU-OSHA, sicurezza sul lavoro",

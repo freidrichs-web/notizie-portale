@@ -17,12 +17,25 @@
    "bonus casa",
    "bonus ristrutturazioni",
    "renovation",
-   "building stock"
+   "building stock",
+   "condono",
+   "pratiche edilizie",
+   "pratica edilizia",
+   "carico urbanistico",
+   "cambio d'uso",
+   "cambio di destinazione d'uso",
+   "abusi edilizi",
+   "abuso edilizio",
+   "difformità",
+   "riqualificazion",
+   "rigenerazione urbana",
+   "retrofit"
   ],
   "Cappotto e isolamento": [
    "cappotto",
    "isolamento termico",
-   "coibentaz"
+   "coibentaz",
+   "isolant"
   ],
   "Imbianchini": [
    "tinteggiatur",
@@ -72,7 +85,9 @@
   "Case prefabbricate e in legno": [
    "prefabbricat",
    "case in legno",
-   "edifici in legno"
+   "edifici in legno",
+   "costruzioni a secco",
+   "timber"
   ],
   "Deumidificazione e muffa": [
    "umidità",
@@ -111,7 +126,37 @@
    "construction products",
    "construction sector",
    "workers' safety",
-   "occupational safety"
+   "occupational safety",
+   "appalt",
+   "codice dei contratti",
+   "lavori pubblici",
+   "project financing",
+   "stazione appaltante",
+   "stazioni appaltanti",
+   "edilizia pubblica",
+   "edilizia sociale",
+   "edilizia residenziale",
+   "case popolari",
+   "alloggi pubblici",
+   "piano casa",
+   "urbanistic",
+   "governo del territorio",
+   "materiali da costruzione",
+   "construction",
+   "building",
+   "edifici",
+   "edificio",
+   "antincendio",
+   "prevenzione incendi",
+   "protezione al fuoco",
+   "calcestruzz",
+   "cemento",
+   "costruire",
+   "costruzioni",
+   "cubatura",
+   "edilizi",
+   "ceramic",
+   "radon"
   ]
  },
  "Impianti": {
@@ -152,7 +197,11 @@
    "heat pump",
    "fluorinated gas",
    "boiler",
-   "heating and cooling"
+   "heating and cooling",
+   "geotermi",
+   "teleriscaldamento",
+   "riscaldament",
+   "district heating"
   ],
   "Allarmi e domotica": [
    "allarm",
@@ -216,7 +265,13 @@
    "epbd",
    "energy performance of buildings",
    "energy efficiency",
-   "renovation wave"
+   "renovation wave",
+   "bollett",
+   "prezzi dell'energia",
+   "energy prices",
+   "energy poverty",
+   "povertà energetica",
+   "transizione energetica"
   ]
  },
  "Infissi e legno": {
@@ -349,7 +404,12 @@
    "geolog",
    "relazione geologica",
    "frane",
-   "rischio idrogeologico"
+   "rischio idrogeologico",
+   "dissesto",
+   "alluvion",
+   "consumo di suolo",
+   "soil health",
+   "land take"
   ],
   "Ingegneri strutturisti": [
    "ingegner",
@@ -368,6 +428,16 @@
    "coordinatori della sicurezza",
    "psc",
    "pos "
+  ],
+  "_Professioni tecniche": [
+   "bim",
+   "progettist",
+   "progettazione",
+   "direzione lavori",
+   "equo compenso",
+   "criteri ambientali minimi",
+   "relazione cam",
+   "professionisti tecnici"
   ]
  },
  "Consulenza e servizi": {
@@ -444,6 +514,24 @@
    "cessione del credito",
    "sconto in fattura",
    "conto termico"
+  ],
+  "_Mercato immobiliare": [
+   "immobiliar",
+   "real estate",
+   "compravendite",
+   "prezzi delle case",
+   "mercato della casa",
+   "housing",
+   "abitativ",
+   "affordable housing",
+   "alloggi",
+   "sfratti",
+   "affitti",
+   "canoni di locazione",
+   "residential",
+   "case a prezzi",
+   "cohousing",
+   "fabbisogno abitativo"
   ]
  }
 }

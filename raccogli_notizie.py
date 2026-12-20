@@ -4,7 +4,10 @@ le novità con data, fonte, titolo, link e categorie (macro-categorie e speciali
 Regole:
 - delle fonti ufficiali salva titolo, data, link e il breve sommario del feed, quando c'è;
 - delle riviste (tipo "rivista") salva solo titolo, data, fonte e link, e solo se hanno un feed RSS: mai il testo;
-- non scarica gli articoli: il testo si legge sulla fonte.
+- non scarica gli articoli: il testo si legge sulla fonte;
+- tiene solo le novità degli ultimi MAX_GIORNI giorni (quelle senza data restano);
+- le fonti con "solo_con_categoria" tengono solo le novità che le parole chiave assegnano a una categoria;
+- a ogni giro ricalcola le categorie di tutte le righe e completa le date mancanti, se la fonte ora le mostra.
 
 Uso: python raccogli_notizie.py [chiave ...]   (vuoto = tutte le fonti attive)"""
 
@@ -16,7 +19,7 @@ import json
 import re
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
@@ -34,6 +37,8 @@ S = requests.Session()
 S.headers.update({"User-Agent": UA, "Accept-Language": "it-IT,it;q=0.9"})
 ORA = datetime.now(timezone.utc)
 PUBBLICATE = DATI / "pubblicate.csv"
+MAX_GIORNI = 120
+ULTIMO_ERRORE = ""
 CAMPI = ["id", "data", "trovata", "fonte", "tipo_fonte", "ambito", "titolo", "sommario", "link", "macro",
          "specializzazioni", "duplicato_di", "gia_pubblicata"]
 PAROLE_VUOTE = set("""il lo la i gli le un uno una di a da in con su per tra fra e o ed che del dello della dei degli delle
@@ -42,16 +47,29 @@ al allo alla ai agli alle dal dallo dalla dai dagli dalle nel nello nella nei ne
 
 
 def get(url: str) -> requests.Response | None:
+    """Pagina con risposta 200, altrimenti None; il motivo resta in ULTIMO_ERRORE.
+    403, 404, 410, 429 e 202 (di solito un controllo anti-bot) non si ritentano; un timeout si ritenta una volta."""
+    global ULTIMO_ERRORE
+    timeout = 0
     for n in range(3):
         try:
-            r = S.get(url, timeout=60)
+            r = S.get(url, timeout=45)
             if r.status_code == 200:
+                ULTIMO_ERRORE = ""
                 return r
-            print(f"  risposta {r.status_code} da {url}")
-            if r.status_code in (403, 404, 410, 429):
+            ULTIMO_ERRORE = f"risposta {r.status_code} da {url}"
+            print(f"  {ULTIMO_ERRORE}")
+            if r.status_code in (202, 403, 404, 410, 429):
+                return None
+        except requests.Timeout:
+            ULTIMO_ERRORE = f"timeout da {url}"
+            print(f"  {ULTIMO_ERRORE}")
+            timeout += 1
+            if timeout >= 2:
                 return None
         except requests.RequestException as e:
-            print(f"  errore {str(e)[:100]}")
+            ULTIMO_ERRORE = f"errore {str(e)[:150]}"
+            print(f"  {ULTIMO_ERRORE}")
         time.sleep(5 * (n + 1))
     return None
 
@@ -61,21 +79,59 @@ def pulisci(t: str | None) -> str:
     return " ".join(t.split())
 
 
+MESI = {}
+for _i, _nomi in enumerate([("gennaio", "january", "gen", "jan"), ("febbraio", "february", "feb"),
+                            ("marzo", "march", "mar"), ("aprile", "april", "apr"), ("maggio", "may", "mag"),
+                            ("giugno", "june", "giu", "jun"), ("luglio", "july", "lug", "jul"),
+                            ("agosto", "august", "ago", "aug"), ("settembre", "september", "set", "sep", "sept"),
+                            ("ottobre", "october", "ott", "oct"), ("novembre", "november", "nov"),
+                            ("dicembre", "december", "dic", "dec")], 1):
+    for _n in _nomi:
+        MESI[_n] = _i
+_MESE = "|".join(sorted(MESI, key=len, reverse=True))
+RE_GMA = re.compile(rf"(?<!\d)(\d{{1,2}})(?:°|º)?\s+({_MESE})\.?,?\s+(\d{{4}})(?!\d)", re.I)
+RE_MGA = re.compile(rf"(?<![a-z])({_MESE})\.?\s+(\d{{1,2}}),?\s+(\d{{4}})(?!\d)", re.I)
+
+
+def _valida(a: int, m: int, g: int) -> str:
+    try:
+        d = datetime(a, m, g, tzinfo=timezone.utc)
+    except ValueError:
+        return ""
+    if d.year < 2000 or (d - ORA).days > 1:
+        return ""
+    return d.date().isoformat()
+
+
 def data_iso(t: str | None) -> str:
+    """Prima data riconosciuta nel testo: RFC 822, ISO, gg/mm/aaaa, '15 dicembre 2026', 'December 15, 2026'."""
     if not t:
         return ""
-    t = t.strip()
+    t = " ".join(t.split())
     try:
-        return parsedate_to_datetime(t).date().isoformat()
+        d = parsedate_to_datetime(t)
+        return _valida(d.year, d.month, d.day)
     except (TypeError, ValueError, IndexError):
         pass
-    m = re.search(r"(\d{4})-(\d{2})-(\d{2})", t)
-    if m:
-        return m.group(0)
-    m = re.search(r"(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})", t)
-    if m:
-        return f"{m.group(3)}-{int(m.group(2)):02d}-{int(m.group(1)):02d}"
+    trovate = []
+    for m in re.finditer(r"(?<!\d)(\d{4})-(\d{2})-(\d{2})(?!\d)", t):
+        trovate.append((m.start(), int(m.group(1)), int(m.group(2)), int(m.group(3))))
+    for m in re.finditer(r"(?<!\d)(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})(?!\d)", t):
+        trovate.append((m.start(), int(m.group(3)), int(m.group(2)), int(m.group(1))))
+    for m in RE_GMA.finditer(t):
+        trovate.append((m.start(), int(m.group(3)), MESI[m.group(2).lower()], int(m.group(1))))
+    for m in RE_MGA.finditer(t):
+        trovate.append((m.start(), int(m.group(3)), MESI[m.group(1).lower()], int(m.group(2))))
+    for _, a, me, g in sorted(trovate):
+        d = _valida(a, me, g)
+        if d:
+            return d
     return ""
+
+
+def data_da_link(url: str) -> str:
+    m = re.search(r"/(20\d{2})[/-](\d{1,2})[/-](\d{1,2})(?:/|$|-)", url)
+    return _valida(int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else ""
 
 
 def leggi_feed(xml: bytes, base: str) -> list[dict] | None:
@@ -123,6 +179,46 @@ def trova_feed(html: bytes, base: str) -> str | None:
     return None
 
 
+def _testo_fuori(el, a) -> str:
+    """Testo di el senza quello del link a (così una data nel titolo non conta come data della notizia)."""
+    parti = []
+    def giro(x):
+        if x is a:
+            if a.tail:
+                parti.append(a.tail)
+            return
+        if isinstance(x.tag, str):
+            if x.text:
+                parti.append(x.text)
+            for c in x:
+                giro(c)
+        if x is not el and x.tail:
+            parti.append(x.tail)
+    giro(el)
+    return " ".join(parti)
+
+
+def data_vicino(a, link: str, titolo_ok) -> str:
+    """Data della notizia: si sale dal link finché il blocco contiene solo questa notizia, cercando
+    prima <time datetime>, poi una data scritta; se non c'è, la data nel link."""
+    p = a
+    for _ in range(5):
+        p = p.getparent()
+        if p is None:
+            break
+        altri = {x.get("href") for x in p.iter("a") if x.get("href") and titolo_ok(x)}
+        if len(altri) > 1:
+            break
+        for t in p.iter("time"):
+            d = data_iso(t.get("datetime") or "") or data_iso("".join(t.itertext()))
+            if d:
+                return d
+        d = data_iso(_testo_fuori(p, a))
+        if d:
+            return d
+    return data_da_link(link)
+
+
 def leggi_pagina(html: bytes, base: str, filtro: str | None) -> list[dict]:
     """Elenco delle notizie da una pagina HTML: i link del contenuto principale con un titolo vero."""
     root = etree.fromstring(html, etree.HTMLParser(recover=True))
@@ -131,22 +227,31 @@ def leggi_pagina(html: bytes, base: str, filtro: str | None) -> list[dict]:
     for el in root.xpath("//nav|//header|//footer|//script|//style|//aside"):
         el.getparent().remove(el)
     host = urlparse(base).netloc
+
+    def titolo_ok(a) -> bool:
+        href = a.get("href") or ""
+        n = len(pulisci("".join(a.itertext())))
+        if not 35 <= n <= 300 or href.startswith(("#", "mailto:", "javascript:")):
+            return False
+        return not filtro or bool(re.search(filtro, urljoin(base, href)))
+
     out, visti = [], set()
     for a in root.iter("a"):
         href = a.get("href") or ""
         titolo = pulisci("".join(a.itertext()))
-        if len(titolo) < 35 or len(titolo) > 300 or href.startswith(("#", "mailto:", "javascript:")):
+        if not titolo_ok(a):
             continue
         url = urljoin(base, href)
         if urlparse(url).netloc != host or url.rstrip("/") == base.rstrip("/"):
             continue
-        if filtro and not re.search(filtro, url):
-            continue
         if url in visti:
             continue
         visti.add(url)
-        contesto = pulisci("".join(a.getparent().itertext())) if a.getparent() is not None else ""
-        out.append({"titolo": titolo, "link": url, "data": data_iso(contesto), "sommario": ""})
+        data = data_vicino(a, url, titolo_ok)
+        if not data:  # titoli che iniziano con la data, come "(12/11/2026) DOC..."
+            m = re.match(r"\W*(\d{1,2}[/.]\d{1,2}[/.]\d{4})", titolo)
+            data = data_iso(m.group(1)) if m else ""
+        out.append({"titolo": titolo, "link": url, "data": data, "sommario": ""})
     return out[:60]
 
 
@@ -219,6 +324,37 @@ def segna_duplicati(righe: list[dict]) -> None:
         viste.append((p, r["id"], r["trovata"], r["fonte"]))
 
 
+def segna_errore(st: dict, motivo: str = "") -> None:
+    st["ultimo_errore"] = ORA.date().isoformat()
+    st["errore"] = (motivo or ULTIMO_ERRORE or "errore sconosciuto")[:200]
+
+
+def sistema_vecchie(vecchie: list[dict], fonti: dict, cat: dict, date_lette: dict) -> list[dict]:
+    """Righe già salvate: completa le date che ora si leggono, aggiunge le categorie che categorie.json ora trova
+    (quelle già assegnate restano: per le riviste il sommario del feed non è salvato),
+    toglie le novità più vecchie di MAX_GIORNI e quelle fuori tema delle fonti con solo_con_categoria."""
+    per_nome = {f["nome"]: f for f in fonti.values()}
+    limite = (ORA - timedelta(days=MAX_GIORNI)).date().isoformat()
+    out = []
+    for r in vecchie:
+        if not r.get("data") and date_lette.get(r["link"]):
+            r["data"] = date_lette[r["link"]]
+        if r.get("data") and r["data"] < limite:
+            continue
+        f = per_nome.get(r["fonte"], {})
+        predef = f.get("macro_predefinite", [])
+        macro, spec = categorie(r["titolo"] + " " + (r.get("sommario") or ""), cat)
+        macro = set(macro) | {m for m in (r.get("macro") or "").split("|") if m and m not in predef}
+        spec = list(dict.fromkeys([x for x in (r.get("specializzazioni") or "").split("|") if x] + spec))
+        if f.get("solo_con_categoria") and not macro:
+            continue
+        macro |= set(predef)
+        r["macro"], r["specializzazioni"] = "|".join(sorted(macro)), "|".join(spec)
+        out.append(r)
+    print(f"Righe già salvate: {len(vecchie)}, tenute {len(out)}")
+    return out
+
+
 def main() -> int:
     fonti = json.loads((BASE / "fonti.json").read_text(encoding="utf-8"))["fonti"]
     cat = json.loads((BASE / "categorie.json").read_text(encoding="utf-8"))
@@ -226,21 +362,33 @@ def main() -> int:
     visti = set(json.loads(VISTI.read_text(encoding="utf-8"))) if VISTI.exists() else set()
     stato = json.loads(STATO.read_text(encoding="utf-8")) if STATO.exists() else {}
     scelte = sys.argv[1:] or [k for k, f in fonti.items() if f.get("attiva", True)]
-    nuove = []
+    nuove, date_lette = [], {}
     for k in scelte:
         f = fonti[k]
         print(f"== {f['nome']}", flush=True)
         st = stato.setdefault(k, {})
         st["controllata"] = ORA.isoformat(timespec="seconds")
-        r = get(f["url"])
-        if r is None:
-            st["ultimo_errore"] = ORA.date().isoformat()
-            continue
-        if f.get("tipo") == "norme":
-            voci, modo = leggi_modifiche_norme(r.text, f.get("link", f["url"])), "norme"
-        else:
-            voci = leggi_feed(r.content, f["url"])
-            modo = "feed"
+        voci, modo, r = None, "feed", None
+        feed = f.get("feed") or st.get("feed")
+        if feed and f.get("tipo") != "norme":  # feed già trovato: si legge quello, senza passare dalla home
+            rf = get(feed)
+            voci = leggi_feed(rf.content, feed) if rf is not None else None
+        if voci is None:
+            r = get(f["url"])
+            if r is None and f.get("tipo") == "norme" and ULTIMO_ERRORE.startswith("risposta 404"):
+                # norme-portale crea modifiche.csv solo alla prima legge cambiata: finché non c'è, nessuna novità
+                print("  modifiche.csv non c'è ancora: nessuna legge modificata")
+                st.update(modo="norme", ultime_nuove=0)
+                st.pop("ultimo_errore", None)
+                st.pop("errore", None)
+                continue
+            if r is None:
+                segna_errore(st)
+                continue
+            if f.get("tipo") == "norme":
+                voci, modo = leggi_modifiche_norme(r.text, f.get("link", f["url"])), "norme"
+            else:
+                voci = leggi_feed(r.content, f["url"])
         if voci is None and modo == "feed":
             feed = trova_feed(r.content, f["url"])
             if feed:
@@ -251,19 +399,29 @@ def main() -> int:
         if voci is None:
             if f.get("tipo") == "rivista":
                 print("  nessun feed RSS: per le riviste si leggono solo i feed")
-                st["ultimo_errore"] = ORA.date().isoformat()
+                segna_errore(st, "nessun feed RSS: per le riviste si leggono solo i feed")
                 continue
             voci = leggi_pagina(r.content, f["url"], f.get("filtro_link"))
             modo = "pagina"
         st["modo"] = modo
         st.pop("ultimo_errore", None)
-        n = 0
+        st.pop("errore", None)
+        n = scartate = 0
+        limite = (ORA - timedelta(days=MAX_GIORNI)).date().isoformat()
         for v in voci:
+            if v["data"]:
+                date_lette[v["link"]] = v["data"]
             chiave = hashlib.sha1(v["link"].encode()).hexdigest()[:16]
             if chiave in visti:
                 continue
             visti.add(chiave)
+            if v["data"] and v["data"] < limite:
+                scartate += 1
+                continue
             macro, spec = categorie(v["titolo"] + " " + v["sommario"], cat)
+            if f.get("solo_con_categoria") and not macro:
+                scartate += 1
+                continue
             for m in f.get("macro_predefinite", []):
                 if m not in macro:
                     macro.append(m)
@@ -273,14 +431,14 @@ def main() -> int:
                           "link": v["link"], "macro": "|".join(sorted(macro)), "specializzazioni": "|".join(spec)})
             n += 1
         st["ultime_nuove"] = n
-        print(f"  {len(voci)} voci ({modo}), {n} nuove")
+        print(f"  {len(voci)} voci ({modo}), {n} nuove" + (f", {scartate} scartate (vecchie o fuori tema)" if scartate else ""))
         time.sleep(2)
     vecchie = list(csv.DictReader(NOTIZIE.open(encoding="utf-8"))) if NOTIZIE.exists() else []
     for r in vecchie:  # righe salvate prima delle colonne nuove
         r.setdefault("id", hashlib.sha1(r["link"].encode()).hexdigest()[:16])
         if not r.get("ambito"):
             r["ambito"] = next((x.get("ambito", "IT") for x in fonti.values() if x["nome"] == r["fonte"]), "IT")
-    tutte = vecchie + nuove
+    tutte = sistema_vecchie(vecchie, fonti, cat, date_lette) + nuove
     tutte.sort(key=lambda r: (r["trovata"], r["data"] or r["trovata"]))
     segna_duplicati(tutte)
     with NOTIZIE.open("w", encoding="utf-8", newline="") as fh:

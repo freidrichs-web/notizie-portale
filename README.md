@@ -24,9 +24,13 @@ Novità per il mondo della casa, divise per macro-categoria e specializzazione d
 - **Duplicati**: due novità sono la stessa notizia se i titoli hanno in comune almeno il 60% delle parole importanti, entro 21 giorni e da fonti diverse; la seconda viene segnata con `duplicato_di`. Una novità è `gia_pubblicata` se il titolo somiglia a un nostro articolo o se il link è la fonte ufficiale che abbiamo già usato.
 - Le fonti europee sono solo istituzioni dell'Unione (Commissione, Parlamento, BCE, agenzie UE): valgono in tutti i Paesi dell'UE, non in uno solo.
 
-- Prima di leggere una fonte lo script controlla il suo `robots.txt` e la salta se la lettura automatica non è permessa.
 - Non scarica il testo degli articoli, solo l'elenco delle novità.
-- Le categorie si assegnano con le parole chiave di `categorie.json`, senza IA.
+- Le categorie si assegnano con le parole chiave di `categorie.json`, senza IA. A ogni giro si aggiungono alle righe già salvate le categorie trovate dalle parole chiave nuove (quelle già assegnate restano).
+- **Età**: si tengono solo le novità degli ultimi 120 giorni (`MAX_GIORNI` nello script); quelle senza data restano, e la data si completa appena la fonte la mostra.
+- **Fonti generaliste** (`solo_con_categoria` in `fonti.json`: Parlamento europeo, Conferenza delle Regioni, ministeri, ISPRA, INAIL, agenzie UE, Monitorimmobiliare, Requadro): si tengono solo le novità a cui le parole chiave assegnano una categoria, per non salvare notizie fuori tema.
+- **Date dalle pagine**: lo script cerca la data nel blocco della singola notizia (`<time>`, date come `16/12/2026`, `16 dicembre 2026`, `December 16, 2026`), poi nel link; `filtro_link` limita i link presi da una pagina a quelli delle notizie.
+- **Feed**: se una fonte ha un feed noto (`feed` in `fonti.json`, o quello trovato e salvato in `stato_fonti.json`), si legge direttamente quello, senza passare dalla home, che alcuni siti bloccano.
+- **Errori**: in `stato_fonti.json` ogni fonte non letta ha `ultimo_errore` (data) ed `errore` (motivo, per esempio `risposta 403`). Per norme-portale un 404 vuol dire solo che `modifiche.csv` non c'è ancora, perché nessuna legge è cambiata.
 
 ## Aggiornamento
 
