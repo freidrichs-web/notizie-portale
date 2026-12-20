@@ -317,12 +317,12 @@
   "ultime_nuove": 12
  },
  "idealista": {
-  "controllata": "2026-12-20T17:18:02+00:00",
+  "controllata": "2026-12-20T17:51:10+00:00",
   "errore": "risposta 403 da https://www.idealista.it/news/",
   "ultimo_errore": "2026-12-20"
  },
  "immobiliare_news": {
-  "controllata": "2026-12-20T17:18:02+00:00",
+  "controllata": "2026-12-20T17:51:10+00:00",
   "errore": "risposta 403 da https://www.immobiliare.it/news/",
   "ultimo_errore": "2026-12-20"
  },
