@@ -37,10 +37,10 @@
   "ultime_nuove": 0
  },
  "anci": {
-  "controllata": "2026-12-20T15:20:30+00:00",
+  "controllata": "2026-12-20T16:24:45+00:00",
   "feed": "https://www.anci.it/feed/",
   "modo": "feed",
-  "ultime_nuove": 3
+  "ultime_nuove": 0
  },
  "anid": {
   "controllata": "2026-12-20T14:56:04+00:00",
@@ -99,6 +99,11 @@
   "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "feed",
   "ultime_nuove": 40
+ },
+ "cassa_geometri": {
+  "controllata": "2026-12-20T16:24:45+00:00",
+  "errore": "certificato https non valido per https://www.cassageometri.it/",
+  "ultimo_errore": "2026-12-20"
  },
  "cei": {
   "controllata": "2026-12-20T14:56:04+00:00",
@@ -199,7 +204,7 @@
   "ultime_nuove": 5
  },
  "fiscooggi": {
-  "controllata": "2026-12-20T16:07:41+00:00",
+  "controllata": "2026-12-20T16:24:45+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
  },
@@ -348,8 +353,8 @@
   "ultime_nuove": 0
  },
  "notariato": {
-  "controllata": "2026-12-20T16:02:49+00:00",
-  "errore": "errore HTTPSConnectionPool(host='notariato.it', port=443): Max retries exceeded with url: /it/notizie/ (Caused by SSLError(SSLCertVerificationError(1, '[SSL:",
+  "controllata": "2026-12-20T16:24:45+00:00",
+  "errore": "certificato https non valido per https://notariato.it/it/notizie/",
   "ultimo_errore": "2026-12-20"
  },
  "oam": {
@@ -455,7 +460,7 @@
   "ultime_nuove": 0
  },
  "ue_consiglio": {
-  "controllata": "2026-12-20T16:09:49+00:00",
+  "controllata": "2026-12-20T16:24:45+00:00",
   "modo": "feed",
   "ultime_nuove": 0
  },
@@ -526,9 +531,11 @@
   "ultime_nuove": 10
  },
  "vigili_fuoco": {
-  "controllata": "2026-12-20T16:02:49+00:00",
+  "controllata": "2026-12-20T16:24:45+00:00",
+  "errore": "timeout da https://www.vigilfuoco.it/",
   "modo": "pagina",
-  "ultime_nuove": 12
+  "ultime_nuove": 12,
+  "ultimo_errore": "2026-12-20"
  },
  "zeroemission": {
   "controllata": "2026-12-20T14:56:04+00:00",
