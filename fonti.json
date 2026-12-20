@@ -110,13 +110,15 @@
   },
   "albo_gestori": {
    "nome": "Albo Nazionale Gestori Ambientali",
-   "url": "https://www.albonazionalegestoriambientali.it/Notizie",
+   "url": "https://www.albonazionalegestoriambientali.it/Public/News",
    "tipo": "ufficiale",
    "macro_predefinite": [
     "Cura della casa"
    ],
-   "nota": "pagina delle notizie non trovata",
-   "ambito": "IT"
+   "nota": "pagina delle notizie: /Public/News (la vecchia /Notizie dà 404); i link dicono \"Leggi tutto\", il titolo si prende dal titoletto della notizia",
+   "ambito": "IT",
+   "filtro_link": "/Public/News/[^/?#]+$",
+   "titolo_min": 10
   },
   "ispra": {
    "nome": "ISPRA",

@@ -50,8 +50,7 @@ ULTIMO_ERRORE = ""
 # escluso. Solo indirizzi https, con verifica del certificato: il proxy fa da tunnel cifrato e non può leggere né
 # cambiare le pagine.
 DOMINI_PROXY = ("anci.it", "vigilfuoco.it", "gse.it", "organismo-am.it", "consiglionazionaleforense.it", "senato.it",
-                "echa.europa.eu", "consilium.europa.eu", "ingegneri.info", "geometra.info", "notariato.it",
-                "cassageometri.it")
+                "echa.europa.eu", "consilium.europa.eu", "notariato.it", "cassageometri.it")
 
 
 def usa_proxy(url: str) -> bool:
@@ -261,6 +260,21 @@ def data_vicino(a, link: str, titolo_ok) -> str:
     return data_da_link(link)
 
 
+def titolo_vicino(a) -> str:
+    """Titolo di una notizia il cui link dice solo "Leggi tutto": il primo titoletto (h1-h6) del blocco che
+    contiene il link, salendo al massimo di 4 livelli."""
+    el = a
+    for _ in range(4):
+        el = el.getparent()
+        if el is None:
+            break
+        for h in el.xpath(".//h1|.//h2|.//h3|.//h4|.//h5|.//h6"):
+            testo = pulisci("".join(h.itertext()))
+            if testo:
+                return testo
+    return ""
+
+
 def leggi_pagina(html: bytes, base: str, filtro: str | None, titolo_min: int = 35) -> list[dict]:
     """Elenco delle notizie da una pagina HTML: i link del contenuto principale con un titolo vero
     (almeno titolo_min caratteri; meno per gli archivi con titoli brevi, come "N. 412 del 14 dicembre 2026")."""
@@ -271,9 +285,9 @@ def leggi_pagina(html: bytes, base: str, filtro: str | None, titolo_min: int = 3
         el.getparent().remove(el)
     host = urlparse(base).netloc
 
-    def titolo_ok(a) -> bool:
+    def titolo_ok(a, titolo: str | None = None) -> bool:
         href = a.get("href") or ""
-        n = len(pulisci("".join(a.itertext())))
+        n = len(titolo if titolo is not None else pulisci("".join(a.itertext())))
         if not titolo_min <= n <= 300 or href.startswith(("#", "mailto:", "javascript:")):
             return False
         return not filtro or bool(re.search(filtro, urljoin(base, href)))
@@ -282,7 +296,11 @@ def leggi_pagina(html: bytes, base: str, filtro: str | None, titolo_min: int = 3
     for a in root.iter("a"):
         href = a.get("href") or ""
         titolo = re.sub(r"^(leggi di più|leggi tutto|continua a leggere|read more)\s*", "", pulisci("".join(a.itertext())), flags=re.I)
-        if not titolo_ok(a):
+        if not titolo and a.text and pulisci(a.text):
+            titolo = titolo_vicino(a)  # link "Leggi tutto": il titolo è nel titoletto della stessa notizia
+            if not titolo_ok(a, titolo):
+                continue
+        elif not titolo_ok(a):
             continue
         url = urljoin(base, href)
         if urlparse(url).netloc != host or url.rstrip("/") == base.rstrip("/"):
