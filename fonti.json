@@ -1,5 +1,5 @@
 {
- "_nota": "Fonti delle novità. 'ufficiale': enti pubblici; si salvano titolo, data, link e breve sommario del feed. 'rivista': riviste di settore; si salvano solo titolo, data, fonte e link; senza feed RSS basta la pagina o l'archivio delle notizie. 'macro_predefinite': macro-categorie da dare sempre alle novità della fonte. 'attiva': false per spegnere una fonte (oggi tutte accese: ogni fonte si prova a ogni giro, anche se il giro prima ha dato errore). 'associazione': associazioni di categoria; si salvano solo titolo, data e link ('solo_titoli'). Non si usano come fonte le notizie dei portali immobiliari concorrenti, tranne Idealista, Immobiliare.it e Tecnocasa, accese per scelta. 'ambito': IT per le fonti italiane, UE per le istituzioni dell'Unione europea, che valgono in tutti i Paesi dell'UE. 'feed': indirizzo del feed RSS, letto per primo (senza passare dalla home). 'titolo_min': lunghezza minima dei titoli letti da una pagina (35 se manca). 'filtro_link': espressione regolare che i link delle notizie di una pagina devono rispettare. 'solo_con_categoria': true per le fonti generaliste, di cui si tengono solo le novità a cui le parole chiave assegnano una categoria.",
+ "_nota": "Fonti delle novità. 'ufficiale': enti pubblici; si salvano titolo, data, link e breve sommario del feed. 'rivista': riviste di settore; si salvano titolo, data, fonte, link e sommario del feed; senza feed RSS basta la pagina o l'archivio delle notizie. 'macro_predefinite': macro-categorie da dare sempre alle novità della fonte. 'attiva': false per spegnere una fonte (oggi tutte accese: ogni fonte si prova a ogni giro, anche se il giro prima ha dato errore). 'associazione': associazioni di categoria; si salvano titolo, data, link e sommario del feed. Non si usano come fonte le notizie dei portali immobiliari concorrenti, tranne Idealista, Immobiliare.it e Tecnocasa, accese per scelta. 'ambito': IT per le fonti italiane, UE per le istituzioni dell'Unione europea, che valgono in tutti i Paesi dell'UE. 'feed': indirizzo del feed RSS, letto per primo (senza passare dalla home). 'titolo_min': lunghezza minima dei titoli letti da una pagina (35 se manca). 'filtro_link': espressione regolare che i link delle notizie di una pagina devono rispettare. 'solo_con_categoria': true per le fonti generaliste, di cui si tengono solo le novità a cui le parole chiave assegnano una categoria.",
  "fonti": {
   "modifiche_norme": {
    "nome": "norme-portale, leggi modificate",
@@ -303,7 +303,6 @@
    "macro_predefinite": [
     "Consulenza e servizi"
    ],
-   "solo_titoli": true,
    "attiva": true,
    "ambito": "IT",
    "solo_con_categoria": true
@@ -343,7 +342,6 @@
    "macro_predefinite": [
     "Edilizia e finiture"
    ],
-   "solo_titoli": true,
    "ambito": "IT"
   },
   "confedilizia": {
@@ -353,7 +351,6 @@
    "macro_predefinite": [
     "Consulenza e servizi"
    ],
-   "solo_titoli": true,
    "ambito": "IT"
   },
   "anaci": {
@@ -363,7 +360,6 @@
    "macro_predefinite": [
     "Consulenza e servizi"
    ],
-   "solo_titoli": true,
    "nota": "il sito blocca le letture automatiche",
    "ambito": "IT"
   },
@@ -374,7 +370,6 @@
    "macro_predefinite": [
     "Edilizia e finiture"
    ],
-   "solo_titoli": true,
    "ambito": "IT"
   },
   "assotermica": {
@@ -384,7 +379,6 @@
    "macro_predefinite": [
     "Impianti"
    ],
-   "solo_titoli": true,
    "ambito": "IT"
   },
   "italia_solare": {
@@ -394,7 +388,6 @@
    "macro_predefinite": [
     "Impianti"
    ],
-   "solo_titoli": true,
    "nota": "pagina letta senza notizie",
    "ambito": "IT"
   },
@@ -405,7 +398,6 @@
    "macro_predefinite": [
     "Infissi e legno"
    ],
-   "solo_titoli": true,
    "nota": "pagina letta senza notizie",
    "ambito": "IT"
   },
@@ -416,7 +408,6 @@
    "macro_predefinite": [
     "Infissi e legno"
    ],
-   "solo_titoli": true,
    "ambito": "IT"
   },
   "assoverde": {
@@ -426,7 +417,6 @@
    "macro_predefinite": [
     "Cura della casa"
    ],
-   "solo_titoli": true,
    "ambito": "IT"
   },
   "abi": {
@@ -436,7 +426,6 @@
    "macro_predefinite": [
     "Consulenza e servizi"
    ],
-   "solo_titoli": true,
    "ambito": "IT"
   },
   "commercialisti": {
@@ -446,7 +435,6 @@
    "macro_predefinite": [
     "Consulenza e servizi"
    ],
-   "solo_titoli": true,
    "ambito": "IT"
   },
   "forense": {
@@ -456,7 +444,6 @@
    "macro_predefinite": [
     "Consulenza e servizi"
    ],
-   "solo_titoli": true,
    "ambito": "IT"
   },
   "solare_b2b": {
@@ -710,7 +697,6 @@
     "Consulenza e servizi"
    ],
    "feed": "https://www.fiaip.it/feed/",
-   "solo_titoli": true,
    "ambito": "IT"
   },
   "fimaa": {
@@ -721,7 +707,6 @@
     "Consulenza e servizi"
    ],
    "feed": "https://fimaa.it/feed/",
-   "solo_titoli": true,
    "ambito": "IT"
   },
   "sunia": {
@@ -732,7 +717,6 @@
     "Consulenza e servizi"
    ],
    "feed": "https://www.sunia.it/feed/",
-   "solo_titoli": true,
    "ambito": "IT"
   },
   "uppi": {
@@ -743,7 +727,6 @@
     "Consulenza e servizi"
    ],
    "feed": "https://www.uppi.it/feed/",
-   "solo_titoli": true,
    "ambito": "IT"
   },
   "assoimmobiliare": {
@@ -753,7 +736,6 @@
    "macro_predefinite": [
     "Consulenza e servizi"
    ],
-   "solo_titoli": true,
    "filtro_link": "/news/",
    "ambito": "IT"
   },
@@ -763,7 +745,6 @@
    "tipo": "associazione",
    "macro_predefinite": [],
    "feed": "https://www.confartigianato.it/feed/",
-   "solo_titoli": true,
    "solo_con_categoria": true,
    "ambito": "IT"
   },
@@ -775,7 +756,6 @@
     "Impianti"
    ],
    "feed": "https://anie.it/feed/",
-   "solo_titoli": true,
    "ambito": "IT"
   },
   "finco": {
@@ -786,7 +766,6 @@
     "Edilizia e finiture"
    ],
    "feed": "https://www.fincoweb.org/feed/",
-   "solo_titoli": true,
    "ambito": "IT"
   },
   "fire": {
@@ -797,7 +776,6 @@
     "Impianti"
    ],
    "feed": "https://fire-italia.org/feed/",
-   "solo_titoli": true,
    "ambito": "IT"
   },
   "kyoto_club": {
@@ -806,7 +784,6 @@
    "tipo": "associazione",
    "macro_predefinite": [],
    "feed": "https://www.kyotoclub.org/it/feed/",
-   "solo_titoli": true,
    "solo_con_categoria": true,
    "ambito": "IT"
   },
@@ -818,7 +795,6 @@
     "Cura della casa"
    ],
    "feed": "https://www.disinfestazione.org/feed/",
-   "solo_titoli": true,
    "ambito": "IT"
   },
   "professione_architetto": {
@@ -910,7 +886,6 @@
    "url": "https://www.anci.it/",
    "tipo": "associazione",
    "macro_predefinite": [],
-   "solo_titoli": true,
    "solo_con_categoria": true,
    "ambito": "IT",
    "attiva": true
@@ -922,7 +897,6 @@
    "macro_predefinite": [
     "Edilizia e finiture"
    ],
-   "solo_titoli": true,
    "ambito": "IT",
    "nota": "pagina letta senza notizie"
   },
@@ -933,7 +907,6 @@
    "macro_predefinite": [
     "Impianti"
    ],
-   "solo_titoli": true,
    "ambito": "IT"
   },
   "garante_privacy": {
@@ -972,7 +945,6 @@
    "macro_predefinite": [
     "Cura della casa"
    ],
-   "solo_titoli": true,
    "ambito": "IT"
   },
   "motus_e": {
@@ -983,7 +955,6 @@
    "macro_predefinite": [
     "Impianti"
    ],
-   "solo_titoli": true,
    "ambito": "IT"
   },
   "assovetro": {
@@ -994,7 +965,6 @@
    "macro_predefinite": [
     "Infissi e legno"
    ],
-   "solo_titoli": true,
    "ambito": "IT"
   },
   "aipi": {
@@ -1005,7 +975,6 @@
    "macro_predefinite": [
     "Progettazione e tecnici"
    ],
-   "solo_titoli": true,
    "ambito": "IT"
   },
   "assiv": {
@@ -1016,7 +985,6 @@
    "macro_predefinite": [
     "Consulenza e servizi"
    ],
-   "solo_titoli": true,
    "ambito": "IT"
   },
   "anfit": {
@@ -1027,7 +995,6 @@
    "macro_predefinite": [
     "Infissi e legno"
    ],
-   "solo_titoli": true,
    "ambito": "IT"
   },
   "anima": {
@@ -1036,7 +1003,6 @@
    "feed": "https://www.anima.it/rss.xml",
    "tipo": "associazione",
    "macro_predefinite": [],
-   "solo_titoli": true,
    "solo_con_categoria": true,
    "ambito": "IT"
   },
@@ -1047,7 +1013,6 @@
    "macro_predefinite": [
     "Impianti"
    ],
-   "solo_titoli": true,
    "ambito": "IT",
    "feed": "https://www.anacam.it/it/notizie.feed?type=rss"
   },
@@ -1059,7 +1024,6 @@
    "macro_predefinite": [
     "Impianti"
    ],
-   "solo_titoli": true,
    "ambito": "IT",
    "nota": "nessun elenco di notizie: si legge l'archivio delle newsletter (un numero per novità)",
    "titolo_min": 10
@@ -1153,7 +1117,6 @@
    "macro_predefinite": [
     "Consulenza e servizi"
    ],
-   "solo_titoli": true,
    "ambito": "IT",
    "nota": "da qui risponde 403"
   },
@@ -1162,7 +1125,6 @@
    "url": "https://www.cna.it/",
    "tipo": "associazione",
    "macro_predefinite": [],
-   "solo_titoli": true,
    "solo_con_categoria": true,
    "ambito": "IT",
    "nota": "da qui risponde 403"
@@ -1172,7 +1134,6 @@
    "url": "https://www.scenari-immobiliari.it/",
    "tipo": "associazione",
    "macro_predefinite": [],
-   "solo_titoli": true,
    "solo_con_categoria": true,
    "ambito": "IT",
    "nota": "istituto di ricerca; da qui risponde 403"
