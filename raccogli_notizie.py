@@ -3,8 +3,7 @@ le novità con data, fonte, titolo, link e categorie (macro-categorie e speciali
 
 Regole:
 - delle fonti ufficiali salva titolo, data, link e il breve sommario del feed, quando c'è;
-- di riviste e associazioni salva il sommario del feed solo se la repo è privata (sommari_ammessi):
-  sono testi protetti, che in una repo pubblica verrebbero ripubblicati;
+- di riviste e associazioni salva il sommario che la fonte mette nel proprio feed, mai il testo dell'articolo;
 - delle riviste (tipo "rivista") salva solo titolo, data, fonte e link, e solo se hanno un feed RSS: mai il testo;
 - non scarica gli articoli: il testo si legge sulla fonte;
 - tiene solo le novità degli ultimi MAX_GIORNI giorni (quelle senza data restano);
@@ -16,7 +15,6 @@ Uso: python raccogli_notizie.py [chiave ...]   (vuoto = tutte le fonti attive)""
 from __future__ import annotations
 
 import csv
-import os
 import hashlib
 import json
 import re
@@ -327,24 +325,8 @@ def segna_duplicati(righe: list[dict]) -> None:
         viste.append((p, r["id"], r["trovata"], r["fonte"]))
 
 
-def sommari_ammessi() -> bool:
-    """True se la repo è privata (controllo con l'API di GitHub, solo dentro Actions) o se SOMMARI_RIVISTE=1."""
-    if os.environ.get("SOMMARI_RIVISTE") == "1":
-        return True
-    repo, token = os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN")
-    if not repo or not token:
-        return False
-    try:
-        r = requests.get(f"https://api.github.com/repos/{repo}", timeout=20,
-                         headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"})
-        return r.status_code == 200 and r.json().get("private") is True
-    except (requests.RequestException, ValueError):
-        return False
-
-
-def sommario_per(f: dict, v: dict, privata: bool) -> str:
-    protetta = f.get("tipo") == "rivista" or f.get("solo_titoli")
-    return v["sommario"] if not protetta or privata else ""
+def sommario_per(f: dict, v: dict) -> str:
+    return v["sommario"]
 
 
 def segna_errore(st: dict, motivo: str = "") -> None:
@@ -352,8 +334,8 @@ def segna_errore(st: dict, motivo: str = "") -> None:
     st["errore"] = (motivo or ULTIMO_ERRORE or "errore sconosciuto")[:200]
 
 
-def sistema_vecchie(vecchie: list[dict], fonti: dict, cat: dict, date_lette: dict, sommari_letti: dict,
-                    privata: bool) -> list[dict]:
+def sistema_vecchie(vecchie: list[dict], fonti: dict, cat: dict, date_lette: dict,
+                    sommari_letti: dict) -> list[dict]:
     """Righe già salvate: completa le date che ora si leggono, aggiunge le categorie che categorie.json ora trova
     (quelle già assegnate restano: per le riviste il sommario del feed non è salvato),
     toglie le novità più vecchie di MAX_GIORNI e quelle fuori tema delle fonti con solo_con_categoria."""
@@ -365,9 +347,6 @@ def sistema_vecchie(vecchie: list[dict], fonti: dict, cat: dict, date_lette: dic
             r["data"] = date_lette[r["link"]]
         if not r.get("sommario") and sommari_letti.get(r["link"]):
             r["sommario"] = sommari_letti[r["link"]]
-        f0 = per_nome.get(r["fonte"], {})
-        if not privata and (f0.get("tipo") == "rivista" or f0.get("solo_titoli")):
-            r["sommario"] = ""  # repo tornata pubblica: i sommari protetti si tolgono
         if r.get("data") and r["data"] < limite:
             continue
         f = per_nome.get(r["fonte"], {})
@@ -392,8 +371,6 @@ def main() -> int:
     stato = json.loads(STATO.read_text(encoding="utf-8")) if STATO.exists() else {}
     scelte = sys.argv[1:] or [k for k, f in fonti.items() if f.get("attiva", True)]
     nuove, date_lette, sommari_letti = [], {}, {}
-    privata = sommari_ammessi()
-    print("Sommari di riviste e associazioni: " + ("sì (repo privata)" if privata else "no (repo pubblica)"))
     for k in scelte:
         f = fonti[k]
         print(f"== {f['nome']}", flush=True)
@@ -442,8 +419,8 @@ def main() -> int:
         for v in voci:
             if v["data"]:
                 date_lette[v["link"]] = v["data"]
-            if sommario_per(f, v, privata):
-                sommari_letti[v["link"]] = sommario_per(f, v, privata)
+            if sommario_per(f, v):
+                sommari_letti[v["link"]] = sommario_per(f, v)
             chiave = hashlib.sha1(v["link"].encode()).hexdigest()[:16]
             if chiave in visti:
                 continue
@@ -460,7 +437,7 @@ def main() -> int:
                     macro.append(m)
             nuove.append({"id": chiave, "ambito": f.get("ambito", "IT"), "data": v["data"], "trovata": ORA.date().isoformat(), "fonte": f["nome"],
                           "tipo_fonte": f.get("tipo", "ufficiale"), "titolo": v["titolo"],
-                          "sommario": sommario_per(f, v, privata),
+                          "sommario": sommario_per(f, v),
                           "link": v["link"], "macro": "|".join(sorted(macro)), "specializzazioni": "|".join(spec)})
             n += 1
         st["ultime_nuove"] = n
@@ -471,7 +448,7 @@ def main() -> int:
         r.setdefault("id", hashlib.sha1(r["link"].encode()).hexdigest()[:16])
         if not r.get("ambito"):
             r["ambito"] = next((x.get("ambito", "IT") for x in fonti.values() if x["nome"] == r["fonte"]), "IT")
-    tutte = sistema_vecchie(vecchie, fonti, cat, date_lette, sommari_letti, privata) + nuove
+    tutte = sistema_vecchie(vecchie, fonti, cat, date_lette, sommari_letti) + nuove
     tutte.sort(key=lambda r: (r["trovata"], r["data"] or r["trovata"]))
     segna_duplicati(tutte)
     with NOTIZIE.open("w", encoding="utf-8", newline="") as fh:

@@ -32,8 +32,6 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Raccogli
         run: python raccogli_notizie.py ${{ inputs.fonti }}
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
       - name: Salva i dati
         if: always()
         run: |
