@@ -1,12 +1,12 @@
 {
  "abi": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "feed": "https://www.abi.it/feed/",
   "modo": "feed",
   "ultime_nuove": 0
  },
  "agenzia_entrate": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
  },
@@ -16,18 +16,43 @@
   "ultime_nuove": 0,
   "ultimo_errore": "2026-12-20"
  },
+ "altalex": {
+  "controllata": "2026-12-20T14:56:04+00:00",
+  "modo": "feed",
+  "ultime_nuove": 28
+ },
+ "anac": {
+  "controllata": "2026-12-20T14:56:04+00:00",
+  "modo": "pagina",
+  "ultime_nuove": 7
+ },
  "anaci": {
   "controllata": "2026-12-20T13:07:32+00:00",
   "ultimo_errore": "2026-12-20"
  },
  "ance": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "feed": "https://ance.it/feed/",
   "modo": "feed",
   "ultime_nuove": 0
  },
+ "anci": {
+  "controllata": "2026-12-20T14:56:04+00:00",
+  "errore": "timeout da https://www.anci.it/",
+  "ultimo_errore": "2026-12-20"
+ },
+ "anid": {
+  "controllata": "2026-12-20T14:56:04+00:00",
+  "modo": "feed",
+  "ultime_nuove": 9
+ },
+ "anie": {
+  "controllata": "2026-12-20T14:56:04+00:00",
+  "modo": "feed",
+  "ultime_nuove": 9
+ },
  "anit": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
  },
@@ -38,53 +63,75 @@
   "ultime_nuove": 0
  },
  "arera": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
  },
+ "assistal": {
+  "controllata": "2026-12-20T14:56:04+00:00",
+  "feed": "https://www.assistal.it/feed/",
+  "modo": "feed",
+  "ultime_nuove": 10
+ },
+ "assoimmobiliare": {
+  "controllata": "2026-12-20T14:56:04+00:00",
+  "modo": "pagina",
+  "ultime_nuove": 12
+ },
  "assotermica": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
  },
  "assoverde": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "feed": "https://www.assoverde.it/feed/",
   "modo": "feed",
   "ultime_nuove": 0
  },
  "banca_italia": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
  },
  "casa_clima": {
-  "controllata": "2026-12-20T12:51:55+00:00",
-  "ultimo_errore": "2026-12-20"
+  "controllata": "2026-12-20T14:56:04+00:00",
+  "modo": "feed",
+  "ultime_nuove": 40
  },
  "cei": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
  },
  "commercialisti": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "feed": "https://commercialisti.it/feed/",
   "modo": "feed",
   "ultime_nuove": 0
  },
  "commissione_ue_energia": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
  },
+ "conaf": {
+  "controllata": "2026-12-20T14:56:04+00:00",
+  "modo": "feed",
+  "ultime_nuove": 9
+ },
  "condominioweb": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "feed",
   "ultime_nuove": 0
  },
+ "confartigianato": {
+  "controllata": "2026-12-20T14:56:04+00:00",
+  "modo": "feed",
+  "ultime_nuove": 1
+ },
  "confedilizia": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "feed": "https://www.confedilizia.it/feed/",
   "modo": "feed",
   "ultime_nuove": 0
@@ -93,92 +140,142 @@
   "controllata": "2026-12-20T13:07:32+00:00",
   "ultimo_errore": "2026-12-20"
  },
+ "demanio": {
+  "controllata": "2026-12-20T14:56:04+00:00",
+  "modo": "feed",
+  "ultime_nuove": 33
+ },
  "edilportale": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "feed": "https://www.edilportale.com/rss.xml",
   "modo": "feed",
-  "ultime_nuove": 1
+  "ultime_nuove": 0
  },
  "ediltecnico": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "feed": "https://ediltecnico.it/feed/",
   "modo": "feed",
   "ultime_nuove": 0
  },
  "enea_efficienza": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
+  "modo": "pagina",
+  "ultime_nuove": 0
+ },
+ "federcasa": {
+  "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
  },
  "federlegno": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
+ },
+ "fiaip": {
+  "controllata": "2026-12-20T14:56:04+00:00",
+  "modo": "feed",
+  "ultime_nuove": 10
+ },
+ "fimaa": {
+  "controllata": "2026-12-20T14:56:04+00:00",
+  "modo": "feed",
+  "ultime_nuove": 10
+ },
+ "finco": {
+  "controllata": "2026-12-20T14:56:04+00:00",
+  "modo": "feed",
+  "ultime_nuove": 10
+ },
+ "fire": {
+  "controllata": "2026-12-20T14:56:04+00:00",
+  "modo": "feed",
+  "ultime_nuove": 10
+ },
+ "fiscoetasse": {
+  "controllata": "2026-12-20T14:56:04+00:00",
+  "modo": "feed",
+  "ultime_nuove": 5
  },
  "fiscooggi": {
   "controllata": "2026-12-20T13:07:32+00:00",
   "ultimo_errore": "2026-12-20"
  },
  "forense": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "errore": "risposta 403 da https://www.consiglionazionaleforense.it/",
   "modo": "pagina",
   "ultime_nuove": 0,
   "ultimo_errore": "2026-12-20"
  },
  "gazzetta_ufficiale": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
  },
+ "geometra_info": {
+  "controllata": "2026-12-20T14:56:04+00:00",
+  "errore": "risposta 522 da https://www.geometra.info/",
+  "ultimo_errore": "2026-12-20"
+ },
  "geometri": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
  },
  "gse": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "errore": "risposta 403 da https://www.gse.it/media/comunicati-stampa",
   "ultimo_errore": "2026-12-20"
  },
  "inail": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
  },
  "infobuild": {
-  "controllata": "2026-12-20T13:07:32+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "feed": "https://www.infobuild.it/home/feed/",
   "modo": "feed",
-  "ultime_nuove": 0
+  "ultime_nuove": 12
  },
  "infobuild_energia": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "feed": "https://www.infobuildenergia.it/feed/",
   "modo": "feed",
   "ultime_nuove": 0
  },
  "ingegneri": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
  },
+ "ingegneri_info": {
+  "controllata": "2026-12-20T14:56:04+00:00",
+  "errore": "risposta 522 da https://www.ingegneri.info/",
+  "ultimo_errore": "2026-12-20"
+ },
  "ingenio": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "feed": "https://www.ingenio-web.it/feed.xml",
   "modo": "feed",
   "ultime_nuove": 0
  },
  "ispettorato": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
  },
  "ispra": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "feed": "https://www.isprambiente.gov.it/it/news/news/RSS",
   "modo": "feed",
   "ultime_nuove": 0
+ },
+ "istat": {
+  "controllata": "2026-12-20T14:56:04+00:00",
+  "modo": "feed",
+  "ultime_nuove": 2
  },
  "italia_solare": {
   "controllata": "2026-12-20T13:07:32+00:00",
@@ -186,12 +283,17 @@
   "ultime_nuove": 0
  },
  "ivass": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
  },
+ "kyoto_club": {
+  "controllata": "2026-12-20T14:56:04+00:00",
+  "modo": "feed",
+  "ultime_nuove": 2
+ },
  "lavori_pubblici": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "feed": "https://www.lavoripubblici.it/articoli-tecnici/feed.rss",
   "modo": "feed",
   "ultime_nuove": 0
@@ -202,33 +304,38 @@
   "ultime_nuove": 0
  },
  "masaf": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
  },
  "mase": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
  },
+ "mef_finanze": {
+  "controllata": "2026-12-20T14:56:04+00:00",
+  "modo": "feed",
+  "ultime_nuove": 10
+ },
  "mimit": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "feed": "https://www.mimit.gov.it/it/notizie-stampa?format=feed&type=rss",
   "modo": "feed",
   "ultime_nuove": 0
  },
  "mit": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
  },
  "modifiche_norme": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "norme",
   "ultime_nuove": 0
  },
  "monitorimmobiliare": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "feed": "https://www.monitorimmobiliare.it/xml/immobiliare_rss.xml",
   "modo": "feed",
   "ultime_nuove": 0
@@ -241,8 +348,18 @@
   "controllata": "2026-12-20T12:51:55+00:00",
   "ultimo_errore": "2026-12-20"
  },
+ "periti": {
+  "controllata": "2026-12-20T14:56:04+00:00",
+  "modo": "feed",
+  "ultime_nuove": 10
+ },
+ "professione_architetto": {
+  "controllata": "2026-12-20T14:56:04+00:00",
+  "modo": "feed",
+  "ultime_nuove": 20
+ },
  "qualenergia": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "feed": "https://www.qualenergia.it/feed/",
   "modo": "feed",
   "ultime_nuove": 0
@@ -252,18 +369,18 @@
   "ultimo_errore": "2026-12-20"
  },
  "regioni": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
  },
  "requadro": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "feed": "https://requadro.com/feed/",
   "modo": "feed",
   "ultime_nuove": 0
  },
  "rinnovabili": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "feed": "https://www.rinnovabili.it/feed/",
   "modo": "feed",
   "ultime_nuove": 0
@@ -274,32 +391,47 @@
   "ultime_nuove": 0
  },
  "solare_b2b": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "feed": "https://www.solareb2b.it/feed/",
   "modo": "feed",
   "ultime_nuove": 0
+ },
+ "sole_casa": {
+  "controllata": "2026-12-20T14:56:04+00:00",
+  "modo": "feed",
+  "ultime_nuove": 9
+ },
+ "studio_cataldi": {
+  "controllata": "2026-12-20T14:56:04+00:00",
+  "modo": "feed",
+  "ultime_nuove": 12
+ },
+ "sunia": {
+  "controllata": "2026-12-20T14:56:04+00:00",
+  "modo": "feed",
+  "ultime_nuove": 10
  },
  "teknoring": {
   "controllata": "2026-12-20T12:51:55+00:00",
   "ultimo_errore": "2026-12-20"
  },
  "ue_ambiente": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
  },
  "ue_bce": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "feed",
   "ultime_nuove": 0
  },
  "ue_build_up": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
  },
  "ue_cen_cenelec": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
  },
@@ -308,7 +440,7 @@
   "ultimo_errore": "2026-12-20"
  },
  "ue_eba": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
  },
@@ -317,33 +449,38 @@
   "ultimo_errore": "2026-12-20"
  },
  "ue_eea": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "feed": "https://www.eea.europa.eu/en/newsroom/news/rss.xml",
   "modo": "feed",
   "ultime_nuove": 0
  },
  "ue_eiopa": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
  },
+ "ue_eurostat": {
+  "controllata": "2026-12-20T14:56:04+00:00",
+  "modo": "pagina",
+  "ultime_nuove": 1
+ },
  "ue_jrc": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
  },
  "ue_mercato_interno": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
  },
  "ue_osha": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
  },
  "ue_parlamento": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "feed",
   "ultime_nuove": 0
  },
@@ -353,7 +490,7 @@
   "ultime_nuove": 10
  },
  "uni": {
-  "controllata": "2026-12-20T14:43:20+00:00",
+  "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
  },
@@ -362,8 +499,18 @@
   "modo": "pagina",
   "ultime_nuove": 0
  },
+ "uppi": {
+  "controllata": "2026-12-20T14:56:04+00:00",
+  "modo": "feed",
+  "ultime_nuove": 10
+ },
  "vigili_fuoco": {
   "controllata": "2026-12-20T12:51:55+00:00",
   "ultimo_errore": "2026-12-20"
+ },
+ "zeroemission": {
+  "controllata": "2026-12-20T14:56:04+00:00",
+  "modo": "feed",
+  "ultime_nuove": 10
  }
 }
