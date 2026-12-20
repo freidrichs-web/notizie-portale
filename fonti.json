@@ -1322,6 +1322,19 @@
    ],
    "ambito": "IT",
    "nota": "fabbricanti di macchine e prodotti per la pulizia professionale"
+  },
+  "piscineoggi": {
+   "nome": "Piscine Oggi",
+   "url": "https://www.piscineoggi.com/news",
+   "tipo": "rivista",
+   "macro_predefinite": [
+    "Impianti"
+   ],
+   "specializzazioni_predefinite": [
+    "Piscine"
+   ],
+   "ambito": "IT",
+   "nota": "rivista del settore piscine; pagina delle notizie (senza feed RSS e senza date: vale il giorno in cui la notizia è trovata)"
   }
  }
 }
