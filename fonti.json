@@ -203,14 +203,16 @@
    "ambito": "IT"
   },
   "uni": {
-   "nome": "UNI, nuove norme (solo titoli)",
+   "nome": "UNI, norme e notizie",
    "url": "https://www.uni.com/",
    "tipo": "ufficiale",
    "macro_predefinite": [],
-   "ambito": "IT"
+   "ambito": "IT",
+   "feed": "https://www.uni.com/feed/",
+   "nota": "feed del sito (notizie e nuove norme); se non risponde si legge la home"
   },
   "cei": {
-   "nome": "CEI, notizie (solo titoli)",
+   "nome": "CEI, notizie",
    "url": "https://www.ceinorme.it/it/news/",
    "tipo": "ufficiale",
    "macro_predefinite": [
@@ -636,12 +638,11 @@
    ]
   },
   "ue_cen_cenelec": {
-   "nome": "CEN e CENELEC, norme europee (solo titoli)",
+   "nome": "CEN e CENELEC, norme europee",
    "url": "https://www.cencenelec.eu/news-events/news/",
    "tipo": "ufficiale",
    "ambito": "UE",
-   "macro_predefinite": [],
-   "solo_titoli": true
+   "macro_predefinite": []
   },
   "istat": {
    "nome": "ISTAT, comunicati",
