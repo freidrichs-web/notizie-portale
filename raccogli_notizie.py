@@ -102,6 +102,13 @@ def get(url: str) -> requests.Response | None:
             print(f"  {ULTIMO_ERRORE}")
             if r.status_code < 500:
                 return None
+        except requests.exceptions.SSLError as e:
+            if "CERTIFICATE_VERIFY_FAILED" in str(e) or "certificate verify failed" in str(e):
+                ULTIMO_ERRORE = f"certificato https non valido per {url}"  # del sito: inutile riprovare
+                print(f"  {ULTIMO_ERRORE}")
+                return None
+            ULTIMO_ERRORE = f"errore {str(e)[:150]}"
+            print(f"  {ULTIMO_ERRORE}")
         except requests.Timeout:
             ULTIMO_ERRORE = f"timeout da {url}"
             print(f"  {ULTIMO_ERRORE}")
