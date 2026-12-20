@@ -963,7 +963,9 @@
    "macro_predefinite": [],
    "feed": "https://www.senato.it/rss/83538/rsscomunicatistampasenato.xml",
    "solo_con_categoria": true,
-   "ambito": "IT"
+   "ambito": "IT",
+   "attiva": false,
+   "nota": "risposta 202 (controllo anti-bot) anche dal feed RSS ufficiale (20/12/2026)"
   },
   "senato_notizie": {
    "nome": "Senato, notizie",
@@ -972,7 +974,9 @@
    "macro_predefinite": [],
    "feed": "https://www.senato.it/rss/83513/rssnotizie.xml",
    "solo_con_categoria": true,
-   "ambito": "IT"
+   "ambito": "IT",
+   "attiva": false,
+   "nota": "risposta 202 (controllo anti-bot) anche dal feed RSS ufficiale (20/12/2026)"
   },
   "anfus": {
    "nome": "ANFUS, fumisti e spazzacamini",
