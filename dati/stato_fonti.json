@@ -73,9 +73,9 @@
   "ultime_nuove": 10
  },
  "commissione_ue_energia": {
-  "controllata": "2026-12-20T12:51:55+00:00",
+  "controllata": "2026-12-20T13:17:25+00:00",
   "modo": "pagina",
-  "ultime_nuove": 6
+  "ultime_nuove": 0
  },
  "condominioweb": {
   "controllata": "2026-12-20T13:07:32+00:00",
@@ -275,6 +275,75 @@
  "teknoring": {
   "controllata": "2026-12-20T12:51:55+00:00",
   "ultimo_errore": "2026-12-20"
+ },
+ "ue_ambiente": {
+  "controllata": "2026-12-20T13:17:25+00:00",
+  "modo": "pagina",
+  "ultime_nuove": 8
+ },
+ "ue_bce": {
+  "controllata": "2026-12-20T13:17:25+00:00",
+  "modo": "feed",
+  "ultime_nuove": 15
+ },
+ "ue_build_up": {
+  "controllata": "2026-12-20T13:17:25+00:00",
+  "modo": "pagina",
+  "ultime_nuove": 16
+ },
+ "ue_cen_cenelec": {
+  "controllata": "2026-12-20T13:17:25+00:00",
+  "modo": "pagina",
+  "ultime_nuove": 1
+ },
+ "ue_consiglio": {
+  "controllata": "2026-12-20T13:17:25+00:00",
+  "ultimo_errore": "2026-12-20"
+ },
+ "ue_eba": {
+  "controllata": "2026-12-20T13:17:25+00:00",
+  "modo": "pagina",
+  "ultime_nuove": 15
+ },
+ "ue_echa": {
+  "controllata": "2026-12-20T13:17:25+00:00",
+  "ultimo_errore": "2026-12-20"
+ },
+ "ue_eea": {
+  "controllata": "2026-12-20T13:17:25+00:00",
+  "feed": "https://www.eea.europa.eu/en/newsroom/news/rss.xml",
+  "modo": "feed",
+  "ultime_nuove": 25
+ },
+ "ue_eiopa": {
+  "controllata": "2026-12-20T13:17:25+00:00",
+  "modo": "pagina",
+  "ultime_nuove": 20
+ },
+ "ue_jrc": {
+  "controllata": "2026-12-20T13:17:25+00:00",
+  "modo": "pagina",
+  "ultime_nuove": 10
+ },
+ "ue_mercato_interno": {
+  "controllata": "2026-12-20T13:17:25+00:00",
+  "modo": "pagina",
+  "ultime_nuove": 7
+ },
+ "ue_osha": {
+  "controllata": "2026-12-20T13:17:25+00:00",
+  "modo": "pagina",
+  "ultime_nuove": 10
+ },
+ "ue_parlamento": {
+  "controllata": "2026-12-20T13:17:25+00:00",
+  "modo": "feed",
+  "ultime_nuove": 10
+ },
+ "ue_rappresentanza_italia": {
+  "controllata": "2026-12-20T13:17:25+00:00",
+  "modo": "pagina",
+  "ultime_nuove": 10
  },
  "uni": {
   "controllata": "2026-12-20T12:51:55+00:00",
