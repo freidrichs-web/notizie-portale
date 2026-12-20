@@ -29,6 +29,8 @@ from urllib.parse import urljoin, urlparse
 import requests
 from lxml import etree
 
+import proxy_it
+
 BASE = Path(__file__).resolve().parent
 DATI = BASE / "dati"
 NOTIZIE = DATI / "notizie.csv"
@@ -41,26 +43,11 @@ ORA = datetime.now(timezone.utc)
 PUBBLICATE = DATI / "pubblicate.csv"
 MAX_GIORNI = 120
 ULTIMO_ERRORE = ""
-# Proxy di base, come nelle altre repo (proxy pubblici italiani da proxifly e proxyscrape): ogni pagina https si legge
-# prima tramite proxy; la lettura diretta si usa solo se nessun proxy risponde. Un rifiuto esplicito del sito
-# (403, 202, 429...) non si aggira cambiando proxy né leggendo direttamente: un sito che rifiuta le letture
-# automatiche resta escluso. Solo indirizzi https, con verifica del certificato: il proxy fa da tunnel cifrato e
-# non può leggere né cambiare le pagine.
-PROXY_ELENCHI = [
-    "https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/countries/IT/data.txt",
-    "https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&proxy_format=protocolipport"
-    "&format=text&country=it&timeout=10000",
-]
-# Altri elenchi di proxy italiani. Righe ip:porta (proxy http): solproxy e ProxyGenerator (Stable/Italy);
-# JSON con il protocollo: xyzs996.
-PROXY_IT_RIGHE = [
-    "https://raw.githubusercontent.com/solproxy/sol-free-proxy-list/main/countries/IT.txt",
-    "https://raw.githubusercontent.com/proxygenerator1/ProxyGenerator/main/Stable/country/Italy/ALL.txt",
-]
-PROXY_IT_XYZS = "https://cdn.jsdelivr.net/gh/xyzs996/free-proxy-health-list@main/proxies/countries/it/data.json"
-MAX_PROXY_PER_PAGINA = 15   # proxy nuovi da provare per ogni pagina, prima di passare alla lettura diretta
-MAX_PROXY_PER_GIRO = 150    # tetto complessivo di tentativi in un giro
-_proxy: dict = {"elenco": None, "buono": None, "provati": 0, "guasti": set()}
+# Proxy di base (proxy_it.py, uguale nelle altre repo): ogni pagina https si legge prima tramite un proxy pubblico
+# italiano; la lettura diretta si usa solo se nessun proxy risponde. Un rifiuto esplicito del sito (403, 202,
+# 429...) non si aggira cambiando proxy né leggendo direttamente: un sito che rifiuta le letture automatiche resta
+# escluso. Solo indirizzi https, con verifica del certificato: il proxy fa da tunnel cifrato e non può leggere né
+# cambiare le pagine.
 CAMPI = ["id", "data", "trovata", "fonte", "tipo_fonte", "ambito", "titolo", "sommario", "link", "macro",
          "specializzazioni", "duplicato_di", "gia_pubblicata"]
 PAROLE_VUOTE = set("""il lo la i gli le un uno una di a da in con su per tra fra e o ed che del dello della dei degli delle
@@ -68,92 +55,25 @@ al allo alla ai agli alle dal dallo dalla dai dagli dalle nel nello nella nei ne
 è non come più anche ecco cosa quali quale quando dove nuovo nuova nuovi nuove the of and to for on with new""".split())
 
 
-def elenco_proxy() -> list[str]:
-    if _proxy["elenco"] is None:
-        elenco = []
-        for fonte in PROXY_ELENCHI:
-            try:
-                elenco += [r.strip() for r in requests.get(fonte, timeout=30).text.split() if "://" in r]
-            except requests.RequestException as e:
-                print(f"  elenco proxy non disponibile: {str(e)[:80]}")
-        for fonte in PROXY_IT_RIGHE:
-            try:
-                elenco += [f"http://{r.strip()}" for r in requests.get(fonte, timeout=30).text.split()
-                           if re.fullmatch(r"[\d.]+:\d+", r.strip())]
-            except requests.RequestException as e:
-                print(f"  elenco proxy non disponibile: {str(e)[:80]}")
-        try:
-            schema = {"http": "http", "https": "http", "socks4": "socks4", "socks5": "socks5h"}
-            elenco += [f"{schema[p['protocol']]}://{p['host']}:{p['port']}"
-                       for p in requests.get(PROXY_IT_XYZS, timeout=30).json()
-                       if str(p.get("country", "")).upper() == "IT" and p.get("protocol") in schema]
-        except (requests.RequestException, ValueError, KeyError, TypeError) as e:
-            print(f"  elenco proxy non disponibile: {str(e)[:80]}")
-        visti = set()
-        _proxy["elenco"] = [u.replace("socks5://", "socks5h://") for u in elenco if not (u in visti or visti.add(u))]
-        print(f"  {len(_proxy['elenco'])} proxy italiani nell'elenco")
-    return _proxy["elenco"]
-
-
-def get_proxy(url: str) -> tuple[requests.Response | None, bool]:
-    """Richiesta tramite proxy: prima quello che ha già funzionato in questo giro, poi i successivi.
-    Restituisce (pagina o None, il sito ha risposto)."""
-    global ULTIMO_ERRORE
-    if not url.startswith("https://"):
-        return None, False
-    candidati = ([_proxy["buono"]] if _proxy["buono"] else []) + [
-        p for p in elenco_proxy() if p != _proxy["buono"] and p not in _proxy["guasti"]]
-    nuovi = 0
-    for p in candidati:
-        if p != _proxy["buono"]:
-            if nuovi >= MAX_PROXY_PER_PAGINA or _proxy["provati"] >= MAX_PROXY_PER_GIRO:
-                break
-            nuovi += 1
-            _proxy["provati"] += 1
-        try:
-            r = S.get(url, timeout=(8, 30), proxies={"http": p, "https": p})
-        except requests.exceptions.SSLError as e:
-            if "CERTIFICATE_VERIFY_FAILED" in str(e) or "certificate verify failed" in str(e):
-                # il certificato non valido è del sito, non del proxy: inutile provarne altri
-                ULTIMO_ERRORE = f"certificato https non valido per {url}"
-                print(f"  {ULTIMO_ERRORE}")
-                return None, True
-            _proxy["guasti"].add(p)
-            if p == _proxy["buono"]:
-                _proxy["buono"] = None
-            continue
-        except requests.RequestException:
-            _proxy["guasti"].add(p)  # proxy spento o lento: non si riprova in questo giro
-            if p == _proxy["buono"]:
-                _proxy["buono"] = None
-            continue
-        if r.status_code >= 500 and r.status_code != 522:
-            # errore del sito: si tiene il proxy e si passa alla lettura diretta
-            _proxy["buono"] = p
-            ULTIMO_ERRORE = f"risposta {r.status_code} da {url} (tramite proxy)"
-            print(f"  {ULTIMO_ERRORE}")
-            return None, False
-        if r.status_code == 522:
-            continue  # il proxy non arriva al sito: si prova il successivo
-        _proxy["buono"] = p
-        if r.status_code == 200:
-            print(f"  letta tramite proxy {p}")
-            ULTIMO_ERRORE = ""
-            return r, True
-        ULTIMO_ERRORE = f"risposta {r.status_code} da {url} (tramite proxy)"
-        print(f"  {ULTIMO_ERRORE}")
-        return None, True  # il sito ha risposto: un rifiuto non si aggira cambiando proxy
-    return None, False
-
-
 def get(url: str) -> requests.Response | None:
     """Pagina con risposta 200, altrimenti None; il motivo resta in ULTIMO_ERRORE.
     Le pagine https passano prima dal proxy di base; se nessun proxy risponde si legge direttamente.
     403, 404, 410, 429 e 202 (di solito un controllo anti-bot) non si ritentano; un timeout si ritenta una volta."""
     global ULTIMO_ERRORE
-    r, risposto = get_proxy(url)
-    if r is not None or risposto:
-        return r
+    try:
+        r = proxy_it.get(S, url, timeout=(8, 30))
+    except requests.exceptions.SSLError:
+        # il certificato non valido è del sito, non del proxy
+        ULTIMO_ERRORE = f"certificato https non valido per {url}"
+        print(f"  {ULTIMO_ERRORE}")
+        return None
+    if r is not None:
+        if r.status_code == 200:
+            ULTIMO_ERRORE = ""
+            return r
+        ULTIMO_ERRORE = f"risposta {r.status_code} da {url} (tramite proxy)"
+        print(f"  {ULTIMO_ERRORE}")
+        return None  # il sito ha risposto: un rifiuto non si aggira cambiando proxy
     if url.startswith("https://"):
         print("  nessun proxy ha risposto: lettura diretta")
     timeout = 0
