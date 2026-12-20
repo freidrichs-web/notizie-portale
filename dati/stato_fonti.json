@@ -70,9 +70,10 @@
   "ultime_nuove": 5
  },
  "ania": {
-  "controllata": "2026-12-20T17:18:02+00:00",
-  "errore": "risposta 403 da https://www.ania.it/",
-  "ultimo_errore": "2026-12-20"
+  "controllata": "2026-12-20T18:00:47+00:00",
+  "feed": "https://www.ania.it/feed/",
+  "modo": "feed",
+  "ultime_nuove": 0
  },
  "anid": {
   "controllata": "2026-12-20T17:18:02+00:00",
@@ -148,8 +149,8 @@
   "ultime_nuove": 0
  },
  "cassa_geometri": {
-  "controllata": "2026-12-20T17:45:47+00:00",
-  "errore": "certificato https non valido per https://www.cassageometri.it/",
+  "controllata": "2026-12-20T18:00:47+00:00",
+  "errore": "timeout da https://www.cassageometri.it/",
   "ultimo_errore": "2026-12-20"
  },
  "cei": {
@@ -158,9 +159,10 @@
   "ultime_nuove": 0
  },
  "cna": {
-  "controllata": "2026-12-20T17:18:02+00:00",
-  "errore": "risposta 403 da https://www.cna.it/",
-  "ultimo_errore": "2026-12-20"
+  "controllata": "2026-12-20T18:00:47+00:00",
+  "feed": "https://www.cna.it/feed/",
+  "modo": "feed",
+  "ultime_nuove": 1
  },
  "commercialisti": {
   "controllata": "2026-12-20T17:18:02+00:00",
@@ -317,13 +319,13 @@
   "ultime_nuove": 12
  },
  "idealista": {
-  "controllata": "2026-12-20T17:51:10+00:00",
-  "errore": "risposta 403 da https://www.idealista.it/news/",
+  "controllata": "2026-12-20T18:00:47+00:00",
+  "errore": "risposta 403 da https://www.idealista.it/news/ (tramite proxy)",
   "ultimo_errore": "2026-12-20"
  },
  "immobiliare_news": {
-  "controllata": "2026-12-20T17:51:10+00:00",
-  "errore": "risposta 403 da https://www.immobiliare.it/news/",
+  "controllata": "2026-12-20T18:00:47+00:00",
+  "errore": "risposta 403 da https://www.immobiliare.it/news/ (tramite proxy)",
   "ultimo_errore": "2026-12-20"
  },
  "inail": {
@@ -454,7 +456,7 @@
   "ultime_nuove": 3
  },
  "notariato": {
-  "controllata": "2026-12-20T17:45:47+00:00",
+  "controllata": "2026-12-20T18:00:47+00:00",
   "errore": "certificato https non valido per https://notariato.it/it/notizie/",
   "ultimo_errore": "2026-12-20"
  },
@@ -517,9 +519,10 @@
   "ultime_nuove": 0
  },
  "scenari_immobiliari": {
-  "controllata": "2026-12-20T17:18:02+00:00",
-  "errore": "risposta 403 da https://www.scenari-immobiliari.it/",
-  "ultimo_errore": "2026-12-20"
+  "controllata": "2026-12-20T18:00:47+00:00",
+  "feed": "https://www.scenari-immobiliari.it/feed/",
+  "modo": "feed",
+  "ultime_nuove": 10
  },
  "senato_comunicati": {
   "controllata": "2026-12-20T17:45:47+00:00",
@@ -553,9 +556,9 @@
   "ultime_nuove": 0
  },
  "tecnocasa": {
-  "controllata": "2026-12-20T17:18:02+00:00",
+  "controllata": "2026-12-20T18:00:47+00:00",
   "modo": "feed",
-  "ultime_nuove": 8
+  "ultime_nuove": 0
  },
  "teknoring": {
   "controllata": "2026-12-20T17:18:02+00:00",
