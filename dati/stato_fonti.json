@@ -208,6 +208,11 @@
   "ultime_nuove": 0,
   "ultimo_errore": "2026-12-20"
  },
+ "garante_privacy": {
+  "controllata": "2026-12-20T15:13:24+00:00",
+  "modo": "pagina",
+  "ultime_nuove": 1
+ },
  "gazzetta_ufficiale": {
   "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "pagina",
@@ -224,7 +229,7 @@
   "ultime_nuove": 0
  },
  "gse": {
-  "controllata": "2026-12-20T14:56:04+00:00",
+  "controllata": "2026-12-20T15:13:24+00:00",
   "errore": "risposta 403 da https://www.gse.it/media/comunicati-stampa",
   "ultimo_errore": "2026-12-20"
  },
