@@ -43,9 +43,10 @@
    "macro_predefinite": [
     "Impianti"
    ],
-   "attiva": true,
+   "attiva": false,
    "ambito": "IT",
-   "feed": "https://www.gse.it/_layouts/15/GSE.Internet2016/pages/GenerateFeedRSSNews.aspx"
+   "feed": "https://www.gse.it/_layouts/15/GSE.Internet2016/pages/GenerateFeedRSSNews.aspx",
+   "nota": "risposta 403 anche dal feed RSS ufficiale (20/12/2026): il sito rifiuta le letture automatiche"
   },
   "arera": {
    "nome": "ARERA",
