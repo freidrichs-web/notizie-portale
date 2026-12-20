@@ -204,7 +204,7 @@
   "ultime_nuove": 5
  },
  "fiscooggi": {
-  "controllata": "2026-12-20T16:24:45+00:00",
+  "controllata": "2026-12-20T16:29:35+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
  },
@@ -460,7 +460,7 @@
   "ultime_nuove": 0
  },
  "ue_consiglio": {
-  "controllata": "2026-12-20T16:24:45+00:00",
+  "controllata": "2026-12-20T16:29:35+00:00",
   "modo": "feed",
   "ultime_nuove": 0
  },
@@ -531,11 +531,9 @@
   "ultime_nuove": 10
  },
  "vigili_fuoco": {
-  "controllata": "2026-12-20T16:24:45+00:00",
-  "errore": "timeout da https://www.vigilfuoco.it/",
+  "controllata": "2026-12-20T16:29:35+00:00",
   "modo": "pagina",
-  "ultime_nuove": 12,
-  "ultimo_errore": "2026-12-20"
+  "ultime_nuove": 0
  },
  "zeroemission": {
   "controllata": "2026-12-20T14:56:04+00:00",
