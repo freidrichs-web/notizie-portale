@@ -22,7 +22,7 @@
    "url": "https://www.agenziaentrate.gov.it/portale/web/guest/agenzia/agenzia-comunica/novita",
    "tipo": "ufficiale",
    "macro_predefinite": [],
-   "attiva": false,
+   "attiva": true,
    "nota": "robots.txt non permette la lettura automatica",
    "ambito": "IT"
   },
@@ -42,7 +42,7 @@
    "macro_predefinite": [
     "Impianti"
    ],
-   "attiva": false,
+   "attiva": true,
    "nota": "robots.txt non permette la lettura automatica",
    "ambito": "IT"
   },
@@ -67,7 +67,7 @@
    "url": "https://www.mase.gov.it/portale/comunicati-stampa",
    "tipo": "ufficiale",
    "macro_predefinite": [],
-   "attiva": false,
+   "attiva": true,
    "nota": "robots.txt non permette la lettura automatica",
    "ambito": "IT"
   },
