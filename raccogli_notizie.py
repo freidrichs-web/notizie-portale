@@ -4,7 +4,8 @@ le novità con data, fonte, titolo, link e categorie (macro-categorie e speciali
 Regole:
 - delle fonti ufficiali salva titolo, data, link e il breve sommario del feed, quando c'è;
 - di riviste e associazioni salva il sommario che la fonte mette nel proprio feed, mai il testo dell'articolo;
-- delle riviste (tipo "rivista") salva solo titolo, data, fonte e link, e solo se hanno un feed RSS: mai il testo;
+- delle riviste (tipo "rivista") salva titolo, data, fonte e link (più il sommario del feed, se c'è): mai il testo;
+- senza feed basta la pagina o l'archivio delle notizie, perché le novità servono solo come spunto;
 - non scarica gli articoli: il testo si legge sulla fonte;
 - tiene solo le novità degli ultimi MAX_GIORNI giorni (quelle senza data restano);
 - le fonti con "solo_con_categoria" tengono solo le novità che le parole chiave assegnano a una categoria;
@@ -289,8 +290,9 @@ def data_vicino(a, link: str, titolo_ok) -> str:
     return data_da_link(link)
 
 
-def leggi_pagina(html: bytes, base: str, filtro: str | None) -> list[dict]:
-    """Elenco delle notizie da una pagina HTML: i link del contenuto principale con un titolo vero."""
+def leggi_pagina(html: bytes, base: str, filtro: str | None, titolo_min: int = 35) -> list[dict]:
+    """Elenco delle notizie da una pagina HTML: i link del contenuto principale con un titolo vero
+    (almeno titolo_min caratteri; meno per gli archivi con titoli brevi, come "N. 412 del 14 dicembre 2026")."""
     root = etree.fromstring(html, etree.HTMLParser(recover=True))
     if root is None:
         return []
@@ -301,7 +303,7 @@ def leggi_pagina(html: bytes, base: str, filtro: str | None) -> list[dict]:
     def titolo_ok(a) -> bool:
         href = a.get("href") or ""
         n = len(pulisci("".join(a.itertext())))
-        if not 35 <= n <= 300 or href.startswith(("#", "mailto:", "javascript:")):
+        if not titolo_min <= n <= 300 or href.startswith(("#", "mailto:", "javascript:")):
             return False
         return not filtro or bool(re.search(filtro, urljoin(base, href)))
 
@@ -318,9 +320,8 @@ def leggi_pagina(html: bytes, base: str, filtro: str | None) -> list[dict]:
             continue
         visti.add(url)
         data = data_vicino(a, url, titolo_ok)
-        if not data:  # titoli che iniziano con la data, come "(12/11/2026) DOC..."
-            m = re.match(r"\W*(\d{1,2}[/.]\d{1,2}[/.]\d{4})", titolo)
-            data = data_iso(m.group(1)) if m else ""
+        if not data:  # titoli con la data, come "(12/11/2026) DOC..." o "N. 412 del 14 dicembre 2026"
+            data = data_iso(titolo)
         out.append({"titolo": titolo, "link": url, "data": data, "sommario": ""})
     return out[:60]
 
@@ -474,12 +475,12 @@ def main() -> int:
                 if voci is not None:
                     st["feed"] = feed
         if voci is None:
-            if f.get("tipo") == "rivista":
-                print("  nessun feed RSS: per le riviste si leggono solo i feed")
-                segna_errore(st, "nessun feed RSS: per le riviste si leggono solo i feed")
-                continue
-            voci = leggi_pagina(r.content, f["url"], f.get("filtro_link"))
+            # senza feed basta la pagina o l'archivio delle notizie: le novità servono solo come spunto
+            voci = leggi_pagina(r.content, f["url"], f.get("filtro_link"), f.get("titolo_min", 35))
             modo = "pagina"
+            if f.get("tipo") == "rivista":  # delle riviste lette dalla pagina solo titolo, data e link
+                for v in voci:
+                    v["sommario"] = ""
         st["modo"] = modo
         st.pop("ultimo_errore", None)
         st.pop("errore", None)

@@ -1,5 +1,5 @@
 {
- "_nota": "Fonti delle novità. 'ufficiale': enti pubblici; si salvano titolo, data, link e breve sommario del feed. 'rivista': riviste di settore; si salvano solo titolo, data, fonte e link, e solo dal feed RSS. 'macro_predefinite': macro-categorie da dare sempre alle novità della fonte. 'attiva': false per spegnere una fonte. 'associazione': associazioni di categoria; si salvano solo titolo, data e link ('solo_titoli'). Non si usano come fonte le notizie dei portali immobiliari concorrenti, tranne Idealista, Immobiliare.it e Tecnocasa, accese per scelta. 'ambito': IT per le fonti italiane, UE per le istituzioni dell'Unione europea, che valgono in tutti i Paesi dell'UE. 'feed': indirizzo del feed RSS, letto per primo (senza passare dalla home). 'filtro_link': espressione regolare che i link delle notizie di una pagina devono rispettare. 'solo_con_categoria': true per le fonti generaliste, di cui si tengono solo le novità a cui le parole chiave assegnano una categoria.",
+ "_nota": "Fonti delle novità. 'ufficiale': enti pubblici; si salvano titolo, data, link e breve sommario del feed. 'rivista': riviste di settore; si salvano solo titolo, data, fonte e link; senza feed RSS basta la pagina o l'archivio delle notizie. 'macro_predefinite': macro-categorie da dare sempre alle novità della fonte. 'attiva': false per spegnere una fonte. 'associazione': associazioni di categoria; si salvano solo titolo, data e link ('solo_titoli'). Non si usano come fonte le notizie dei portali immobiliari concorrenti, tranne Idealista, Immobiliare.it e Tecnocasa, accese per scelta. 'ambito': IT per le fonti italiane, UE per le istituzioni dell'Unione europea, che valgono in tutti i Paesi dell'UE. 'feed': indirizzo del feed RSS, letto per primo (senza passare dalla home). 'titolo_min': lunghezza minima dei titoli letti da una pagina (35 se manca). 'filtro_link': espressione regolare che i link delle notizie di una pagina devono rispettare. 'solo_con_categoria': true per le fonti generaliste, di cui si tengono solo le novità a cui le parole chiave assegnano una categoria.",
  "fonti": {
   "modifiche_norme": {
    "nome": "norme-portale, leggi modificate",
@@ -290,13 +290,14 @@
    "ambito": "IT"
   },
   "teknoring": {
-   "nome": "Teknoring",
-   "url": "https://www.teknoring.com/",
+   "nome": "IPSOA Quotidiano (ex Teknoring)",
+   "url": "https://www.ipsoa.it/",
    "tipo": "rivista",
    "macro_predefinite": [],
-   "attiva": false,
-   "nota": "nessun feed RSS",
-   "ambito": "IT"
+   "ambito": "IT",
+   "filtro_link": "/documents/quotidiano/",
+   "solo_con_categoria": true,
+   "nota": "teknoring.com ora rimanda a ipsoa.it"
   },
   "fiscooggi": {
    "nome": "FiscoOggi, rivista dell'Agenzia delle Entrate",
@@ -505,9 +506,9 @@
    "url": "https://www.ilqi.it/",
    "tipo": "rivista",
    "macro_predefinite": [],
+   "ambito": "IT",
    "attiva": false,
-   "nota": "nessun feed RSS",
-   "ambito": "IT"
+   "nota": "la pagina carica le notizie con JavaScript: non c'è un elenco leggibile né un feed"
   },
   "requadro": {
    "nome": "Requadro",
@@ -533,9 +534,9 @@
    "macro_predefinite": [
     "Cura della casa"
    ],
+   "ambito": "IT",
    "attiva": false,
-   "nota": "nessun feed RSS",
-   "ambito": "IT"
+   "nota": "la pagina carica le notizie con JavaScript: non c'è un elenco leggibile né un feed"
   },
   "ue_parlamento": {
    "nome": "Parlamento europeo, notizie",
@@ -1068,15 +1069,15 @@
   "aicarr": {
    "nome": "AiCARR, climatizzazione",
    "url": "https://www.aicarr.org/News/newsletter_archivio.aspx",
-   "filtro_link": "Newsletter\\d+",
+   "filtro_link": "Newsletter/Newsletter\\d+\\.aspx",
    "tipo": "associazione",
    "macro_predefinite": [
     "Impianti"
    ],
    "solo_titoli": true,
    "ambito": "IT",
-   "attiva": false,
-   "nota": "il sito non ha né un feed né una pagina con l'elenco delle notizie (solo l'archivio delle newsletter): spenta finché non ne pubblica una"
+   "nota": "nessun elenco di notizie: si legge l'archivio delle newsletter (un numero per novità)",
+   "titolo_min": 10
   },
   "geologi": {
    "nome": "Consiglio Nazionale dei Geologi",
@@ -1202,14 +1203,15 @@
    "nota": "il certificato https del sito non si verifica: finché non lo correggono la lettura fallisce (non si disattiva la verifica)"
   },
   "tecnocasa": {
-   "nome": "Tecnocasa, ufficio studi",
-   "url": "https://news.tecnocasa.it/",
+   "nome": "Tecnocasa, ufficio stampa",
+   "url": "https://news.tecnocasagroup.it/ufficio-stampa/",
    "tipo": "rivista",
    "macro_predefinite": [],
    "solo_con_categoria": true,
    "ambito": "IT",
    "attiva": true,
-   "nota": "rete di agenzie con portale di annunci, accesa per scelta (eccezione alla regola sui concorrenti)"
+   "nota": "rete di agenzie con portale di annunci, accesa per scelta (eccezione alla regola sui concorrenti)",
+   "feed": "https://news.tecnocasagroup.it/ufficio-stampa/feed/"
   },
   "idealista": {
    "nome": "Idealista, news",
