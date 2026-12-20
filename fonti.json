@@ -924,8 +924,7 @@
    "solo_titoli": true,
    "solo_con_categoria": true,
    "ambito": "IT",
-   "attiva": false,
-   "nota": "timeout anche da GitHub (20/12/2026)"
+   "attiva": true
   },
   "federcasa": {
    "nome": "Federcasa, edilizia residenziale pubblica",
