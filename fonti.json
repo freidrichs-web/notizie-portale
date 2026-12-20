@@ -13,7 +13,7 @@
    "url": "https://www.gazzettaufficiale.it/",
    "tipo": "ufficiale",
    "macro_predefinite": [],
-   "filtro_link": "caricaDettaglioAtto"
+   "filtro_link": "eli/id|caricaDettaglio|atto/serie_generale"
   },
   "agenzia_entrate": {
    "nome": "Agenzia delle Entrate",
@@ -75,7 +75,9 @@
    "nome": "Ministero del Lavoro",
    "url": "https://www.lavoro.gov.it/taxonomy/term/146",
    "tipo": "ufficiale",
-   "macro_predefinite": []
+   "macro_predefinite": [],
+   "attiva": false,
+   "nota": "pagina letta senza notizie"
   },
   "inail": {
    "nome": "INAIL",
@@ -85,7 +87,7 @@
   },
   "ispettorato": {
    "nome": "Ispettorato Nazionale del Lavoro",
-   "url": "https://www.ispettorato.gov.it/feed/",
+   "url": "https://www.ispettorato.gov.it/",
    "tipo": "ufficiale",
    "macro_predefinite": [
     "Edilizia e finiture"
@@ -97,7 +99,9 @@
    "tipo": "ufficiale",
    "macro_predefinite": [
     "Cura della casa"
-   ]
+   ],
+   "attiva": false,
+   "nota": "pagina delle notizie non trovata"
   },
   "ispra": {
    "nome": "ISPRA",
@@ -163,7 +167,9 @@
    "tipo": "ufficiale",
    "macro_predefinite": [
     "Progettazione e tecnici"
-   ]
+   ],
+   "attiva": false,
+   "nota": "feed senza notizie"
   },
   "geometri": {
    "nome": "Consiglio Nazionale dei Geometri",
@@ -258,7 +264,9 @@
    "macro_predefinite": [
     "Consulenza e servizi"
    ],
-   "solo_titoli": true
+   "solo_titoli": true,
+   "attiva": false,
+   "nota": "robots.txt non permette la lettura automatica"
   },
   "masaf": {
    "nome": "Ministero dell'Agricoltura",
@@ -274,7 +282,9 @@
    "tipo": "ufficiale",
    "macro_predefinite": [
     "Cura della casa"
-   ]
+   ],
+   "attiva": false,
+   "nota": "pagina letta senza notizie"
   },
   "regioni": {
    "nome": "Conferenza delle Regioni",
@@ -307,7 +317,9 @@
    "macro_predefinite": [
     "Consulenza e servizi"
    ],
-   "solo_titoli": true
+   "solo_titoli": true,
+   "attiva": false,
+   "nota": "il sito blocca le letture automatiche"
   },
   "anit": {
    "nome": "ANIT, isolamento termico e acustico",
@@ -334,7 +346,9 @@
    "macro_predefinite": [
     "Impianti"
    ],
-   "solo_titoli": true
+   "solo_titoli": true,
+   "attiva": false,
+   "nota": "pagina letta senza notizie"
   },
   "unicmi": {
    "nome": "UNICMI, serramenti e facciate",
@@ -343,7 +357,9 @@
    "macro_predefinite": [
     "Infissi e legno"
    ],
-   "solo_titoli": true
+   "solo_titoli": true,
+   "attiva": false,
+   "nota": "pagina letta senza notizie"
   },
   "federlegno": {
    "nome": "FederlegnoArredo",
@@ -410,7 +426,9 @@
    "nome": "Infobuild",
    "url": "https://www.infobuild.it/",
    "tipo": "rivista",
-   "macro_predefinite": []
+   "macro_predefinite": [],
+   "attiva": false,
+   "nota": "feed senza notizie"
   },
   "monitorimmobiliare": {
    "nome": "Monitorimmobiliare",
@@ -422,7 +440,9 @@
    "nome": "Il Quotidiano Immobiliare",
    "url": "https://www.ilqi.it/",
    "tipo": "rivista",
-   "macro_predefinite": []
+   "macro_predefinite": [],
+   "attiva": false,
+   "nota": "nessun feed RSS"
   },
   "requadro": {
    "nome": "Requadro",
@@ -436,7 +456,9 @@
    "tipo": "rivista",
    "macro_predefinite": [
     "Consulenza e servizi"
-   ]
+   ],
+   "attiva": false,
+   "nota": "il sito rifiuta le letture automatiche (403)"
   },
   "cosedicasa": {
    "nome": "Cose di Casa",
@@ -444,7 +466,9 @@
    "tipo": "rivista",
    "macro_predefinite": [
     "Cura della casa"
-   ]
+   ],
+   "attiva": false,
+   "nota": "nessun feed RSS"
   }
  }
 }
