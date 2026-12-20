@@ -3,8 +3,8 @@
  "fonti": {
   "modifiche_norme": {
    "nome": "norme-portale, leggi modificate",
-   "url": "https://raw.githubusercontent.com/addisfederico-web/norme-portale/main/dati/modifiche.csv",
-   "link": "https://github.com/addisfederico-web/norme-portale/blob/main/dati/modifiche.csv",
+   "url": "https://raw.githubusercontent.com/freidrichs-web/norme-portale/main/dati/modifiche.csv",
+   "link": "https://github.com/freidrichs-web/norme-portale/blob/main/dati/modifiche.csv",
    "tipo": "norme",
    "macro_predefinite": [],
    "ambito": "IT"
