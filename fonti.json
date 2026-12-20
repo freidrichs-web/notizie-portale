@@ -973,6 +973,259 @@
    "feed": "https://www.senato.it/rss/83513/rssnotizie.xml",
    "solo_con_categoria": true,
    "ambito": "IT"
+  },
+  "anfus": {
+   "nome": "ANFUS, fumisti e spazzacamini",
+   "url": "https://anfus.org/",
+   "feed": "https://anfus.org/feed/",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Cura della casa"
+   ],
+   "solo_titoli": true,
+   "ambito": "IT"
+  },
+  "motus_e": {
+   "nome": "Motus-E, mobilità elettrica",
+   "url": "https://www.motus-e.org/",
+   "feed": "https://www.motus-e.org/feed/",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Impianti"
+   ],
+   "solo_titoli": true,
+   "ambito": "IT"
+  },
+  "assovetro": {
+   "nome": "Assovetro, industria del vetro",
+   "url": "https://www.assovetro.it/",
+   "feed": "https://www.assovetro.it/feed/",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Infissi e legno"
+   ],
+   "solo_titoli": true,
+   "ambito": "IT"
+  },
+  "aipi": {
+   "nome": "AIPI, progettisti d'interni",
+   "url": "https://www.aipi.it/",
+   "feed": "https://www.aipi.it/feed/",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Progettazione e tecnici"
+   ],
+   "solo_titoli": true,
+   "ambito": "IT"
+  },
+  "assiv": {
+   "nome": "ASSIV, vigilanza privata",
+   "url": "https://www.assiv.it/",
+   "feed": "https://www.assiv.it/feed/",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Consulenza e servizi"
+   ],
+   "solo_titoli": true,
+   "ambito": "IT"
+  },
+  "anfit": {
+   "nome": "ANFIT, finestre e tapparelle",
+   "url": "https://www.anfit.it/",
+   "feed": "https://www.anfit.it/feed/",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Infissi e legno"
+   ],
+   "solo_titoli": true,
+   "ambito": "IT"
+  },
+  "anima": {
+   "nome": "ANIMA, Confindustria meccanica",
+   "url": "https://www.anima.it/",
+   "feed": "https://www.anima.it/rss.xml",
+   "tipo": "associazione",
+   "macro_predefinite": [],
+   "solo_titoli": true,
+   "solo_con_categoria": true,
+   "ambito": "IT"
+  },
+  "anacam": {
+   "nome": "ANACAM, ascensori",
+   "url": "https://www.anacam.it/it/notizie.html",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Impianti"
+   ],
+   "solo_titoli": true,
+   "ambito": "IT",
+   "feed": "https://www.anacam.it/it/notizie.feed?type=rss"
+  },
+  "aicarr": {
+   "nome": "AiCARR, climatizzazione",
+   "url": "https://www.aicarr.org/News/newsletter_archivio.aspx",
+   "filtro_link": "Newsletter\\d+",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Impianti"
+   ],
+   "solo_titoli": true,
+   "ambito": "IT",
+   "attiva": false,
+   "nota": "il sito non ha né un feed né una pagina con l'elenco delle notizie (solo l'archivio delle newsletter): spenta finché non ne pubblica una"
+  },
+  "geologi": {
+   "nome": "Consiglio Nazionale dei Geologi",
+   "url": "https://www.cngeologi.it/Comunicazione/comunicati-stampa",
+   "tipo": "ufficiale",
+   "macro_predefinite": [
+    "Progettazione e tecnici"
+   ],
+   "ambito": "IT"
+  },
+  "protezione_civile": {
+   "nome": "Protezione Civile",
+   "url": "https://www.protezionecivile.gov.it/it/attualit-/",
+   "tipo": "ufficiale",
+   "macro_predefinite": [],
+   "solo_con_categoria": true,
+   "ambito": "IT"
+  },
+  "cultura": {
+   "nome": "Ministero della Cultura, comunicati",
+   "url": "https://cultura.gov.it/comunicati/comunicati-stampa",
+   "filtro_link": "/comunicato/\\d+",
+   "tipo": "ufficiale",
+   "macro_predefinite": [],
+   "solo_con_categoria": true,
+   "ambito": "IT"
+  },
+  "infoimpianti": {
+   "nome": "Infoimpianti",
+   "url": "https://www.infoimpianti.it/",
+   "feed": "https://www.infoimpianti.it/feed/",
+   "tipo": "rivista",
+   "macro_predefinite": [
+    "Impianti"
+   ],
+   "ambito": "IT"
+  },
+  "guidafinestra": {
+   "nome": "GuidaFinestra",
+   "url": "https://www.guidafinestra.it/",
+   "feed": "https://www.guidafinestra.it/feed/",
+   "tipo": "rivista",
+   "macro_predefinite": [
+    "Infissi e legno"
+   ],
+   "ambito": "IT"
+  },
+  "giornale_architettura": {
+   "nome": "Il Giornale dell'Architettura",
+   "url": "https://ilgiornaledellarchitettura.com/",
+   "feed": "https://ilgiornaledellarchitettura.com/feed/",
+   "tipo": "rivista",
+   "macro_predefinite": [],
+   "solo_con_categoria": true,
+   "ambito": "IT"
+  },
+  "nomisma": {
+   "nome": "Nomisma",
+   "url": "https://www.nomisma.it/",
+   "feed": "https://www.nomisma.it/feed/",
+   "tipo": "rivista",
+   "macro_predefinite": [],
+   "solo_con_categoria": true,
+   "ambito": "IT"
+  },
+  "greenreport": {
+   "nome": "Greenreport",
+   "url": "https://www.greenreport.it/",
+   "feed": "https://www.greenreport.it/?format=feed&type=rss",
+   "tipo": "rivista",
+   "macro_predefinite": [],
+   "solo_con_categoria": true,
+   "ambito": "IT"
+  },
+  "puntosicuro": {
+   "nome": "PuntoSicuro, sicurezza sul lavoro",
+   "url": "https://www.puntosicuro.it/",
+   "feed": "https://www.puntosicuro.it/feed.rss",
+   "tipo": "rivista",
+   "macro_predefinite": [],
+   "solo_con_categoria": true,
+   "ambito": "IT"
+  },
+  "ania": {
+   "nome": "ANIA, imprese assicuratrici",
+   "url": "https://www.ania.it/",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Consulenza e servizi"
+   ],
+   "solo_titoli": true,
+   "ambito": "IT",
+   "nota": "da qui risponde 403"
+  },
+  "cna": {
+   "nome": "CNA, artigianato e piccola impresa",
+   "url": "https://www.cna.it/",
+   "tipo": "associazione",
+   "macro_predefinite": [],
+   "solo_titoli": true,
+   "solo_con_categoria": true,
+   "ambito": "IT",
+   "nota": "da qui risponde 403"
+  },
+  "scenari_immobiliari": {
+   "nome": "Scenari Immobiliari",
+   "url": "https://www.scenari-immobiliari.it/",
+   "tipo": "associazione",
+   "macro_predefinite": [],
+   "solo_titoli": true,
+   "solo_con_categoria": true,
+   "ambito": "IT",
+   "nota": "istituto di ricerca; da qui risponde 403"
+  },
+  "cassa_geometri": {
+   "nome": "Cassa Geometri",
+   "url": "https://www.cassageometri.it/",
+   "tipo": "ufficiale",
+   "macro_predefinite": [
+    "Progettazione e tecnici"
+   ],
+   "ambito": "IT",
+   "nota": "il certificato https del sito non si verifica: finché non lo correggono la lettura fallisce (non si disattiva la verifica)"
+  },
+  "tecnocasa": {
+   "nome": "Tecnocasa, ufficio studi",
+   "url": "https://news.tecnocasa.it/",
+   "tipo": "rivista",
+   "macro_predefinite": [],
+   "solo_con_categoria": true,
+   "ambito": "IT",
+   "attiva": false,
+   "nota": "rete di agenzie con portale di annunci: spenta per la regola sui concorrenti, 'attiva': true per accenderla"
+  },
+  "idealista": {
+   "nome": "Idealista, news",
+   "url": "https://www.idealista.it/news/",
+   "tipo": "rivista",
+   "macro_predefinite": [],
+   "solo_con_categoria": true,
+   "ambito": "IT",
+   "attiva": false,
+   "nota": "portale immobiliare concorrente: spenta per la regola sui concorrenti, 'attiva': true per accenderla; da qui risponde 403"
+  },
+  "immobiliare_news": {
+   "nome": "Immobiliare.it, news",
+   "url": "https://www.immobiliare.it/news/",
+   "tipo": "rivista",
+   "macro_predefinite": [],
+   "solo_con_categoria": true,
+   "ambito": "IT",
+   "attiva": false,
+   "nota": "portale immobiliare concorrente: spenta per la regola sui concorrenti, 'attiva': true per accenderla; da qui risponde 403"
   }
  }
 }
