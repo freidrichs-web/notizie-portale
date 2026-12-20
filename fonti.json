@@ -1,0 +1,238 @@
+{
+ "_nota": "Fonti delle novità. 'ufficiale': enti pubblici; si salvano titolo, data, link e breve sommario del feed. 'rivista': riviste di settore; si salvano solo titolo, data, fonte e link, e solo dal feed RSS. 'macro_predefinite': macro-categorie da dare sempre alle novità della fonte. 'attiva': false per spegnere una fonte. Prima di ogni lettura lo script controlla il robots.txt del sito.",
+ "fonti": {
+  "modifiche_norme": {
+   "nome": "norme-portale, leggi modificate",
+   "url": "https://raw.githubusercontent.com/addisfederico-web/norme-portale/main/dati/modifiche.csv",
+   "link": "https://github.com/addisfederico-web/norme-portale/blob/main/dati/modifiche.csv",
+   "tipo": "norme",
+   "macro_predefinite": []
+  },
+  "gazzetta_ufficiale": {
+   "nome": "Gazzetta Ufficiale",
+   "url": "https://www.gazzettaufficiale.it/",
+   "tipo": "ufficiale",
+   "macro_predefinite": []
+  },
+  "agenzia_entrate": {
+   "nome": "Agenzia delle Entrate",
+   "url": "https://www.agenziaentrate.gov.it/portale/web/guest/agenzia/agenzia-comunica/novita",
+   "tipo": "ufficiale",
+   "macro_predefinite": []
+  },
+  "enea_efficienza": {
+   "nome": "ENEA, efficienza energetica",
+   "url": "https://www.efficienzaenergetica.enea.it/media/news.html",
+   "tipo": "ufficiale",
+   "macro_predefinite": [
+    "Impianti"
+   ]
+  },
+  "gse": {
+   "nome": "GSE",
+   "url": "https://www.gse.it/media/comunicati-stampa",
+   "tipo": "ufficiale",
+   "macro_predefinite": [
+    "Impianti"
+   ]
+  },
+  "arera": {
+   "nome": "ARERA",
+   "url": "https://www.arera.it/comunicati-stampa",
+   "tipo": "ufficiale",
+   "macro_predefinite": [
+    "Impianti"
+   ]
+  },
+  "mimit": {
+   "nome": "Ministero delle Imprese e del Made in Italy",
+   "url": "https://www.mimit.gov.it/it/notizie-stampa",
+   "tipo": "ufficiale",
+   "macro_predefinite": []
+  },
+  "mase": {
+   "nome": "Ministero dell'Ambiente e della Sicurezza Energetica",
+   "url": "https://www.mase.gov.it/portale/comunicati-stampa",
+   "tipo": "ufficiale",
+   "macro_predefinite": []
+  },
+  "mit": {
+   "nome": "Ministero delle Infrastrutture e dei Trasporti",
+   "url": "https://www.mit.gov.it/comunicazione/news",
+   "tipo": "ufficiale",
+   "macro_predefinite": [
+    "Edilizia e finiture"
+   ]
+  },
+  "lavoro": {
+   "nome": "Ministero del Lavoro",
+   "url": "https://www.lavoro.gov.it/notizie",
+   "tipo": "ufficiale",
+   "macro_predefinite": []
+  },
+  "inail": {
+   "nome": "INAIL",
+   "url": "https://www.inail.it/portale/it/inail-comunica/news.html",
+   "tipo": "ufficiale",
+   "macro_predefinite": []
+  },
+  "ispettorato": {
+   "nome": "Ispettorato Nazionale del Lavoro",
+   "url": "https://www.ispettorato.gov.it/notizie/",
+   "tipo": "ufficiale",
+   "macro_predefinite": [
+    "Edilizia e finiture"
+   ]
+  },
+  "albo_gestori": {
+   "nome": "Albo Nazionale Gestori Ambientali",
+   "url": "https://www.albonazionalegestoriambientali.it/",
+   "tipo": "ufficiale",
+   "macro_predefinite": [
+    "Cura della casa"
+   ]
+  },
+  "ispra": {
+   "nome": "ISPRA",
+   "url": "https://www.isprambiente.gov.it/it/news",
+   "tipo": "ufficiale",
+   "macro_predefinite": []
+  },
+  "vigili_fuoco": {
+   "nome": "Vigili del Fuoco",
+   "url": "https://www.vigilfuoco.it/",
+   "tipo": "ufficiale",
+   "macro_predefinite": []
+  },
+  "ivass": {
+   "nome": "IVASS",
+   "url": "https://www.ivass.it/media/comunicati/index.html",
+   "tipo": "ufficiale",
+   "macro_predefinite": [
+    "Consulenza e servizi"
+   ]
+  },
+  "oam": {
+   "nome": "OAM",
+   "url": "https://www.organismo-am.it/",
+   "tipo": "ufficiale",
+   "macro_predefinite": [
+    "Consulenza e servizi"
+   ]
+  },
+  "banca_italia": {
+   "nome": "Banca d'Italia",
+   "url": "https://www.bancaditalia.it/media/comunicati/index.html",
+   "tipo": "ufficiale",
+   "macro_predefinite": [
+    "Consulenza e servizi"
+   ]
+  },
+  "notariato": {
+   "nome": "Consiglio Nazionale del Notariato",
+   "url": "https://notariato.it/it/notizie/",
+   "tipo": "ufficiale",
+   "macro_predefinite": [
+    "Consulenza e servizi"
+   ]
+  },
+  "ingegneri": {
+   "nome": "Consiglio Nazionale degli Ingegneri",
+   "url": "https://www.cni.it/media-ing/news",
+   "tipo": "ufficiale",
+   "macro_predefinite": [
+    "Progettazione e tecnici"
+   ]
+  },
+  "architetti": {
+   "nome": "Consiglio Nazionale degli Architetti",
+   "url": "https://www.awn.it/news",
+   "tipo": "ufficiale",
+   "macro_predefinite": [
+    "Progettazione e tecnici"
+   ]
+  },
+  "geometri": {
+   "nome": "Consiglio Nazionale dei Geometri",
+   "url": "https://www.cng.it/",
+   "tipo": "ufficiale",
+   "macro_predefinite": [
+    "Progettazione e tecnici"
+   ]
+  },
+  "uni": {
+   "nome": "UNI, nuove norme (solo titoli)",
+   "url": "https://www.uni.com/",
+   "tipo": "ufficiale",
+   "macro_predefinite": []
+  },
+  "cei": {
+   "nome": "CEI, notizie (solo titoli)",
+   "url": "https://www.ceinorme.it/it/news/",
+   "tipo": "ufficiale",
+   "macro_predefinite": [
+    "Impianti"
+   ]
+  },
+  "commissione_ue_energia": {
+   "nome": "Commissione europea, energia",
+   "url": "https://energy.ec.europa.eu/news_en",
+   "tipo": "ufficiale",
+   "macro_predefinite": [
+    "Impianti"
+   ]
+  },
+  "edilportale": {
+   "nome": "Edilportale",
+   "url": "https://www.edilportale.com/",
+   "tipo": "rivista",
+   "macro_predefinite": []
+  },
+  "ingenio": {
+   "nome": "Ingenio",
+   "url": "https://www.ingenio-web.it/",
+   "tipo": "rivista",
+   "macro_predefinite": []
+  },
+  "lavori_pubblici": {
+   "nome": "LavoriPubblici.it",
+   "url": "https://www.lavoripubblici.it/",
+   "tipo": "rivista",
+   "macro_predefinite": []
+  },
+  "casa_clima": {
+   "nome": "Casa&Clima",
+   "url": "https://www.casaeclima.com/",
+   "tipo": "rivista",
+   "macro_predefinite": []
+  },
+  "qualenergia": {
+   "nome": "QualEnergia",
+   "url": "https://www.qualenergia.it/",
+   "tipo": "rivista",
+   "macro_predefinite": [
+    "Impianti"
+   ]
+  },
+  "ediltecnico": {
+   "nome": "Ediltecnico",
+   "url": "https://www.ediltecnico.it/",
+   "tipo": "rivista",
+   "macro_predefinite": []
+  },
+  "infobuild_energia": {
+   "nome": "Infobuildenergia",
+   "url": "https://www.infobuildenergia.it/",
+   "tipo": "rivista",
+   "macro_predefinite": [
+    "Impianti"
+   ]
+  },
+  "teknoring": {
+   "nome": "Teknoring",
+   "url": "https://www.teknoring.com/",
+   "tipo": "rivista",
+   "macro_predefinite": []
+  }
+ }
+}

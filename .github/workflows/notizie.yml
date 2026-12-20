@@ -1,0 +1,47 @@
+name: Raccogli notizie
+
+# Ogni mattina legge le fonti di fonti.json e aggiunge le novità a dati/notizie.csv.
+# A mano: Actions > Raccogli notizie > Run workflow (chiavi di fonti.json, vuoto = tutte le attive).
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+    inputs:
+      fonti:
+        description: "Chiavi di fonti.json separate da spazio (vuoto = tutte le attive)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: notizie
+  cancel-in-progress: false
+
+jobs:
+  raccogli:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - run: pip install -r requirements.txt
+      - name: Raccogli
+        run: python raccogli_notizie.py ${{ inputs.fonti }}
+      - name: Salva i dati
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A dati
+          if git diff --cached --quiet; then echo "Nessuna novità"; exit 0; fi
+          git commit -q -m "Notizie $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do
+            git pull -q --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push -q && exit 0
+            sleep 10
+          done
+          exit 1

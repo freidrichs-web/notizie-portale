@@ -1,0 +1,415 @@
+{
+ "_nota": "Parole chiave per assegnare macro-categorie e specializzazioni (minuscole, si cercano a inizio parola nel titolo e nel sommario). Si correggono qui o dal pannello admin.",
+ "Edilizia e finiture": {
+  "Costruzione su commissione": [
+   "costruzione di nuovi edifici",
+   "nuove costruzioni",
+   "permesso di costruire"
+  ],
+  "Ristrutturazioni": [
+   "ristruttura",
+   "manutenzione straordinaria",
+   "cila",
+   "scia",
+   "sanatoria",
+   "salva casa",
+   "testo unico dell'edilizia",
+   "bonus casa",
+   "bonus ristrutturazioni"
+  ],
+  "Cappotto e isolamento": [
+   "cappotto",
+   "isolamento termico",
+   "coibentaz"
+  ],
+  "Imbianchini": [
+   "tinteggiatur",
+   "imbianc",
+   "pittur"
+  ],
+  "Piastrellisti": [
+   "piastrell",
+   "pavimentaz"
+  ],
+  "Tetti e impermeabilizzazioni": [
+   "tetto",
+   "tetti",
+   "copertur",
+   "impermeabilizz",
+   "grondai"
+  ],
+  "Cartongesso": [
+   "cartongesso"
+  ],
+  "Bonifica amianto": [
+   "amianto",
+   "eternit"
+  ],
+  "Parquettisti": [
+   "parquet"
+  ],
+  "Muratori e piccole opere murarie": [
+   "opere murarie",
+   "muratur"
+  ],
+  "Facciate e ponteggi": [
+   "facciat",
+   "ponteggi",
+   "bonus facciate"
+  ],
+  "Scavi e movimento terra": [
+   "scavi",
+   "movimento terra",
+   "escavator",
+   "terre e rocce da scavo"
+  ],
+  "Demolizioni": [
+   "demolizion"
+  ],
+  "Case prefabbricate e in legno": [
+   "prefabbricat",
+   "case in legno",
+   "edifici in legno"
+  ],
+  "Deumidificazione e muffa": [
+   "umidità",
+   "muffa",
+   "risalita capillare",
+   "deumidific"
+  ],
+  "Marmisti": [
+   "marmo",
+   "marmist"
+  ],
+  "Verande, pergolati e tettoie": [
+   "veranda",
+   "verande",
+   "pergolat",
+   "tettoi"
+  ],
+  "Insonorizzazione": [
+   "acustic",
+   "insonorizz",
+   "rumore"
+  ],
+  "Restauratori": [
+   "restaur",
+   "beni culturali",
+   "vincolo paesaggistico",
+   "immobili vincolati"
+  ],
+  "_Cantieri": [
+   "cantier",
+   "patente a crediti",
+   "sicurezza sul lavoro",
+   "sismabonus",
+   "norme tecniche per le costruzioni",
+   "ntc"
+  ]
+ },
+ "Impianti": {
+  "Idraulici": [
+   "idraulic",
+   "impianto idrico",
+   "acqua calda sanitaria"
+  ],
+  "Elettricisti": [
+   "impianto elettrico",
+   "impianti elettrici",
+   "elettricist",
+   "cei 64-8"
+  ],
+  "Fotovoltaico": [
+   "fotovoltaic",
+   "pannelli solari",
+   "comunità energetiche",
+   "cer ",
+   "autoconsumo",
+   "accumulo"
+  ],
+  "Caldaie e climatizzazione": [
+   "caldai",
+   "climatizz",
+   "condizionator",
+   "pompa di calore",
+   "pompe di calore",
+   "f-gas",
+   "gas fluorurati",
+   "libretto di impianto",
+   "impianti termici",
+   "conto termico"
+  ],
+  "Allarmi e domotica": [
+   "allarm",
+   "domotic",
+   "videosorveglianz"
+  ],
+  "Antennisti": [
+   "antenn",
+   "parabol",
+   "digitale terrestre",
+   "dvb-t2"
+  ],
+  "Ascensori e montascale": [
+   "ascensor",
+   "montascal",
+   "barriere architettoniche"
+  ],
+  "Colonnine di ricarica": [
+   "colonnin",
+   "ricarica dei veicoli",
+   "wallbox",
+   "auto elettric"
+  ],
+  "Piscine": [
+   "piscin"
+  ],
+  "Pozzi e irrigazione": [
+   "pozzi",
+   "pozzo",
+   "irrigazion"
+  ],
+  "Stufe e camini": [
+   "stufa",
+   "stufe",
+   "camin",
+   "pellet",
+   "biomass"
+  ],
+  "Riparazione elettrodomestici": [
+   "elettrodomestic",
+   "etichetta energetica",
+   "ecodesign"
+  ],
+  "Trattamento dell'acqua": [
+   "addolcitor",
+   "depurazione dell'acqua",
+   "acqua potabile",
+   "legionell"
+  ],
+  "_Generale": [
+   "dm 37/2008",
+   "dichiarazione di conformità",
+   "impiantist",
+   "efficienza energetica",
+   "prestazione energetica",
+   "case green",
+   "epbd"
+  ]
+ },
+ "Infissi e legno": {
+  "Serramenti e zanzariere": [
+   "serrament",
+   "infiss",
+   "finestr",
+   "zanzarier",
+   "portoni"
+  ],
+  "Fabbri": [
+   "fabbr",
+   "serratur",
+   "porte blindate"
+  ],
+  "Falegnami": [
+   "falegnam",
+   "mobili su misura"
+  ],
+  "Vetrai": [
+   "vetr"
+  ],
+  "Tende e tapparelle": [
+   "tende da sole",
+   "schermature solari",
+   "tapparell"
+  ],
+  "Cancelli e recinzioni": [
+   "cancell",
+   "recinzion"
+  ],
+  "Tappezzieri": [
+   "tappezz"
+  ]
+ },
+ "Cura della casa": {
+  "Pulizie": [
+   "impresa di pulizi",
+   "imprese di pulizi",
+   "sanificazion"
+  ],
+  "Giardinieri": [
+   "giardin",
+   "manutentore del verde",
+   "verde privato",
+   "bonus verde"
+  ],
+  "Tuttofare": [
+   "piccoli lavori",
+   "manutenzione ordinaria"
+  ],
+  "Disinfestazioni": [
+   "disinfestaz",
+   "derattizzaz",
+   "zanzara tigre",
+   "blatte",
+   "termiti"
+  ],
+  "Spurghi": [
+   "spurgo",
+   "spurghi",
+   "pozzi neri",
+   "fognatur",
+   "fosse settiche"
+  ],
+  "Traslochi e sgomberi": [
+   "traslochi",
+   "trasloco",
+   "sgombero",
+   "sgomberi",
+   "facchinaggio"
+  ],
+  "Spazzacamini": [
+   "canna fumaria",
+   "canne fumarie",
+   "spazzacamin"
+  ],
+  "Lavaggio tappeti, divani e materassi": [
+   "tappeti",
+   "materass",
+   "divani",
+   "tintolavanderi"
+  ],
+  "Montaggio mobili": [
+   "montaggio mobili"
+  ],
+  "Potatura e abbattimento alberi": [
+   "potatur",
+   "abbattimento degli alberi",
+   "alberi"
+  ],
+  "Paesaggisti": [
+   "paesaggist",
+   "giardini pensili",
+   "terrazzi verdi"
+  ],
+  "Smaltimento rifiuti e macerie": [
+   "rifiuti",
+   "macerie",
+   "inerti",
+   "raee"
+  ]
+ },
+ "Progettazione e tecnici": {
+  "Architetti e geometri": [
+   "architett",
+   "geometr",
+   "catast",
+   "agibilità",
+   "stato legittimo"
+  ],
+  "Certificatori APE": [
+   "ape ",
+   "attestato di prestazione energetica",
+   "certificazione energetica",
+   "siape"
+  ],
+  "Interior designer": [
+   "interior design",
+   "arredament"
+  ],
+  "Home staging": [
+   "home staging"
+  ],
+  "Geologi": [
+   "geolog",
+   "relazione geologica",
+   "frane",
+   "rischio idrogeologico"
+  ],
+  "Ingegneri strutturisti": [
+   "ingegner",
+   "struttural",
+   "sismic",
+   "antisismic",
+   "verifica di vulnerabilità"
+  ],
+  "Agronomi": [
+   "agronom",
+   "terreni agricoli",
+   "fondi rustici"
+  ],
+  "Coordinatori della sicurezza in cantiere": [
+   "coordinatore della sicurezza",
+   "coordinatori della sicurezza",
+   "psc",
+   "pos "
+  ]
+ },
+ "Consulenza e servizi": {
+  "Notai": [
+   "notai",
+   "notaio",
+   "notariato",
+   "rogito",
+   "compravendit"
+  ],
+  "Avvocati immobiliari": [
+   "avvocat",
+   "sfratt",
+   "locazion",
+   "morosità",
+   "contenzios"
+  ],
+  "Commercialisti": [
+   "commercialist",
+   "cedolare secca",
+   "imu",
+   "tari",
+   "detrazion",
+   "dichiarazione dei redditi",
+   "730",
+   "visto di conformità"
+  ],
+  "Mutui e mediazione creditizia": [
+   "mutu",
+   "tassi d'interesse",
+   "tasso bce",
+   "euribor",
+   "mediatori creditizi",
+   "oam",
+   "surroga"
+  ],
+  "Assicurazioni": [
+   "assicuraz",
+   "polizz",
+   "ivass",
+   "catastrofal",
+   "eventi catastrofali"
+  ],
+  "Amministratori di condominio": [
+   "condomin",
+   "amministratore di condominio",
+   "amministratori di condominio"
+  ],
+  "Property manager": [
+   "affitti brevi",
+   "locazioni brevi",
+   "cin ",
+   "codice identificativo nazionale",
+   "airbnb",
+   "turistic"
+  ],
+  "Portierato e vigilanza": [
+   "vigilanza",
+   "portierat",
+   "sicurezza privata"
+  ],
+  "Consulenti bonus edilizi": [
+   "superbonus",
+   "ecobonus",
+   "bonus edilizi",
+   "cessione del credito",
+   "sconto in fattura",
+   "conto termico"
+  ]
+ }
+}
