@@ -6,7 +6,7 @@ Novità per il mondo della casa, divise per macro-categoria e specializzazione d
 
 | File | Contenuto |
 |---|---|
-| `dati/notizie.csv` | Una riga per novità: data, giorno in cui è stata trovata, fonte, tipo di fonte, titolo, breve sommario (solo fonti ufficiali), link, macro-categorie e specializzazioni separate da `\|`, ambito (`IT` o `UE`), `duplicato_di` (id della stessa notizia già arrivata da un'altra fonte) e `gia_pubblicata` (link del nostro articolo sullo stesso fatto) |
+| `dati/notizie.csv` | Una riga per novità: data, giorno in cui è stata trovata, fonte, tipo di fonte, titolo, breve sommario (per riviste e associazioni solo se la repo è privata), link, macro-categorie e specializzazioni separate da `\|`, ambito (`IT` o `UE`), `duplicato_di` (id della stessa notizia già arrivata da un'altra fonte) e `gia_pubblicata` (link del nostro articolo sullo stesso fatto) |
 | `dati/pubblicate.csv` | Gli articoli già pubblicati sul sito (titolo, link, data, link della fonte ufficiale usata): lo aggiorna il sito, e serve a segnare le novità già trattate |
 | `dati/visti.json` | Impronte dei link già salvati, per non ripeterli |
 | `dati/stato_fonti.json` | Per ogni fonte: ultimo controllo, modo di lettura (feed, pagina), novità dell'ultimo giro, eventuale errore |
@@ -17,7 +17,8 @@ Novità per il mondo della casa, divise per macro-categoria e specializzazione d
 
 - **Ufficiali**: Gazzetta Ufficiale, Agenzia delle Entrate, ENEA, GSE, ARERA, ministeri (MIMIT, MASE, MIT, Lavoro), INAIL, Ispettorato del Lavoro, Albo Gestori Ambientali, ISPRA, Vigili del Fuoco, IVASS, OAM, Banca d'Italia, Notariato, consigli nazionali di ingegneri, architetti e geometri, UNI e CEI (solo titoli delle nuove norme), Commissione europea. **Europee**: Parlamento europeo, Consiglio dell UE, Commissione europea (energia, ambiente, mercato interno), BUILD UP, JRC, Agenzia europea dell ambiente, EU-OSHA, ECHA, BCE, EBA, EIOPA, CEN e CENELEC (solo titoli). In più le leggi modificate segnate dalla repo norme-portale.
 - **Associazioni di categoria** (tipo `associazione`): ANCE, Confedilizia, ANACI, ANIT, Assotermica, Italia Solare, UNICMI, FederlegnoArredo, Assoverde, ABI, commercialisti, avvocati; si salvano solo titolo, data e link.
-- **Riviste di settore** (tipo `rivista`): si salvano solo titolo, data, fonte e link, e solo dal loro feed RSS. Il testo degli articoli è protetto da diritto d'autore e non si copia né si riassume: servono come segnali, e gli articoli si scrivono partendo dalla fonte ufficiale.
+- **Riviste di settore** (tipo `rivista`): si leggono solo dal loro feed RSS; si salvano titolo, data, fonte e link.
+- **Sommari di riviste e associazioni**: il sommario che la fonte mette nel proprio feed si salva solo se la repo è **privata** (lo script lo controlla con l'API di GitHub a ogni giro). Sono testi protetti da diritto d'autore: in una repo pubblica verrebbero ripubblicati, e se la repo torna pubblica lo script li toglie. Servono a capire di cosa parla la notizia; non si copia il testo degli articoli, e gli articoli del sito si scrivono partendo dalla fonte ufficiale.
 
 ## Regole
 
