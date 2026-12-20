@@ -51,8 +51,9 @@ PROXY_ELENCHI = [
     "https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&proxy_format=protocolipport"
     "&format=text&country=it&timeout=10000",
 ]
-MAX_PROXY_PER_GIRO = 40
-_proxy: dict = {"elenco": None, "buono": None, "provati": 0}
+MAX_PROXY_PER_PAGINA = 8    # proxy nuovi da provare per ogni pagina, prima di passare alla lettura diretta
+MAX_PROXY_PER_GIRO = 150    # tetto complessivo di tentativi in un giro
+_proxy: dict = {"elenco": None, "buono": None, "provati": 0, "guasti": set()}
 CAMPI = ["id", "data", "trovata", "fonte", "tipo_fonte", "ambito", "titolo", "sommario", "link", "macro",
          "specializzazioni", "duplicato_di", "gia_pubblicata"]
 PAROLE_VUOTE = set("""il lo la i gli le un uno una di a da in con su per tra fra e o ed che del dello della dei degli delle
@@ -80,15 +81,29 @@ def get_proxy(url: str) -> tuple[requests.Response | None, bool]:
     global ULTIMO_ERRORE
     if not url.startswith("https://"):
         return None, False
-    candidati = ([_proxy["buono"]] if _proxy["buono"] else []) + elenco_proxy()
+    candidati = ([_proxy["buono"]] if _proxy["buono"] else []) + [
+        p for p in elenco_proxy() if p != _proxy["buono"] and p not in _proxy["guasti"]]
+    nuovi = 0
     for p in candidati:
         if p != _proxy["buono"]:
-            if _proxy["provati"] >= MAX_PROXY_PER_GIRO:
+            if nuovi >= MAX_PROXY_PER_PAGINA or _proxy["provati"] >= MAX_PROXY_PER_GIRO:
                 break
+            nuovi += 1
             _proxy["provati"] += 1
         try:
             r = S.get(url, timeout=(8, 30), proxies={"http": p, "https": p})
+        except requests.exceptions.SSLError as e:
+            if "CERTIFICATE_VERIFY_FAILED" in str(e) or "certificate verify failed" in str(e):
+                # il certificato non valido è del sito, non del proxy: inutile provarne altri
+                ULTIMO_ERRORE = f"certificato https non valido per {url}"
+                print(f"  {ULTIMO_ERRORE}")
+                return None, True
+            _proxy["guasti"].add(p)
+            if p == _proxy["buono"]:
+                _proxy["buono"] = None
+            continue
         except requests.RequestException:
+            _proxy["guasti"].add(p)  # proxy spento o lento: non si riprova in questo giro
             if p == _proxy["buono"]:
                 _proxy["buono"] = None
             continue
