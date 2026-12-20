@@ -37,9 +37,10 @@
   "ultime_nuove": 0
  },
  "anci": {
-  "controllata": "2026-12-20T14:56:04+00:00",
-  "errore": "timeout da https://www.anci.it/",
-  "ultimo_errore": "2026-12-20"
+  "controllata": "2026-12-20T15:20:30+00:00",
+  "feed": "https://www.anci.it/feed/",
+  "modo": "feed",
+  "ultime_nuove": 3
  },
  "anid": {
   "controllata": "2026-12-20T14:56:04+00:00",
@@ -229,7 +230,7 @@
   "ultime_nuove": 0
  },
  "gse": {
-  "controllata": "2026-12-20T15:13:24+00:00",
+  "controllata": "2026-12-20T15:20:30+00:00",
   "errore": "risposta 403 da https://www.gse.it/media/comunicati-stampa",
   "ultimo_errore": "2026-12-20"
  },
@@ -256,8 +257,8 @@
   "ultime_nuove": 0
  },
  "ingegneri_info": {
-  "controllata": "2026-12-20T14:56:04+00:00",
-  "errore": "risposta 522 da https://www.ingegneri.info/",
+  "controllata": "2026-12-20T15:20:30+00:00",
+  "errore": "risposta 522 da https://www.ingegneri.info/ (tramite proxy)",
   "ultimo_errore": "2026-12-20"
  },
  "ingenio": {
@@ -335,7 +336,7 @@
   "ultime_nuove": 0
  },
  "modifiche_norme": {
-  "controllata": "2026-12-20T14:56:04+00:00",
+  "controllata": "2026-12-20T15:20:30+00:00",
   "modo": "norme",
   "ultime_nuove": 0
  },
