@@ -59,7 +59,9 @@
   "Bonifica amianto": [
    "amianto",
    "eternit",
-   "asbestos"
+   "asbestos",
+   "fibre di amianto",
+   "mca "
   ],
   "Parquettisti": [
    "parquet"
@@ -77,7 +79,9 @@
    "scavi",
    "movimento terra",
    "escavator",
-   "terre e rocce da scavo"
+   "terre e rocce da scavo",
+   "sbancament",
+   "terre e rocce"
   ],
   "Demolizioni": [
    "demolizion"
@@ -97,7 +101,11 @@
   ],
   "Marmisti": [
    "marmo",
-   "marmist"
+   "marmist",
+   "pietra naturale",
+   "pietre naturali",
+   "granit",
+   "travertin"
   ],
   "Verande, pergolati e tettoie": [
    "veranda",
@@ -169,7 +177,14 @@
    "impianto elettrico",
    "impianti elettrici",
    "elettricist",
-   "cei 64-8"
+   "cei 64-8",
+   "dm 37",
+   "quadro elettric",
+   "impianto di terra",
+   "messa a terra",
+   "norme cei",
+   "punti luce",
+   "impiantistica elettrica"
   ],
   "Fotovoltaico": [
    "fotovoltaic",
@@ -214,7 +229,12 @@
    "antenn",
    "parabol",
    "digitale terrestre",
-   "dvb-t2"
+   "dvb-t2",
+   "banda larga",
+   "banda ultralarga",
+   "fibra ottica",
+   "segnale televisivo",
+   "decoder"
   ],
   "Ascensori e montascale": [
    "ascensor",
@@ -230,7 +250,8 @@
    "electric vehicle"
   ],
   "Piscine": [
-   "piscin"
+   "piscin",
+   "idromassagg"
   ],
   "Pozzi e irrigazione": [
    "pozzi",
@@ -285,13 +306,18 @@
    "portoni"
   ],
   "Fabbri": [
-   "fabbr",
+   "fabbro",
+   "fabbri ",
    "serratur",
    "porte blindate"
   ],
   "Falegnami": [
    "falegnam",
-   "mobili su misura"
+   "mobili su misura",
+   "bonus mobili",
+   "porte interne",
+   "porte in legno",
+   "arredi su misura"
   ],
   "Vetrai": [
    "vetr"
@@ -299,21 +325,33 @@
   "Tende e tapparelle": [
    "tende da sole",
    "schermature solari",
-   "tapparell"
+   "tapparell",
+   "oscurant",
+   "persian",
+   "frangisole",
+   "veneziane",
+   "tende tecniche"
   ],
   "Cancelli e recinzioni": [
-   "cancell",
+   "cancello",
+   "cancelli",
    "recinzion"
   ],
   "Tappezzieri": [
-   "tappezz"
+   "tappezz",
+   "rivestimenti in tessuto",
+   "imbottit"
   ]
  },
  "Cura della casa": {
   "Pulizie": [
    "impresa di pulizi",
    "imprese di pulizi",
-   "sanificazion"
+   "sanificazion",
+   "pulizie",
+   "pulire ",
+   "pulizia della casa",
+   "pulizia di casa"
   ],
   "Giardinieri": [
    "giardin",
@@ -323,7 +361,8 @@
   ],
   "Tuttofare": [
    "piccoli lavori",
-   "manutenzione ordinaria"
+   "manutenzione ordinaria",
+   "piccole riparazioni"
   ],
   "Disinfestazioni": [
    "disinfestaz",
@@ -339,19 +378,29 @@
    "spurghi",
    "pozzi neri",
    "fognatur",
-   "fosse settiche"
+   "fosse settiche",
+   "fognari",
+   "acque reflue",
+   "fosse imhoff",
+   "fossa imhoff",
+   "stasatur",
+   "disostruzion"
   ],
   "Traslochi e sgomberi": [
    "traslochi",
    "trasloco",
    "sgombero",
    "sgomberi",
-   "facchinaggio"
+   "facchinaggio",
+   "traslocare"
   ],
   "Spazzacamini": [
    "canna fumaria",
    "canne fumarie",
-   "spazzacamin"
+   "spazzacamin",
+   "fumist",
+   "pulizia del camino",
+   "pulizia della canna"
   ],
   "Lavaggio tappeti, divani e materassi": [
    "tappeti",
@@ -360,7 +409,10 @@
    "tintolavanderi"
   ],
   "Montaggio mobili": [
-   "montaggio mobili"
+   "montaggio mobili",
+   "montaggio di mobili",
+   "montaggio dei mobili",
+   "assemblaggio mobili"
   ],
   "Potatura e abbattimento alberi": [
    "potatur",
@@ -400,7 +452,9 @@
    "arredament"
   ],
   "Home staging": [
-   "home staging"
+   "home staging",
+   "home stager",
+   "vendere casa"
   ],
   "Geologi": [
    "geolog",
@@ -429,7 +483,17 @@
    "coordinatore della sicurezza",
    "coordinatori della sicurezza",
    "psc",
-   "pos "
+   "pos ",
+   "81/2008",
+   "d.lgs. 81",
+   "testo unico sulla sicurezza",
+   "testo unico della sicurezza",
+   "preposto",
+   "preposti",
+   "cse ",
+   "coordinatore per l'esecuzione",
+   "coordinatore per la progettazione",
+   "sicurezza nei cantieri"
   ],
   "_Professioni tecniche": [
    "bim",
@@ -478,7 +542,7 @@
    "mortgage",
    "interest rate",
    "monetary policy",
-   "credit"
+   "credit "
   ],
   "Assicurazioni": [
    "assicuraz",

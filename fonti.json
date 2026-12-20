@@ -1,5 +1,5 @@
 {
- "_nota": "Fonti delle novità. 'ufficiale': enti pubblici; si salvano titolo, data, link e breve sommario del feed. 'rivista': riviste di settore; si salvano titolo, data, fonte, link e sommario del feed; senza feed RSS basta la pagina o l'archivio delle notizie. 'macro_predefinite': macro-categorie da dare sempre alle novità della fonte. 'attiva': false per spegnere una fonte (oggi tutte accese: ogni fonte si prova a ogni giro, anche se il giro prima ha dato errore). 'associazione': associazioni di categoria; si salvano titolo, data, link e sommario del feed. Non si usano come fonte le notizie dei portali immobiliari concorrenti, tranne Idealista, Immobiliare.it e Tecnocasa, accese per scelta. 'ambito': IT per le fonti italiane, UE per le istituzioni dell'Unione europea, che valgono in tutti i Paesi dell'UE. 'feed': indirizzo del feed RSS, letto per primo (senza passare dalla home). 'titolo_min': lunghezza minima dei titoli letti da una pagina (35 se manca). 'filtro_link': espressione regolare che i link delle notizie di una pagina devono rispettare. 'solo_con_categoria': true per le fonti generaliste, di cui si tengono solo le novità a cui le parole chiave assegnano una categoria.",
+ "_nota": "Fonti delle novità. 'ufficiale': enti pubblici; si salvano titolo, data, link e breve sommario del feed. 'rivista': riviste di settore; si salvano titolo, data, fonte, link e sommario del feed; senza feed RSS basta la pagina o l'archivio delle notizie. 'macro_predefinite': macro-categorie da dare sempre alle novità della fonte. 'attiva': false per spegnere una fonte (oggi tutte accese: ogni fonte si prova a ogni giro, anche se il giro prima ha dato errore). 'associazione': associazioni di categoria; si salvano titolo, data, link e sommario del feed. Non si usano come fonte le notizie dei portali immobiliari concorrenti, tranne Idealista, Immobiliare.it e Tecnocasa, accese per scelta. 'ambito': IT per le fonti italiane, UE per le istituzioni dell'Unione europea, che valgono in tutti i Paesi dell'UE. 'feed': indirizzo del feed RSS, letto per primo (senza passare dalla home). 'titolo_min': lunghezza minima dei titoli letti da una pagina (35 se manca). 'filtro_link': espressione regolare che i link delle notizie di una pagina devono rispettare. 'solo_con_categoria': true per le fonti generaliste, di cui si tengono solo le novità a cui le parole chiave assegnano una categoria. 'specializzazioni_predefinite': specializzazioni da dare sempre alle novità della fonte (associazioni di un solo mestiere); ognuna porta la sua macro-categoria.",
  "fonti": {
   "modifiche_norme": {
    "nome": "norme-portale, leggi modificate",
@@ -143,7 +143,10 @@
    "macro_predefinite": [
     "Consulenza e servizi"
    ],
-   "ambito": "IT"
+   "ambito": "IT",
+   "specializzazioni_predefinite": [
+    "Assicurazioni"
+   ]
   },
   "oam": {
    "nome": "OAM",
@@ -153,7 +156,10 @@
     "Consulenza e servizi"
    ],
    "ambito": "IT",
-   "nota": "risposta 403 (20/12/2026): il sito rifiuta le letture automatiche"
+   "nota": "risposta 403 (20/12/2026): il sito rifiuta le letture automatiche",
+   "specializzazioni_predefinite": [
+    "Mutui e mediazione creditizia"
+   ]
   },
   "banca_italia": {
    "nome": "Banca d'Italia",
@@ -172,7 +178,10 @@
     "Consulenza e servizi"
    ],
    "ambito": "IT",
-   "nota": "il certificato https del sito non si verifica (20/12/2026): finché non lo correggono la lettura fallisce (non si disattiva la verifica)"
+   "nota": "il certificato https del sito non si verifica (20/12/2026): finché non lo correggono la lettura fallisce (non si disattiva la verifica)",
+   "specializzazioni_predefinite": [
+    "Notai"
+   ]
   },
   "ingegneri": {
    "nome": "Consiglio Nazionale degli Ingegneri",
@@ -191,7 +200,10 @@
     "Progettazione e tecnici"
    ],
    "nota": "feed senza notizie",
-   "ambito": "IT"
+   "ambito": "IT",
+   "specializzazioni_predefinite": [
+    "Architetti e geometri"
+   ]
   },
   "geometri": {
    "nome": "Consiglio Nazionale dei Geometri",
@@ -200,7 +212,10 @@
    "macro_predefinite": [
     "Progettazione e tecnici"
    ],
-   "ambito": "IT"
+   "ambito": "IT",
+   "specializzazioni_predefinite": [
+    "Architetti e geometri"
+   ]
   },
   "uni": {
    "nome": "UNI, norme e notizie",
@@ -361,7 +376,10 @@
     "Consulenza e servizi"
    ],
    "nota": "il sito blocca le letture automatiche",
-   "ambito": "IT"
+   "ambito": "IT",
+   "specializzazioni_predefinite": [
+    "Amministratori di condominio"
+   ]
   },
   "anit": {
    "nome": "ANIT, isolamento termico e acustico",
@@ -370,7 +388,11 @@
    "macro_predefinite": [
     "Edilizia e finiture"
    ],
-   "ambito": "IT"
+   "ambito": "IT",
+   "specializzazioni_predefinite": [
+    "Cappotto e isolamento",
+    "Insonorizzazione"
+   ]
   },
   "assotermica": {
    "nome": "Assotermica, impianti termici",
@@ -379,7 +401,10 @@
    "macro_predefinite": [
     "Impianti"
    ],
-   "ambito": "IT"
+   "ambito": "IT",
+   "specializzazioni_predefinite": [
+    "Caldaie e climatizzazione"
+   ]
   },
   "italia_solare": {
    "nome": "Italia Solare, fotovoltaico",
@@ -389,7 +414,10 @@
     "Impianti"
    ],
    "nota": "pagina letta senza notizie",
-   "ambito": "IT"
+   "ambito": "IT",
+   "specializzazioni_predefinite": [
+    "Fotovoltaico"
+   ]
   },
   "unicmi": {
    "nome": "UNICMI, serramenti e facciate",
@@ -399,7 +427,11 @@
     "Infissi e legno"
    ],
    "nota": "pagina letta senza notizie",
-   "ambito": "IT"
+   "ambito": "IT",
+   "specializzazioni_predefinite": [
+    "Serramenti e zanzariere",
+    "Facciate e ponteggi"
+   ]
   },
   "federlegno": {
    "nome": "FederlegnoArredo",
@@ -417,7 +449,10 @@
    "macro_predefinite": [
     "Cura della casa"
    ],
-   "ambito": "IT"
+   "ambito": "IT",
+   "specializzazioni_predefinite": [
+    "Giardinieri"
+   ]
   },
   "abi": {
    "nome": "ABI, banche e mutui",
@@ -453,7 +488,10 @@
    "macro_predefinite": [
     "Impianti"
    ],
-   "ambito": "IT"
+   "ambito": "IT",
+   "specializzazioni_predefinite": [
+    "Fotovoltaico"
+   ]
   },
   "rinnovabili": {
    "nome": "Rinnovabili.it",
@@ -622,6 +660,9 @@
    "ambito": "UE",
    "macro_predefinite": [
     "Consulenza e servizi"
+   ],
+   "specializzazioni_predefinite": [
+    "Assicurazioni"
    ]
   },
   "ue_cen_cenelec": {
@@ -687,7 +728,10 @@
     "Progettazione e tecnici"
    ],
    "feed": "https://www.conaf.it/feed/",
-   "ambito": "IT"
+   "ambito": "IT",
+   "specializzazioni_predefinite": [
+    "Agronomi"
+   ]
   },
   "fiaip": {
    "nome": "FIAIP, agenti immobiliari",
@@ -795,7 +839,10 @@
     "Cura della casa"
    ],
    "feed": "https://www.disinfestazione.org/feed/",
-   "ambito": "IT"
+   "ambito": "IT",
+   "specializzazioni_predefinite": [
+    "Disinfestazioni"
+   ]
   },
   "professione_architetto": {
    "nome": "Professione Architetto",
@@ -945,7 +992,10 @@
    "macro_predefinite": [
     "Cura della casa"
    ],
-   "ambito": "IT"
+   "ambito": "IT",
+   "specializzazioni_predefinite": [
+    "Spazzacamini"
+   ]
   },
   "motus_e": {
    "nome": "Motus-E, mobilità elettrica",
@@ -955,7 +1005,10 @@
    "macro_predefinite": [
     "Impianti"
    ],
-   "ambito": "IT"
+   "ambito": "IT",
+   "specializzazioni_predefinite": [
+    "Colonnine di ricarica"
+   ]
   },
   "assovetro": {
    "nome": "Assovetro, industria del vetro",
@@ -965,7 +1018,10 @@
    "macro_predefinite": [
     "Infissi e legno"
    ],
-   "ambito": "IT"
+   "ambito": "IT",
+   "specializzazioni_predefinite": [
+    "Vetrai"
+   ]
   },
   "aipi": {
    "nome": "AIPI, progettisti d'interni",
@@ -975,7 +1031,10 @@
    "macro_predefinite": [
     "Progettazione e tecnici"
    ],
-   "ambito": "IT"
+   "ambito": "IT",
+   "specializzazioni_predefinite": [
+    "Interior designer"
+   ]
   },
   "assiv": {
    "nome": "ASSIV, vigilanza privata",
@@ -985,7 +1044,10 @@
    "macro_predefinite": [
     "Consulenza e servizi"
    ],
-   "ambito": "IT"
+   "ambito": "IT",
+   "specializzazioni_predefinite": [
+    "Portierato e vigilanza"
+   ]
   },
   "anfit": {
    "nome": "ANFIT, finestre e tapparelle",
@@ -995,7 +1057,11 @@
    "macro_predefinite": [
     "Infissi e legno"
    ],
-   "ambito": "IT"
+   "ambito": "IT",
+   "specializzazioni_predefinite": [
+    "Serramenti e zanzariere",
+    "Tende e tapparelle"
+   ]
   },
   "anima": {
    "nome": "ANIMA, Confindustria meccanica",
@@ -1014,7 +1080,10 @@
     "Impianti"
    ],
    "ambito": "IT",
-   "feed": "https://www.anacam.it/it/notizie.feed?type=rss"
+   "feed": "https://www.anacam.it/it/notizie.feed?type=rss",
+   "specializzazioni_predefinite": [
+    "Ascensori e montascale"
+   ]
   },
   "aicarr": {
    "nome": "AiCARR, climatizzazione",
@@ -1026,7 +1095,10 @@
    ],
    "ambito": "IT",
    "nota": "nessun elenco di notizie: si legge l'archivio delle newsletter (un numero per novità)",
-   "titolo_min": 10
+   "titolo_min": 10,
+   "specializzazioni_predefinite": [
+    "Caldaie e climatizzazione"
+   ]
   },
   "geologi": {
    "nome": "Consiglio Nazionale dei Geologi",
@@ -1035,7 +1107,10 @@
    "macro_predefinite": [
     "Progettazione e tecnici"
    ],
-   "ambito": "IT"
+   "ambito": "IT",
+   "specializzazioni_predefinite": [
+    "Geologi"
+   ]
   },
   "protezione_civile": {
    "nome": "Protezione Civile",
@@ -1118,7 +1193,10 @@
     "Consulenza e servizi"
    ],
    "ambito": "IT",
-   "nota": "letta tramite proxy (direttamente risponde 403)"
+   "nota": "letta tramite proxy (direttamente risponde 403)",
+   "specializzazioni_predefinite": [
+    "Assicurazioni"
+   ]
   },
   "cna": {
    "nome": "CNA, artigianato e piccola impresa",
@@ -1146,7 +1224,10 @@
     "Progettazione e tecnici"
    ],
    "ambito": "IT",
-   "nota": "letta tramite proxy; se il certificato non si verifica tramite proxy si legge direttamente (la verifica non si disattiva mai)"
+   "nota": "letta tramite proxy; se il certificato non si verifica tramite proxy si legge direttamente (la verifica non si disattiva mai)",
+   "specializzazioni_predefinite": [
+    "Architetti e geometri"
+   ]
   },
   "tecnocasa": {
    "nome": "Tecnocasa, ufficio stampa",
@@ -1178,6 +1259,56 @@
    "ambito": "IT",
    "attiva": true,
    "nota": "portale concorrente, acceso per scelta: eccezione alla regola sui concorrenti; letta tramite proxy (direttamente risponde 403)"
+  },
+  "agcm": {
+   "nome": "AGCM, Antitrust",
+   "url": "https://www.agcm.it/",
+   "feed": "https://www.agcm.it/rss/atom-feed",
+   "tipo": "ufficiale",
+   "macro_predefinite": [],
+   "solo_con_categoria": true,
+   "ambito": "IT",
+   "nota": "comunicati dell'Autorità garante della concorrenza: pratiche scorrette di agenzie, portali, imprese ed energia"
+  },
+  "camera": {
+   "nome": "Camera dei Deputati, notizie",
+   "url": "https://comunicazione.camera.it/archivio-prima-pagina",
+   "tipo": "ufficiale",
+   "macro_predefinite": [],
+   "solo_con_categoria": true,
+   "ambito": "IT",
+   "filtro_link": "/archivio-prima-pagina/\\d+-\\d+$",
+   "titolo_min": 20,
+   "nota": "pagina delle notizie (senza feed RSS); si tengono solo quelle con una categoria"
+  },
+  "assoambiente": {
+   "nome": "Assoambiente, rifiuti e bonifiche",
+   "url": "https://assoambiente.org/entries_p/News/news",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Cura della casa"
+   ],
+   "specializzazioni_predefinite": [
+    "Smaltimento rifiuti e macerie"
+   ],
+   "ambito": "IT",
+   "filtro_link": "/entry_p/News/news/\\d+",
+   "titolo_min": 15,
+   "nota": "pagina delle notizie (senza feed RSS)"
+  },
+  "afidamp": {
+   "nome": "AFIDAMP, pulizia professionale",
+   "url": "https://www.afidamp.it/",
+   "feed": "https://www.afidamp.it/blog-feed.xml",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Cura della casa"
+   ],
+   "specializzazioni_predefinite": [
+    "Pulizie"
+   ],
+   "ambito": "IT",
+   "nota": "fabbricanti di macchine e prodotti per la pulizia professionale"
   }
  }
 }

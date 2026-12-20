@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import csv
 import hashlib
+import html
 import json
 import re
 import sys
@@ -198,7 +199,9 @@ def rendi(url: str) -> bytes | None:
 
 
 def pulisci(t: str | None) -> str:
-    t = re.sub(r"<[^>]+>", " ", t or "")
+    """Testo senza tag HTML e senza entità (&agrave;, &nbsp;...: alcuni feed le mettono due volte)."""
+    t = html.unescape(re.sub(r"<[^>]+>", " ", t or ""))
+    t = html.unescape(re.sub(r"<[^>]+>", " ", t))
     return " ".join(t.split())
 
 
@@ -357,6 +360,10 @@ def titolo_vicino(a) -> str:
     return ""
 
 
+# Link di navigazione presi per notizie ("Vedi tutti gli articoli di...", "Scopri la Federazione"): si scartano.
+RE_NAV = re.compile(r"^(vedi tutt|tutti gli |tutte le |scopri la |scopri il |scopri tutt|clicca qui|leggi tutt|vai all)", re.I)
+
+
 def leggi_pagina(html: bytes, base: str, filtro: str | None, titolo_min: int = 35) -> list[dict]:
     """Elenco delle notizie da una pagina HTML: i link del contenuto principale con un titolo vero
     (almeno titolo_min caratteri; meno per gli archivi con titoli brevi, come "N. 412 del 14 dicembre 2026")."""
@@ -377,7 +384,10 @@ def leggi_pagina(html: bytes, base: str, filtro: str | None, titolo_min: int = 3
     out, visti = [], set()
     for a in root.iter("a"):
         href = a.get("href") or ""
-        titolo = re.sub(r"^(leggi di più|leggi tutto|continua a leggere|read more)\s*", "", pulisci("".join(a.itertext())), flags=re.I)
+        titolo = re.sub(r"^(leggi di più|leggi tutto|continua a leggere|read more|scopri di più)\s*:?\s*", "",
+                        pulisci("".join(a.itertext())), flags=re.I)
+        if RE_NAV.match(titolo):
+            continue
         if not titolo and a.text and pulisci(a.text):
             titolo = titolo_vicino(a)  # link "Leggi tutto": il titolo è nel titoletto della stessa notizia
             if not titolo_ok(a, titolo):
@@ -406,6 +416,22 @@ def leggi_modifiche_norme(testo_csv: str, link_base: str) -> list[dict]:
         out.append({"titolo": f"Modificata {r['titolo']}{dove}", "data": r["data"],
                     "link": f"{link_base}#{r['chiave']}-{r['data']}", "sommario": ""})
     return out
+
+
+def predefinite(f: dict, cat: dict) -> tuple[list[str], list[str]]:
+    """Macro-categorie e specializzazioni da dare sempre alle novità della fonte (associazioni di un solo mestiere):
+    'macro_predefinite' e 'specializzazioni_predefinite' di fonti.json; ogni specializzazione porta la sua macro."""
+    macro = list(f.get("macro_predefinite", []))
+    spec = []
+    for s in f.get("specializzazioni_predefinite", []):
+        m = next((m for m, specs in cat.items() if not m.startswith("_") and isinstance(specs, dict) and s in specs), None)
+        if m is None:
+            print(f"  specializzazione predefinita sconosciuta: {s}")
+            continue
+        spec.append(s)
+        if m not in macro:
+            macro.append(m)
+    return macro, spec
 
 
 def categorie(testo: str, cat: dict) -> tuple[list[str], list[str]]:
@@ -484,17 +510,20 @@ def sistema_vecchie(vecchie: list[dict], fonti: dict, cat: dict, date_lette: dic
     limite = (ORA - timedelta(days=MAX_GIORNI)).date().isoformat()
     out = []
     for r in vecchie:
+        r["titolo"], r["sommario"] = pulisci(r.get("titolo")), pulisci(r.get("sommario"))  # entità HTML salvate prima
         if not r.get("data") and date_lette.get(r["link"]):
             r["data"] = date_lette[r["link"]]
         if not r.get("sommario") and sommari_letti.get(r["link"]):
             r["sommario"] = sommari_letti[r["link"]]
         if r.get("data") and r["data"] < limite:
             continue
+        if RE_NAV.match(r["titolo"]):  # link di navigazione salvati prima del filtro
+            continue
         f = per_nome.get(r["fonte"], {})
-        predef = f.get("macro_predefinite", [])
+        predef, spec_predef = predefinite(f, cat)
         macro, spec = categorie(r["titolo"] + " " + (r.get("sommario") or ""), cat)
         macro = set(macro) | {m for m in (r.get("macro") or "").split("|") if m and m not in predef}
-        spec = list(dict.fromkeys([x for x in (r.get("specializzazioni") or "").split("|") if x] + spec))
+        spec = list(dict.fromkeys([x for x in (r.get("specializzazioni") or "").split("|") if x] + spec + spec_predef))
         if f.get("solo_con_categoria") and not macro:
             continue
         macro |= set(predef)
@@ -584,9 +613,11 @@ def main() -> int:
             if f.get("solo_con_categoria") and not macro:
                 scartate += 1
                 continue
-            for m in f.get("macro_predefinite", []):
+            predef, spec_predef = predefinite(f, cat)
+            for m in predef:
                 if m not in macro:
                     macro.append(m)
+            spec = list(dict.fromkeys(spec + spec_predef))
             nuove.append({"id": chiave, "ambito": f.get("ambito", "IT"), "data": v["data"], "trovata": ORA.date().isoformat(), "fonte": f["nome"],
                           "tipo_fonte": f.get("tipo", "ufficiale"), "titolo": v["titolo"],
                           "sommario": sommario_per(f, v),
