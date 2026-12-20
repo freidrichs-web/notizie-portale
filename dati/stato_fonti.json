@@ -123,7 +123,7 @@
   "ultime_nuove": 25
  },
  "gazzetta_ufficiale": {
-  "controllata": "2026-12-20T13:07:32+00:00",
+  "controllata": "2026-12-20T13:10:44+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
  },
@@ -165,8 +165,9 @@
   "ultime_nuove": 50
  },
  "ispettorato": {
-  "controllata": "2026-12-20T13:07:32+00:00",
-  "ultimo_errore": "2026-12-20"
+  "controllata": "2026-12-20T13:10:44+00:00",
+  "modo": "pagina",
+  "ultime_nuove": 10
  },
  "ispra": {
   "controllata": "2026-12-20T12:51:55+00:00",
