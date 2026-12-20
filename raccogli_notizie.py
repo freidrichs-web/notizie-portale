@@ -50,7 +50,8 @@ ULTIMO_ERRORE = ""
 # escluso. Solo indirizzi https, con verifica del certificato: il proxy fa da tunnel cifrato e non può leggere né
 # cambiare le pagine.
 DOMINI_PROXY = ("anci.it", "vigilfuoco.it", "gse.it", "organismo-am.it", "consiglionazionaleforense.it", "senato.it",
-                "echa.europa.eu", "consilium.europa.eu", "notariato.it", "cassageometri.it")
+                "echa.europa.eu", "consilium.europa.eu", "notariato.it", "cassageometri.it", "ania.it", "cna.it",
+                "scenari-immobiliari.it", "tecnocasagroup.it", "idealista.it", "immobiliare.it")
 
 
 def usa_proxy(url: str) -> bool:
@@ -78,10 +79,10 @@ def get(url: str) -> requests.Response | None:
     try:
         r = proxy_it.get(S, url, timeout=(8, 30)) if proxy else None
     except requests.exceptions.SSLError:
-        # il certificato non valido è del sito, non del proxy
-        ULTIMO_ERRORE = f"certificato https non valido per {url}"
-        print(f"  {ULTIMO_ERRORE}")
-        return None
+        # con un proxy pubblico il certificato sbagliato può essere del proxy (che intercetta la connessione), non del
+        # sito: si legge direttamente, sempre con verifica; se anche così il certificato non va, è davvero del sito
+        print("  certificato non valido tramite proxy: lettura diretta")
+        r = None
     if r is not None:
         if r.status_code == 200:
             ULTIMO_ERRORE = ""
@@ -168,6 +169,9 @@ def rendi(url: str) -> bytes | None:
             except PwError as e:
                 msg = str(e)
                 if "ERR_CERT" in msg:
+                    if p:
+                        proxy_it.scarta(p)  # il certificato sbagliato può essere del proxy: si prova il successivo
+                        continue
                     print(f"  browser: certificato https non valido per {url}")
                     return None
                 if p:

@@ -1118,7 +1118,7 @@
     "Consulenza e servizi"
    ],
    "ambito": "IT",
-   "nota": "da qui risponde 403"
+   "nota": "letta tramite proxy (direttamente risponde 403)"
   },
   "cna": {
    "nome": "CNA, artigianato e piccola impresa",
@@ -1127,7 +1127,7 @@
    "macro_predefinite": [],
    "solo_con_categoria": true,
    "ambito": "IT",
-   "nota": "da qui risponde 403"
+   "nota": "letta tramite proxy (direttamente risponde 403)"
   },
   "scenari_immobiliari": {
    "nome": "Scenari Immobiliari",
@@ -1136,7 +1136,7 @@
    "macro_predefinite": [],
    "solo_con_categoria": true,
    "ambito": "IT",
-   "nota": "istituto di ricerca; da qui risponde 403"
+   "nota": "istituto di ricerca; letta tramite proxy (direttamente risponde 403)"
   },
   "cassa_geometri": {
    "nome": "Cassa Geometri",
@@ -1146,7 +1146,7 @@
     "Progettazione e tecnici"
    ],
    "ambito": "IT",
-   "nota": "il certificato https del sito non si verifica: finché non lo correggono la lettura fallisce (non si disattiva la verifica)"
+   "nota": "letta tramite proxy; se il certificato non si verifica tramite proxy si legge direttamente (la verifica non si disattiva mai)"
   },
   "tecnocasa": {
    "nome": "Tecnocasa, ufficio stampa",
@@ -1156,7 +1156,7 @@
    "solo_con_categoria": true,
    "ambito": "IT",
    "attiva": true,
-   "nota": "rete di agenzie con portale di annunci, accesa per scelta (eccezione alla regola sui concorrenti)",
+   "nota": "rete di agenzie con portale di annunci, accesa per scelta (eccezione alla regola sui concorrenti); letta tramite proxy",
    "feed": "https://news.tecnocasagroup.it/ufficio-stampa/feed/"
   },
   "idealista": {
@@ -1167,7 +1167,7 @@
    "solo_con_categoria": true,
    "ambito": "IT",
    "attiva": true,
-   "nota": "portale concorrente, acceso per scelta: eccezione alla regola sui concorrenti; da qui risponde 403"
+   "nota": "portale concorrente, acceso per scelta: eccezione alla regola sui concorrenti; letta tramite proxy (direttamente risponde 403)"
   },
   "immobiliare_news": {
    "nome": "Immobiliare.it, news",
@@ -1177,7 +1177,7 @@
    "solo_con_categoria": true,
    "ambito": "IT",
    "attiva": true,
-   "nota": "portale concorrente, acceso per scelta: eccezione alla regola sui concorrenti; da qui risponde 403"
+   "nota": "portale concorrente, acceso per scelta: eccezione alla regola sui concorrenti; letta tramite proxy (direttamente risponde 403)"
   }
  }
 }
