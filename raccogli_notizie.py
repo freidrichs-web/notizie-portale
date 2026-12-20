@@ -239,7 +239,7 @@ def leggi_pagina(html: bytes, base: str, filtro: str | None) -> list[dict]:
     out, visti = [], set()
     for a in root.iter("a"):
         href = a.get("href") or ""
-        titolo = pulisci("".join(a.itertext()))
+        titolo = re.sub(r"^(leggi di più|leggi tutto|continua a leggere|read more)\s*", "", pulisci("".join(a.itertext())), flags=re.I)
         if not titolo_ok(a):
             continue
         url = urljoin(base, href)

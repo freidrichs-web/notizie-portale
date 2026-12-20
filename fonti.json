@@ -259,9 +259,9 @@
    "url": "https://www.casaeclima.com/",
    "tipo": "rivista",
    "macro_predefinite": [],
-   "attiva": false,
-   "nota": "nessun feed RSS",
-   "ambito": "IT"
+   "attiva": true,
+   "ambito": "IT",
+   "feed": "https://www.casaeclima.com/feed/"
   },
   "qualenergia": {
    "nome": "QualEnergia",
@@ -487,9 +487,9 @@
    "url": "https://www.infobuild.it/",
    "tipo": "rivista",
    "macro_predefinite": [],
-   "attiva": false,
-   "nota": "feed senza notizie",
-   "ambito": "IT"
+   "attiva": true,
+   "ambito": "IT",
+   "feed": "https://www.infobuild.it/feed/"
   },
   "monitorimmobiliare": {
    "nome": "Monitorimmobiliare",
@@ -651,6 +651,294 @@
    "ambito": "UE",
    "macro_predefinite": [],
    "solo_titoli": true
+  },
+  "istat": {
+   "nome": "ISTAT, comunicati",
+   "url": "https://www.istat.it/",
+   "tipo": "ufficiale",
+   "macro_predefinite": [],
+   "feed": "https://www.istat.it/feed/",
+   "solo_con_categoria": true,
+   "ambito": "IT"
+  },
+  "mef_finanze": {
+   "nome": "MEF, Dipartimento delle Finanze",
+   "url": "https://www.finanze.gov.it/it/",
+   "tipo": "ufficiale",
+   "macro_predefinite": [
+    "Consulenza e servizi"
+   ],
+   "feed": "https://www.finanze.gov.it/it/rss.xml",
+   "ambito": "IT"
+  },
+  "demanio": {
+   "nome": "Agenzia del Demanio",
+   "url": "https://www.agenziademanio.it/it/",
+   "tipo": "ufficiale",
+   "macro_predefinite": [],
+   "feed": "https://www.agenziademanio.it/it/rss.xml",
+   "ambito": "IT",
+   "solo_con_categoria": true
+  },
+  "anac": {
+   "nome": "ANAC, contratti pubblici",
+   "url": "https://www.anticorruzione.it/",
+   "tipo": "ufficiale",
+   "macro_predefinite": [
+    "Edilizia e finiture"
+   ],
+   "filtro_link": "/-/",
+   "ambito": "IT"
+  },
+  "periti": {
+   "nome": "Consiglio Nazionale dei Periti Industriali",
+   "url": "https://cnpi.eu/",
+   "tipo": "ufficiale",
+   "macro_predefinite": [
+    "Progettazione e tecnici"
+   ],
+   "feed": "https://cnpi.eu/feed/",
+   "ambito": "IT"
+  },
+  "conaf": {
+   "nome": "Consiglio Nazionale Agronomi e Forestali",
+   "url": "https://www.conaf.it/",
+   "tipo": "ufficiale",
+   "macro_predefinite": [
+    "Progettazione e tecnici"
+   ],
+   "feed": "https://www.conaf.it/feed/",
+   "ambito": "IT"
+  },
+  "fiaip": {
+   "nome": "FIAIP, agenti immobiliari",
+   "url": "https://www.fiaip.it/",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Consulenza e servizi"
+   ],
+   "feed": "https://www.fiaip.it/feed/",
+   "solo_titoli": true,
+   "ambito": "IT"
+  },
+  "fimaa": {
+   "nome": "FIMAA, mediatori immobiliari",
+   "url": "https://fimaa.it/",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Consulenza e servizi"
+   ],
+   "feed": "https://fimaa.it/feed/",
+   "solo_titoli": true,
+   "ambito": "IT"
+  },
+  "sunia": {
+   "nome": "SUNIA, inquilini",
+   "url": "https://www.sunia.it/",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Consulenza e servizi"
+   ],
+   "feed": "https://www.sunia.it/feed/",
+   "solo_titoli": true,
+   "ambito": "IT"
+  },
+  "uppi": {
+   "nome": "UPPI, piccoli proprietari",
+   "url": "https://www.uppi.it/",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Consulenza e servizi"
+   ],
+   "feed": "https://www.uppi.it/feed/",
+   "solo_titoli": true,
+   "ambito": "IT"
+  },
+  "assoimmobiliare": {
+   "nome": "Assoimmobiliare",
+   "url": "https://www.assoimmobiliare.it/news/",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Consulenza e servizi"
+   ],
+   "solo_titoli": true,
+   "filtro_link": "/news/",
+   "ambito": "IT"
+  },
+  "confartigianato": {
+   "nome": "Confartigianato",
+   "url": "https://www.confartigianato.it/",
+   "tipo": "associazione",
+   "macro_predefinite": [],
+   "feed": "https://www.confartigianato.it/feed/",
+   "solo_titoli": true,
+   "solo_con_categoria": true,
+   "ambito": "IT"
+  },
+  "anie": {
+   "nome": "ANIE, elettrotecnica ed elettronica",
+   "url": "https://anie.it/",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Impianti"
+   ],
+   "feed": "https://anie.it/feed/",
+   "solo_titoli": true,
+   "ambito": "IT"
+  },
+  "finco": {
+   "nome": "FINCO, filiera delle costruzioni",
+   "url": "https://www.fincoweb.org/",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Edilizia e finiture"
+   ],
+   "feed": "https://www.fincoweb.org/feed/",
+   "solo_titoli": true,
+   "ambito": "IT"
+  },
+  "fire": {
+   "nome": "FIRE, energy manager",
+   "url": "https://fire-italia.org/",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Impianti"
+   ],
+   "feed": "https://fire-italia.org/feed/",
+   "solo_titoli": true,
+   "ambito": "IT"
+  },
+  "kyoto_club": {
+   "nome": "Kyoto Club",
+   "url": "https://www.kyotoclub.org/",
+   "tipo": "associazione",
+   "macro_predefinite": [],
+   "feed": "https://www.kyotoclub.org/it/feed/",
+   "solo_titoli": true,
+   "solo_con_categoria": true,
+   "ambito": "IT"
+  },
+  "anid": {
+   "nome": "ANID, disinfestazione",
+   "url": "https://www.disinfestazione.org/",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Cura della casa"
+   ],
+   "feed": "https://www.disinfestazione.org/feed/",
+   "solo_titoli": true,
+   "ambito": "IT"
+  },
+  "professione_architetto": {
+   "nome": "Professione Architetto",
+   "url": "https://www.professionearchitetto.it/",
+   "tipo": "rivista",
+   "macro_predefinite": [
+    "Progettazione e tecnici"
+   ],
+   "feed": "https://www.professionearchitetto.it/rss/panews/",
+   "ambito": "IT"
+  },
+  "zeroemission": {
+   "nome": "Zeroemission",
+   "url": "https://zeroemission.eu/",
+   "tipo": "rivista",
+   "macro_predefinite": [
+    "Impianti"
+   ],
+   "feed": "https://zeroemission.eu/feed/",
+   "ambito": "IT"
+  },
+  "sole_casa": {
+   "nome": "Il Sole 24 Ore, Casa",
+   "url": "https://www.ilsole24ore.com/sez/casa",
+   "tipo": "rivista",
+   "macro_predefinite": [],
+   "feed": "https://www.ilsole24ore.com/rss/casa.xml",
+   "ambito": "IT"
+  },
+  "fiscoetasse": {
+   "nome": "Fisco e Tasse",
+   "url": "https://www.fiscoetasse.com/",
+   "tipo": "rivista",
+   "macro_predefinite": [],
+   "feed": "https://www.fiscoetasse.com/feed/",
+   "solo_con_categoria": true,
+   "ambito": "IT"
+  },
+  "altalex": {
+   "nome": "Altalex",
+   "url": "https://www.altalex.com/",
+   "tipo": "rivista",
+   "macro_predefinite": [],
+   "feed": "https://www.altalex.com/rss.xml",
+   "solo_con_categoria": true,
+   "ambito": "IT"
+  },
+  "studio_cataldi": {
+   "nome": "Studio Cataldi",
+   "url": "https://www.studiocataldi.it/",
+   "tipo": "rivista",
+   "macro_predefinite": [],
+   "feed": "https://www.studiocataldi.it/feed/",
+   "solo_con_categoria": true,
+   "ambito": "IT"
+  },
+  "ue_eurostat": {
+   "nome": "Eurostat, indicatori",
+   "url": "https://ec.europa.eu/eurostat/web/main/news/euro-indicators",
+   "tipo": "ufficiale",
+   "macro_predefinite": [],
+   "filtro_link": "eurostat/product",
+   "solo_con_categoria": true,
+   "ambito": "UE"
+  },
+  "ingegneri_info": {
+   "nome": "Ingegneri.info",
+   "url": "https://www.ingegneri.info/",
+   "tipo": "rivista",
+   "macro_predefinite": [
+    "Progettazione e tecnici"
+   ],
+   "ambito": "IT"
+  },
+  "geometra_info": {
+   "nome": "Geometra.info",
+   "url": "https://www.geometra.info/",
+   "tipo": "rivista",
+   "macro_predefinite": [
+    "Progettazione e tecnici"
+   ],
+   "ambito": "IT"
+  },
+  "anci": {
+   "nome": "ANCI, Comuni",
+   "url": "https://www.anci.it/",
+   "tipo": "associazione",
+   "macro_predefinite": [],
+   "solo_titoli": true,
+   "solo_con_categoria": true,
+   "ambito": "IT"
+  },
+  "federcasa": {
+   "nome": "Federcasa, edilizia residenziale pubblica",
+   "url": "https://www.federcasa.it/",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Edilizia e finiture"
+   ],
+   "solo_titoli": true,
+   "ambito": "IT"
+  },
+  "assistal": {
+   "nome": "Assistal, impiantisti",
+   "url": "https://www.assistal.it/",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Impianti"
+   ],
+   "solo_titoli": true,
+   "ambito": "IT"
   }
  }
 }
