@@ -44,8 +44,8 @@
     "Impianti"
    ],
    "attiva": true,
-   "nota": "robots.txt non permette la lettura automatica",
-   "ambito": "IT"
+   "ambito": "IT",
+   "feed": "https://www.gse.it/_layouts/15/GSE.Internet2016/pages/GenerateFeedRSSNews.aspx"
   },
   "arera": {
    "nome": "ARERA",
@@ -946,6 +946,14 @@
     "Impianti"
    ],
    "solo_titoli": true,
+   "ambito": "IT"
+  },
+  "garante_privacy": {
+   "nome": "Garante Privacy, comunicati",
+   "url": "https://www.garanteprivacy.it/comunicati-stampa",
+   "tipo": "ufficiale",
+   "macro_predefinite": [],
+   "solo_con_categoria": true,
    "ambito": "IT"
   }
  }

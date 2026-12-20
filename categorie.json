@@ -206,7 +206,9 @@
   "Allarmi e domotica": [
    "allarm",
    "domotic",
-   "videosorveglianz"
+   "videosorveglianz",
+   "telecamer",
+   "videocamer"
   ],
   "Antennisti": [
    "antenn",
