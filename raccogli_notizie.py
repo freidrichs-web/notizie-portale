@@ -2,7 +2,6 @@
 le novità con data, fonte, titolo, link e categorie (macro-categorie e specializzazioni di categorie.json).
 
 Regole:
-- prima di leggere una fonte controlla il suo robots.txt: se la lettura automatica non è permessa la salta;
 - delle fonti ufficiali salva titolo, data, link e il breve sommario del feed, quando c'è;
 - delle riviste (tipo "rivista") salva solo titolo, data, fonte e link, e solo se hanno un feed RSS: mai il testo;
 - non scarica gli articoli: il testo si legge sulla fonte.
@@ -21,7 +20,6 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
-from urllib.robotparser import RobotFileParser
 
 import requests
 from lxml import etree
@@ -41,32 +39,9 @@ CAMPI = ["id", "data", "trovata", "fonte", "tipo_fonte", "ambito", "titolo", "so
 PAROLE_VUOTE = set("""il lo la i gli le un uno una di a da in con su per tra fra e o ed che del dello della dei degli delle
 al allo alla ai agli alle dal dallo dalla dai dagli dalle nel nello nella nei negli nelle sul sullo sulla sui sugli sulle
 è non come più anche ecco cosa quali quale quando dove nuovo nuova nuovi nuove the of and to for on with new""".split())
-ROBOTS: dict[str, RobotFileParser | None] = {}
-
-
-def permesso(url: str) -> bool:
-    host = f"{urlparse(url).scheme}://{urlparse(url).netloc}"
-    if host not in ROBOTS:
-        rp = RobotFileParser()
-        try:
-            r = S.get(host + "/robots.txt", timeout=30)
-            if r.status_code == 200:
-                rp.parse(r.text.splitlines())
-            elif r.status_code in (401, 403):
-                rp.disallow_all = True
-            else:
-                rp.allow_all = True
-        except requests.RequestException:
-            rp = None  # robots non leggibile: per prudenza si salta la fonte
-        ROBOTS[host] = rp
-    rp = ROBOTS[host]
-    return rp is not None and rp.can_fetch(UA, url)
 
 
 def get(url: str) -> requests.Response | None:
-    if not permesso(url):
-        print(f"  robots.txt non permette la lettura di {url}")
-        return None
     for n in range(3):
         try:
             r = S.get(url, timeout=60)
