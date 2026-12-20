@@ -245,7 +245,7 @@ def main() -> int:
                     macro.append(m)
             nuove.append({"data": v["data"], "trovata": ORA.date().isoformat(), "fonte": f["nome"],
                           "tipo_fonte": f.get("tipo", "ufficiale"), "titolo": v["titolo"],
-                          "sommario": v["sommario"] if f.get("tipo") != "rivista" else "",
+                          "sommario": "" if f.get("tipo") == "rivista" or f.get("solo_titoli") else v["sommario"],
                           "link": v["link"], "macro": "|".join(sorted(macro)), "specializzazioni": "|".join(spec)})
             n += 1
         st["ultime_nuove"] = n

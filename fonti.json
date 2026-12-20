@@ -1,5 +1,5 @@
 {
- "_nota": "Fonti delle novità. 'ufficiale': enti pubblici; si salvano titolo, data, link e breve sommario del feed. 'rivista': riviste di settore; si salvano solo titolo, data, fonte e link, e solo dal feed RSS. 'macro_predefinite': macro-categorie da dare sempre alle novità della fonte. 'attiva': false per spegnere una fonte. Prima di ogni lettura lo script controlla il robots.txt del sito.",
+ "_nota": "Fonti delle novità. 'ufficiale': enti pubblici; si salvano titolo, data, link e breve sommario del feed. 'rivista': riviste di settore; si salvano solo titolo, data, fonte e link, e solo dal feed RSS. 'macro_predefinite': macro-categorie da dare sempre alle novità della fonte. 'attiva': false per spegnere una fonte. Prima di ogni lettura lo script controlla il robots.txt del sito. 'associazione': associazioni di categoria; si salvano solo titolo, data e link ('solo_titoli'). Non si usano come fonte le notizie dei portali immobiliari concorrenti.",
  "fonti": {
   "modifiche_norme": {
    "nome": "norme-portale, leggi modificate",
@@ -12,17 +12,20 @@
    "nome": "Gazzetta Ufficiale",
    "url": "https://www.gazzettaufficiale.it/",
    "tipo": "ufficiale",
-   "macro_predefinite": []
+   "macro_predefinite": [],
+   "filtro_link": "caricaDettaglioAtto"
   },
   "agenzia_entrate": {
    "nome": "Agenzia delle Entrate",
    "url": "https://www.agenziaentrate.gov.it/portale/web/guest/agenzia/agenzia-comunica/novita",
    "tipo": "ufficiale",
-   "macro_predefinite": []
+   "macro_predefinite": [],
+   "attiva": false,
+   "nota": "robots.txt non permette la lettura automatica"
   },
   "enea_efficienza": {
    "nome": "ENEA, efficienza energetica",
-   "url": "https://www.efficienzaenergetica.enea.it/media/news.html",
+   "url": "https://www.efficienzaenergetica.enea.it/",
    "tipo": "ufficiale",
    "macro_predefinite": [
     "Impianti"
@@ -34,7 +37,9 @@
    "tipo": "ufficiale",
    "macro_predefinite": [
     "Impianti"
-   ]
+   ],
+   "attiva": false,
+   "nota": "robots.txt non permette la lettura automatica"
   },
   "arera": {
    "nome": "ARERA",
@@ -54,7 +59,9 @@
    "nome": "Ministero dell'Ambiente e della Sicurezza Energetica",
    "url": "https://www.mase.gov.it/portale/comunicati-stampa",
    "tipo": "ufficiale",
-   "macro_predefinite": []
+   "macro_predefinite": [],
+   "attiva": false,
+   "nota": "robots.txt non permette la lettura automatica"
   },
   "mit": {
    "nome": "Ministero delle Infrastrutture e dei Trasporti",
@@ -66,7 +73,7 @@
   },
   "lavoro": {
    "nome": "Ministero del Lavoro",
-   "url": "https://www.lavoro.gov.it/notizie",
+   "url": "https://www.lavoro.gov.it/taxonomy/term/146",
    "tipo": "ufficiale",
    "macro_predefinite": []
   },
@@ -78,7 +85,7 @@
   },
   "ispettorato": {
    "nome": "Ispettorato Nazionale del Lavoro",
-   "url": "https://www.ispettorato.gov.it/notizie/",
+   "url": "https://www.ispettorato.gov.it/feed/",
    "tipo": "ufficiale",
    "macro_predefinite": [
     "Edilizia e finiture"
@@ -86,7 +93,7 @@
   },
   "albo_gestori": {
    "nome": "Albo Nazionale Gestori Ambientali",
-   "url": "https://www.albonazionalegestoriambientali.it/",
+   "url": "https://www.albonazionalegestoriambientali.it/Notizie",
    "tipo": "ufficiale",
    "macro_predefinite": [
     "Cura della casa"
@@ -102,7 +109,9 @@
    "nome": "Vigili del Fuoco",
    "url": "https://www.vigilfuoco.it/",
    "tipo": "ufficiale",
-   "macro_predefinite": []
+   "macro_predefinite": [],
+   "attiva": false,
+   "nota": "robots.txt non permette la lettura automatica"
   },
   "ivass": {
    "nome": "IVASS",
@@ -118,7 +127,9 @@
    "tipo": "ufficiale",
    "macro_predefinite": [
     "Consulenza e servizi"
-   ]
+   ],
+   "attiva": false,
+   "nota": "robots.txt non permette la lettura automatica"
   },
   "banca_italia": {
    "nome": "Banca d'Italia",
@@ -134,7 +145,9 @@
    "tipo": "ufficiale",
    "macro_predefinite": [
     "Consulenza e servizi"
-   ]
+   ],
+   "attiva": false,
+   "nota": "robots.txt non permette la lettura automatica"
   },
   "ingegneri": {
    "nome": "Consiglio Nazionale degli Ingegneri",
@@ -146,7 +159,7 @@
   },
   "architetti": {
    "nome": "Consiglio Nazionale degli Architetti",
-   "url": "https://www.awn.it/news",
+   "url": "https://www.awn.it/",
    "tipo": "ufficiale",
    "macro_predefinite": [
     "Progettazione e tecnici"
@@ -204,7 +217,9 @@
    "nome": "Casa&Clima",
    "url": "https://www.casaeclima.com/",
    "tipo": "rivista",
-   "macro_predefinite": []
+   "macro_predefinite": [],
+   "attiva": false,
+   "nota": "nessun feed RSS"
   },
   "qualenergia": {
    "nome": "QualEnergia",
@@ -232,7 +247,204 @@
    "nome": "Teknoring",
    "url": "https://www.teknoring.com/",
    "tipo": "rivista",
+   "macro_predefinite": [],
+   "attiva": false,
+   "nota": "nessun feed RSS"
+  },
+  "fiscooggi": {
+   "nome": "FiscoOggi, rivista dell'Agenzia delle Entrate",
+   "url": "https://www.fiscooggi.it/",
+   "tipo": "ufficiale",
+   "macro_predefinite": [
+    "Consulenza e servizi"
+   ],
+   "solo_titoli": true
+  },
+  "masaf": {
+   "nome": "Ministero dell'Agricoltura",
+   "url": "https://www.masaf.gov.it/",
+   "tipo": "ufficiale",
+   "macro_predefinite": [
+    "Cura della casa"
+   ]
+  },
+  "salute": {
+   "nome": "Ministero della Salute, notizie",
+   "url": "https://www.salute.gov.it/portale/news/p3_2_1.jsp?lingua=italiano&menu=notizie",
+   "tipo": "ufficiale",
+   "macro_predefinite": [
+    "Cura della casa"
+   ]
+  },
+  "regioni": {
+   "nome": "Conferenza delle Regioni",
+   "url": "https://www.regioni.it/",
+   "tipo": "ufficiale",
    "macro_predefinite": []
+  },
+  "ance": {
+   "nome": "ANCE, costruttori edili",
+   "url": "https://ance.it/",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Edilizia e finiture"
+   ],
+   "solo_titoli": true
+  },
+  "confedilizia": {
+   "nome": "Confedilizia",
+   "url": "https://www.confedilizia.it/",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Consulenza e servizi"
+   ],
+   "solo_titoli": true
+  },
+  "anaci": {
+   "nome": "ANACI, amministratori di condominio",
+   "url": "https://www.anaci.it/",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Consulenza e servizi"
+   ],
+   "solo_titoli": true
+  },
+  "anit": {
+   "nome": "ANIT, isolamento termico e acustico",
+   "url": "https://www.anit.it/",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Edilizia e finiture"
+   ],
+   "solo_titoli": true
+  },
+  "assotermica": {
+   "nome": "Assotermica, impianti termici",
+   "url": "https://www.assotermica.it/",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Impianti"
+   ],
+   "solo_titoli": true
+  },
+  "italia_solare": {
+   "nome": "Italia Solare, fotovoltaico",
+   "url": "https://www.italiasolare.eu/",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Impianti"
+   ],
+   "solo_titoli": true
+  },
+  "unicmi": {
+   "nome": "UNICMI, serramenti e facciate",
+   "url": "https://www.unicmi.it/",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Infissi e legno"
+   ],
+   "solo_titoli": true
+  },
+  "federlegno": {
+   "nome": "FederlegnoArredo",
+   "url": "https://www.federlegnoarredo.it/",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Infissi e legno"
+   ],
+   "solo_titoli": true
+  },
+  "assoverde": {
+   "nome": "Assoverde, verde",
+   "url": "https://www.assoverde.it/",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Cura della casa"
+   ],
+   "solo_titoli": true
+  },
+  "abi": {
+   "nome": "ABI, banche e mutui",
+   "url": "https://www.abi.it/",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Consulenza e servizi"
+   ],
+   "solo_titoli": true
+  },
+  "commercialisti": {
+   "nome": "Consiglio Nazionale dei Commercialisti",
+   "url": "https://www.commercialisti.it/",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Consulenza e servizi"
+   ],
+   "solo_titoli": true
+  },
+  "forense": {
+   "nome": "Consiglio Nazionale Forense",
+   "url": "https://www.consiglionazionaleforense.it/",
+   "tipo": "associazione",
+   "macro_predefinite": [
+    "Consulenza e servizi"
+   ],
+   "solo_titoli": true
+  },
+  "solare_b2b": {
+   "nome": "SolareB2B",
+   "url": "https://www.solareb2b.it/",
+   "tipo": "rivista",
+   "macro_predefinite": [
+    "Impianti"
+   ]
+  },
+  "rinnovabili": {
+   "nome": "Rinnovabili.it",
+   "url": "https://www.rinnovabili.it/",
+   "tipo": "rivista",
+   "macro_predefinite": [
+    "Impianti"
+   ]
+  },
+  "infobuild": {
+   "nome": "Infobuild",
+   "url": "https://www.infobuild.it/",
+   "tipo": "rivista",
+   "macro_predefinite": []
+  },
+  "monitorimmobiliare": {
+   "nome": "Monitorimmobiliare",
+   "url": "https://www.monitorimmobiliare.it/",
+   "tipo": "rivista",
+   "macro_predefinite": []
+  },
+  "quotidiano_immobiliare": {
+   "nome": "Il Quotidiano Immobiliare",
+   "url": "https://www.ilqi.it/",
+   "tipo": "rivista",
+   "macro_predefinite": []
+  },
+  "requadro": {
+   "nome": "Requadro",
+   "url": "https://www.requadro.com/",
+   "tipo": "rivista",
+   "macro_predefinite": []
+  },
+  "condominioweb": {
+   "nome": "Condominioweb",
+   "url": "https://www.condominioweb.com/",
+   "tipo": "rivista",
+   "macro_predefinite": [
+    "Consulenza e servizi"
+   ]
+  },
+  "cosedicasa": {
+   "nome": "Cose di Casa",
+   "url": "https://www.cosedicasa.com/",
+   "tipo": "rivista",
+   "macro_predefinite": [
+    "Cura della casa"
+   ]
   }
  }
 }
