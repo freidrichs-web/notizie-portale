@@ -51,6 +51,14 @@ PROXY_ELENCHI = [
     "https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&proxy_format=protocolipport"
     "&format=text&country=it&timeout=10000",
 ]
+# Elenchi mondiali (iplocate, TheSpeedX): righe ip:porta senza protocollo, che si aggiunge qui. Si provano dopo
+# quelli italiani, che restano i primi.
+PROXY_ELENCHI_MONDO = [
+    ("https://raw.githubusercontent.com/iplocate/free-proxy-list/main/protocols/socks5.txt", "socks5h"),
+    ("https://raw.githubusercontent.com/iplocate/free-proxy-list/main/protocols/http.txt", "http"),
+    ("https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/socks5.txt", "socks5h"),
+    ("https://raw.githubusercontent.com/TheSpeedX/PROXY-List/master/http.txt", "http"),
+]
 MAX_PROXY_PER_PAGINA = 15   # proxy nuovi da provare per ogni pagina, prima di passare alla lettura diretta
 MAX_PROXY_PER_GIRO = 150    # tetto complessivo di tentativi in un giro
 _proxy: dict = {"elenco": None, "buono": None, "provati": 0, "guasti": set()}
@@ -69,9 +77,18 @@ def elenco_proxy() -> list[str]:
                 elenco += [r.strip() for r in requests.get(fonte, timeout=30).text.split() if "://" in r]
             except requests.RequestException as e:
                 print(f"  elenco proxy non disponibile: {str(e)[:80]}")
+        italiani = len(elenco)
+        for fonte, proto in PROXY_ELENCHI_MONDO:
+            try:
+                for r in requests.get(fonte, timeout=30).text.split():
+                    r = r.strip()
+                    if r and "://" not in r and re.fullmatch(r"[\d.]+:\d+", r):
+                        elenco.append(f"{proto}://{r}")
+            except requests.RequestException as e:
+                print(f"  elenco proxy non disponibile: {str(e)[:80]}")
         visti = set()
         _proxy["elenco"] = [u.replace("socks5://", "socks5h://") for u in elenco if not (u in visti or visti.add(u))]
-        print(f"  {len(_proxy['elenco'])} proxy italiani nell'elenco")
+        print(f"  {italiani} proxy italiani e {len(_proxy['elenco']) - italiani} da altri paesi nell'elenco")
     return _proxy["elenco"]
 
 
