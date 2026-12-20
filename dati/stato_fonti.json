@@ -26,6 +26,10 @@
   "modo": "pagina",
   "ultime_nuove": 7
  },
+ "anaci": {
+  "controllata": "2026-12-20T13:07:32+00:00",
+  "ultimo_errore": "2026-12-20"
+ },
  "ance": {
   "controllata": "2026-12-20T14:56:04+00:00",
   "feed": "https://ance.it/feed/",
@@ -204,6 +208,13 @@
   "modo": "pagina",
   "ultime_nuove": 0
  },
+ "forense": {
+  "controllata": "2026-12-20T14:56:04+00:00",
+  "errore": "risposta 403 da https://www.consiglionazionaleforense.it/",
+  "modo": "pagina",
+  "ultime_nuove": 0,
+  "ultimo_errore": "2026-12-20"
+ },
  "garante_privacy": {
   "controllata": "2026-12-20T15:13:24+00:00",
   "modo": "pagina",
@@ -223,6 +234,11 @@
   "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
+ },
+ "gse": {
+  "controllata": "2026-12-20T15:20:30+00:00",
+  "errore": "risposta 403 da https://www.gse.it/media/comunicati-stampa",
+  "ultimo_errore": "2026-12-20"
  },
  "inail": {
   "controllata": "2026-12-20T14:56:04+00:00",
@@ -341,6 +357,11 @@
   "errore": "certificato https non valido per https://notariato.it/it/notizie/",
   "ultimo_errore": "2026-12-20"
  },
+ "oam": {
+  "controllata": "2026-12-20T16:02:49+00:00",
+  "errore": "risposta 403 da https://www.organismo-am.it/ (tramite proxy)",
+  "ultimo_errore": "2026-12-20"
+ },
  "periti": {
   "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "feed",
@@ -382,6 +403,16 @@
   "controllata": "2026-12-20T13:07:32+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
+ },
+ "senato_comunicati": {
+  "controllata": "2026-12-20T15:54:19+00:00",
+  "errore": "risposta 202 da https://www.senato.it/rss/83538/rsscomunicatistampasenato.xml (tramite proxy)",
+  "ultimo_errore": "2026-12-20"
+ },
+ "senato_notizie": {
+  "controllata": "2026-12-20T15:54:19+00:00",
+  "errore": "risposta 202 da https://www.senato.it/rss/83513/rssnotizie.xml (tramite proxy)",
+  "ultimo_errore": "2026-12-20"
  },
  "solare_b2b": {
   "controllata": "2026-12-20T14:56:04+00:00",
@@ -437,6 +468,11 @@
   "controllata": "2026-12-20T14:56:04+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
+ },
+ "ue_echa": {
+  "controllata": "2026-12-20T16:02:49+00:00",
+  "errore": "risposta 403 da https://echa.europa.eu/news",
+  "ultimo_errore": "2026-12-20"
  },
  "ue_eea": {
   "controllata": "2026-12-20T14:56:04+00:00",
