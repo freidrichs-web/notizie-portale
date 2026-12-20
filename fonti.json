@@ -551,8 +551,9 @@
    "tipo": "ufficiale",
    "ambito": "UE",
    "macro_predefinite": [],
-   "attiva": false,
-   "nota": "risposta 403 (20/12/2026): il sito rifiuta le letture automatiche"
+   "attiva": true,
+   "feed": "https://www.consilium.europa.eu/it/rss/pressreleases.ashx",
+   "solo_con_categoria": true
   },
   "ue_ambiente": {
    "nome": "Commissione europea, ambiente",
