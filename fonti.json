@@ -153,8 +153,9 @@
    "macro_predefinite": [
     "Consulenza e servizi"
    ],
-   "attiva": true,
-   "ambito": "IT"
+   "attiva": false,
+   "ambito": "IT",
+   "nota": "risposta 403 (20/12/2026): il sito rifiuta le letture automatiche"
   },
   "banca_italia": {
    "nome": "Banca d'Italia",
@@ -172,8 +173,9 @@
    "macro_predefinite": [
     "Consulenza e servizi"
    ],
-   "attiva": true,
-   "ambito": "IT"
+   "attiva": false,
+   "ambito": "IT",
+   "nota": "il certificato https del sito non si verifica (20/12/2026): finché non lo correggono la lettura fallisce (non si disattiva la verifica)"
   },
   "ingegneri": {
    "nome": "Consiglio Nazionale degli Ingegneri",
@@ -305,7 +307,8 @@
    ],
    "solo_titoli": true,
    "attiva": true,
-   "ambito": "IT"
+   "ambito": "IT",
+   "solo_con_categoria": true
   },
   "masaf": {
    "nome": "Ministero dell'Agricoltura",
@@ -548,7 +551,8 @@
    "tipo": "ufficiale",
    "ambito": "UE",
    "macro_predefinite": [],
-   "attiva": true
+   "attiva": false,
+   "nota": "risposta 403 (20/12/2026): il sito rifiuta le letture automatiche"
   },
   "ue_ambiente": {
    "nome": "Commissione europea, ambiente",
@@ -611,7 +615,8 @@
    "macro_predefinite": [
     "Cura della casa"
    ],
-   "attiva": true
+   "attiva": false,
+   "nota": "risposta 403 (20/12/2026): il sito rifiuta le letture automatiche"
   },
   "ue_bce": {
    "nome": "Banca centrale europea, comunicati",
