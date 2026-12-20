@@ -115,6 +115,77 @@ def get(url: str) -> requests.Response | None:
     return None
 
 
+# Browser senza finestra (Playwright con Chromium) per le pagine dei siti di DOMINI_PROXY che caricano le notizie con
+# JavaScript: la pagina si apre tramite lo stesso proxy italiano e se ne legge l'HTML dopo il caricamento. I feed si
+# leggono sempre con requests. Stesse regole del proxy: certificato verificato, e se il sito risponde con un codice
+# diverso da 200 (403, 202, 429...) la pagina si chiude subito, senza aspettare controlli anti-bot né cambiare proxy.
+_BROWSER: dict = {"pw": None, "browser": None, "spento": False}
+BROWSER_PROXY_MAX = 5  # proxy da provare col browser per pagina, prima della lettura diretta
+
+
+def _browser():
+    if _BROWSER["browser"] is not None or _BROWSER["spento"]:
+        return _BROWSER["browser"]
+    try:
+        from playwright.sync_api import sync_playwright
+        _BROWSER["pw"] = sync_playwright().start()
+        _BROWSER["browser"] = _BROWSER["pw"].chromium.launch(headless=True)
+    except Exception as e:  # Playwright o Chromium non installati: si continua con requests
+        print(f"  browser non disponibile: {str(e)[:150]}")
+        _BROWSER["spento"] = True
+    return _BROWSER["browser"]
+
+
+def chiudi_browser() -> None:
+    if _BROWSER["browser"] is not None:
+        _BROWSER["browser"].close()
+    if _BROWSER["pw"] is not None:
+        _BROWSER["pw"].stop()
+
+
+def rendi(url: str) -> bytes | None:
+    """HTML della pagina dopo il JavaScript, aperta col browser tramite proxy (poi direttamente se nessun proxy
+    risponde). None se il browser non c'è, se il sito rifiuta o se la pagina non si apre."""
+    from playwright.sync_api import Error as PwError
+    browser = _browser()
+    if browser is None:
+        return None
+    tentativi = [p for _, p in zip(range(BROWSER_PROXY_MAX), proxy_it.candidati(BROWSER_PROXY_MAX))] + [None]
+    for p in tentativi:
+        server = p.replace("socks5h://", "socks5://") if p else None
+        ctx = browser.new_context(user_agent=UA, locale="it-IT", proxy={"server": server} if server else None)
+        try:
+            page = ctx.new_page()
+            try:
+                risposta = page.goto(url, wait_until="domcontentloaded", timeout=40000)
+            except PwError as e:
+                msg = str(e)
+                if "ERR_CERT" in msg:
+                    print(f"  browser: certificato https non valido per {url}")
+                    return None
+                if p:
+                    proxy_it.scarta(p)  # proxy spento o lento: si prova il successivo
+                    continue
+                print(f"  browser: pagina non aperta ({msg.splitlines()[0][:120]})")
+                return None
+            codice = risposta.status if risposta else 0
+            if codice == 522 and p:
+                proxy_it.scarta(p)
+                continue
+            if codice != 200:
+                print(f"  browser: risposta {codice} da {url}" + (" (tramite proxy)" if p else ""))
+                return None  # il sito ha risposto: un rifiuto non si aggira
+            try:
+                page.wait_for_load_state("networkidle", timeout=15000)
+            except PwError:
+                pass  # pagine che non smettono mai di caricare: si legge quello che c'è
+            print("  pagina letta col browser" + (f" tramite il proxy {p}" if p else ""))
+            return page.content().encode("utf-8")
+        finally:
+            ctx.close()
+    return None
+
+
 def pulisci(t: str | None) -> str:
     t = re.sub(r"<[^>]+>", " ", t or "")
     return " ".join(t.split())
@@ -465,8 +536,14 @@ def main() -> int:
                     st["feed"] = feed
         if voci is None:
             # senza feed basta la pagina o l'archivio delle notizie: le novità servono solo come spunto
-            voci = leggi_pagina(r.content, f["url"], f.get("filtro_link"), f.get("titolo_min", 35))
-            modo = "pagina"
+            voci, modo = [], "pagina"
+            if usa_proxy(f["url"]):  # siti col proxy: prima la pagina aperta col browser (notizie caricate con JavaScript)
+                html = rendi(f["url"])
+                if html:
+                    voci = leggi_pagina(html, f["url"], f.get("filtro_link"), f.get("titolo_min", 35))
+                    modo = "browser" if voci else modo
+            if not voci:
+                voci = leggi_pagina(r.content, f["url"], f.get("filtro_link"), f.get("titolo_min", 35))
             if f.get("tipo") == "rivista":  # delle riviste lette dalla pagina solo titolo, data e link
                 for v in voci:
                     v["sommario"] = ""
@@ -523,4 +600,8 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        codice = main()
+    finally:
+        chiudi_browser()
+    sys.exit(codice)

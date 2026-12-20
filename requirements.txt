@@ -1,3 +1,4 @@
 requests>=2.31
 lxml>=5.0
 PySocks>=1.7
+playwright>=1.48

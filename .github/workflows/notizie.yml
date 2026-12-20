@@ -30,6 +30,8 @@ jobs:
           python-version: "3.11"
           cache: "pip"
       - run: pip install -r requirements.txt
+      - name: Browser per le pagine con JavaScript (solo i siti col proxy)
+        run: python -m playwright install --with-deps chromium
       - name: Raccogli
         run: python raccogli_notizie.py ${{ inputs.fonti }}
       - name: Salva i dati
