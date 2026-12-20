@@ -1,5 +1,5 @@
 {
- "_nota": "Fonti delle novità. 'ufficiale': enti pubblici; si salvano titolo, data, link e breve sommario del feed. 'rivista': riviste di settore; si salvano titolo, data, fonte, link e sommario del feed; senza feed RSS basta la pagina o l'archivio delle notizie. 'macro_predefinite': macro-categorie da dare sempre alle novità della fonte. 'attiva': false per spegnere una fonte (oggi tutte accese: ogni fonte si prova a ogni giro, anche se il giro prima ha dato errore). 'associazione': associazioni di categoria; si salvano titolo, data, link e sommario del feed. Non si usano come fonte le notizie dei portali immobiliari concorrenti, tranne Idealista, Immobiliare.it e Tecnocasa, accese per scelta. 'ambito': IT per le fonti italiane, UE per le istituzioni dell'Unione europea, che valgono in tutti i Paesi dell'UE. 'feed': indirizzo del feed RSS, letto per primo (senza passare dalla home). 'titolo_min': lunghezza minima dei titoli letti da una pagina (35 se manca). 'filtro_link': espressione regolare che i link delle notizie di una pagina devono rispettare. 'solo_con_categoria': true per le fonti generaliste, di cui si tengono solo le novità a cui le parole chiave assegnano una categoria. 'specializzazioni_predefinite': specializzazioni da dare sempre alle novità della fonte (associazioni di un solo mestiere); ognuna porta la sua macro-categoria.",
+ "_nota": "Fonti delle novità. 'ufficiale': enti pubblici; si salvano titolo, data, link e breve sommario del feed. 'rivista': riviste di settore; si salvano titolo, data, fonte, link e sommario del feed; senza feed RSS basta la pagina o l'archivio delle notizie. 'macro_predefinite': macro-categorie da dare sempre alle novità della fonte. 'attiva': false per spegnere una fonte (oggi tutte accese: ogni fonte si prova a ogni giro, anche se il giro prima ha dato errore). 'associazione': associazioni di categoria; si salvano titolo, data, link e sommario del feed. Non si usano come fonte le notizie dei portali immobiliari concorrenti, tranne Idealista, Immobiliare.it e Tecnocasa, accese per scelta. 'ambito': IT per le fonti italiane, UE per le istituzioni dell'Unione europea, che valgono in tutti i Paesi dell'UE. 'feed': indirizzo del feed RSS, letto per primo (senza passare dalla home). 'titolo_min': lunghezza minima dei titoli letti da una pagina (35 se manca). 'filtro_link': espressione regolare che i link delle notizie di una pagina devono rispettare. 'solo_con_categoria': true per le fonti generaliste, di cui si tengono solo le novità a cui le parole chiave assegnano una categoria. 'specializzazioni_predefinite': specializzazioni da dare sempre alle novità della fonte (associazioni di un solo mestiere); ognuna porta la sua macro-categoria. 'browser': true per aprire col browser (senza proxy) la pagina di una fonte che carica le notizie con JavaScript. 'segui_link': per gli archivi divisi per anno, espressione regolare del link da aprire (il primo che la rispetta).",
  "fonti": {
   "modifiche_norme": {
    "nome": "norme-portale, leggi modificate",
@@ -23,8 +23,9 @@
    "tipo": "ufficiale",
    "macro_predefinite": [],
    "attiva": true,
-   "nota": "robots.txt non permette la lettura automatica",
-   "ambito": "IT"
+   "nota": "robots.txt non permette la lettura automatica; feed RSS delle novità (quello indicato nella pagina RSS del sito)",
+   "ambito": "IT",
+   "feed": "https://www.agenziaentrate.gov.it/portale/c/portal/rss/entrate?idrss=79b071d0-a537-4a3d-86cc-7a7d5a36f2a9"
   },
   "enea_efficienza": {
    "nome": "ENEA, efficienza energetica",
@@ -85,11 +86,12 @@
   },
   "lavoro": {
    "nome": "Ministero del Lavoro",
-   "url": "https://www.lavoro.gov.it/taxonomy/term/146",
+   "url": "https://www.lavoro.gov.it/notizie/Pagine/Notizie",
    "tipo": "ufficiale",
    "macro_predefinite": [],
    "nota": "pagina letta senza notizie",
-   "ambito": "IT"
+   "ambito": "IT",
+   "filtro_link": "/notizie/pagine/[^/]+$"
   },
   "inail": {
    "nome": "INAIL",
@@ -190,7 +192,11 @@
    "macro_predefinite": [
     "Progettazione e tecnici"
    ],
-   "ambito": "IT"
+   "ambito": "IT",
+   "segui_link": "/media-ing/news/\\d+-20\\d\\d/?$",
+   "filtro_link": "/media-ing/news/\\d+-20\\d\\d/\\d+",
+   "titolo_min": 25,
+   "nota": "le notizie sono divise per anno: si apre la pagina dell'anno più recente (primo link dell'elenco)"
   },
   "architetti": {
    "nome": "Consiglio Nazionale degli Architetti",
@@ -370,7 +376,7 @@
   },
   "anaci": {
    "nome": "ANACI, amministratori di condominio",
-   "url": "https://www.anaci.it/",
+   "url": "https://anaci.it/area-stampa/news/",
    "tipo": "associazione",
    "macro_predefinite": [
     "Consulenza e servizi"
@@ -379,7 +385,8 @@
    "ambito": "IT",
    "specializzazioni_predefinite": [
     "Amministratori di condominio"
-   ]
+   ],
+   "filtro_link": "/area-stampa/news/[^/]+/[^/]+/?$"
   },
   "anit": {
    "nome": "ANIT, isolamento termico e acustico",
@@ -417,7 +424,8 @@
    "ambito": "IT",
    "specializzazioni_predefinite": [
     "Fotovoltaico"
-   ]
+   ],
+   "feed": "https://www.italiasolare.eu/feed/"
   },
   "unicmi": {
    "nome": "UNICMI, serramenti e facciate",
@@ -435,12 +443,15 @@
   },
   "federlegno": {
    "nome": "FederlegnoArredo",
-   "url": "https://www.federlegnoarredo.it/",
+   "url": "https://www.federlegnoarredo.it/news",
    "tipo": "associazione",
    "macro_predefinite": [
     "Infissi e legno"
    ],
-   "ambito": "IT"
+   "ambito": "IT",
+   "filtro_link": "/news/[^/?#]+$",
+   "browser": true,
+   "nota": "le notizie si caricano con JavaScript: pagina aperta col browser, senza proxy"
   },
   "assoverde": {
    "nome": "Assoverde, verde",
@@ -521,11 +532,13 @@
   },
   "quotidiano_immobiliare": {
    "nome": "Il Quotidiano Immobiliare",
-   "url": "https://www.ilqi.it/",
+   "url": "https://www.ilqi.it/post/quotidiano-immobiliare",
    "tipo": "rivista",
    "macro_predefinite": [],
    "ambito": "IT",
-   "nota": "la pagina carica le notizie con JavaScript: non c'è un elenco leggibile né un feed"
+   "nota": "la pagina carica le notizie con JavaScript: non c'è un elenco leggibile né un feed",
+   "filtro_link": "/quotidiano-immobiliare/\\d{5,}-",
+   "titolo_min": 25
   },
   "requadro": {
    "nome": "Requadro",

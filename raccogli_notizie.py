@@ -152,14 +152,17 @@ def chiudi_browser() -> None:
         _BROWSER["pw"].stop()
 
 
-def rendi(url: str) -> bytes | None:
-    """HTML della pagina dopo il JavaScript, aperta col browser tramite proxy (poi direttamente se nessun proxy
-    risponde). None se il browser non c'è, se il sito rifiuta o se la pagina non si apre."""
+def rendi(url: str, con_proxy: bool = True) -> bytes | None:
+    """HTML della pagina dopo il JavaScript, aperta col browser: tramite proxy per i siti di DOMINI_PROXY (poi
+    direttamente se nessun proxy risponde), direttamente per le altre fonti con "browser": true in fonti.json.
+    None se il browser non c'è, se il sito rifiuta o se la pagina non si apre."""
     from playwright.sync_api import Error as PwError
     browser = _browser()
     if browser is None:
         return None
-    tentativi = [p for _, p in zip(range(BROWSER_PROXY_MAX), proxy_it.candidati(BROWSER_PROXY_MAX))] + [None]
+    tentativi = [None]
+    if con_proxy:
+        tentativi = [p for _, p in zip(range(BROWSER_PROXY_MAX), proxy_it.candidati(BROWSER_PROXY_MAX))] + [None]
     for p in tentativi:
         server = p.replace("socks5h://", "socks5://") if p else None
         ctx = browser.new_context(user_agent=UA, locale="it-IT", proxy={"server": server} if server else None)
@@ -360,8 +363,13 @@ def titolo_vicino(a) -> str:
     return ""
 
 
+# Testo dei link che non è un titolo: il titolo si cerca nel titoletto vicino.
+RE_GENERICO = re.compile(r"^(leggi( di più| tutto| l'articolo)?|continua a leggere|read more|scopri di più|approfondisci|"
+                         r"dettagli|vai alla notizia|apre in una nuova (scheda|finestra))$", re.I)
 # Link di navigazione presi per notizie ("Vedi tutti gli articoli di...", "Scopri la Federazione"): si scartano.
-RE_NAV = re.compile(r"^(vedi tutt|tutti gli |tutte le |scopri la |scopri il |scopri tutt|clicca qui|leggi tutt|vai all)", re.I)
+RE_NAV = re.compile(r"^(vedi tutt|tutti gli |tutte le |scopri la |scopri il |scopri tutt|clicca qui|leggi tutt|vai all|"
+                    r"informativa (privacy|sulla privacy|sull'utilizzo dei cookie)|condizioni generali|cookie policy|"
+                    r"privacy policy)|\bscopri di più$", re.I)
 
 
 def leggi_pagina(html: bytes, base: str, filtro: str | None, titolo_min: int = 35) -> list[dict]:
@@ -370,7 +378,10 @@ def leggi_pagina(html: bytes, base: str, filtro: str | None, titolo_min: int = 3
     root = etree.fromstring(html, etree.HTMLParser(recover=True))
     if root is None:
         return []
-    for el in root.xpath("//nav|//header|//footer|//script|//style|//aside"):
+    # menu, testata e piede della pagina; non header e footer dentro una notizia (<article>), dove molti siti
+    # mettono il titolo e la data
+    for el in root.xpath("//nav|//header[not(ancestor::article)]|//footer[not(ancestor::article)]|//script|//style"
+                         "|//aside"):
         el.getparent().remove(el)
     host = urlparse(base).netloc
 
@@ -384,16 +395,23 @@ def leggi_pagina(html: bytes, base: str, filtro: str | None, titolo_min: int = 3
     out, visti = [], set()
     for a in root.iter("a"):
         href = a.get("href") or ""
-        titolo = re.sub(r"^(leggi di più|leggi tutto|continua a leggere|read more|scopri di più)\s*:?\s*", "",
-                        pulisci("".join(a.itertext())), flags=re.I)
-        if RE_NAV.match(titolo):
+        testo = pulisci("".join(a.itertext()))
+        titolo = re.sub(r"^(leggi di più|leggi tutto|continua a leggere|read more|scopri di più)\s*:?\s*", "", testo,
+                        flags=re.I)
+        if RE_NAV.search(titolo):
             continue
-        if not titolo and a.text and pulisci(a.text):
-            titolo = titolo_vicino(a)  # link "Leggi tutto": il titolo è nel titoletto della stessa notizia
+        generico = not titolo or RE_GENERICO.match(titolo)
+        if generico and ((not titolo and a.text and pulisci(a.text)) or (filtro and re.search(filtro, urljoin(base, href)))):
+            # link "Leggi tutto", "Apre in una nuova scheda" o senza testo (per questi solo con filtro_link):
+            # il titolo è nel titoletto della stessa notizia
+            titolo = titolo_vicino(a)
             if not titolo_ok(a, titolo):
                 continue
         elif not titolo_ok(a):
             continue
+        # "17/12/2026 Titolo" e "Titolo Leggi tutto >": data e invito a leggere non fanno parte del titolo
+        pulito = re.sub(r"\s*(leggi tutto|leggi di più|continua a leggere|read more)\s*[>»›]*\s*$", "", titolo, flags=re.I)
+        pulito = re.sub(r"^\d{1,2}[/.-]\d{1,2}[/.-]\d{4}\s+", "", pulito)
         url = urljoin(base, href)
         if urlparse(url).netloc != host or url.rstrip("/") == base.rstrip("/"):
             continue
@@ -403,7 +421,7 @@ def leggi_pagina(html: bytes, base: str, filtro: str | None, titolo_min: int = 3
         data = data_vicino(a, url, titolo_ok)
         if not data:  # titoli con la data, come "(12/11/2026) DOC..." o "N. 412 del 14 dicembre 2026"
             data = data_iso(titolo)
-        out.append({"titolo": titolo, "link": url, "data": data, "sommario": ""})
+        out.append({"titolo": pulito or titolo, "link": url, "data": data, "sommario": ""})
     return out[:60]
 
 
@@ -517,7 +535,7 @@ def sistema_vecchie(vecchie: list[dict], fonti: dict, cat: dict, date_lette: dic
             r["sommario"] = sommari_letti[r["link"]]
         if r.get("data") and r["data"] < limite:
             continue
-        if RE_NAV.match(r["titolo"]):  # link di navigazione salvati prima del filtro
+        if RE_NAV.search(r["titolo"]):  # link di navigazione salvati prima del filtro
             continue
         f = per_nome.get(r["fonte"], {})
         predef, spec_predef = predefinite(f, cat)
@@ -558,6 +576,13 @@ def main() -> int:
             voci = leggi_feed(rf.content, feed) if rf is not None else None
         if voci is None:
             r = get(f["url"])
+            if r is not None and f.get("segui_link"):
+                # archivi divisi per anno (es. CNI): si apre il primo link che rispetta segui_link, cioè l'anno in corso
+                sotto = next((urljoin(f["url"], h) for h in etree.fromstring(r.content, etree.HTMLParser(recover=True)
+                              ).xpath("//a/@href") if re.search(f["segui_link"], urljoin(f["url"], h))), None)
+                r = get(sotto) if sotto else None
+                if sotto:
+                    print(f"  pagina dell'archivio: {sotto}")
             if r is None and f.get("tipo") == "norme" and ULTIMO_ERRORE.startswith("risposta 404"):
                 # norme-portale crea modifiche.csv solo alla prima legge cambiata: finché non c'è, nessuna novità
                 print("  modifiche.csv non c'è ancora: nessuna legge modificata")
@@ -582,13 +607,15 @@ def main() -> int:
         if voci is None:
             # senza feed basta la pagina o l'archivio delle notizie: le novità servono solo come spunto
             voci, modo = [], "pagina"
-            if usa_proxy(f["url"]):  # siti col proxy: prima la pagina aperta col browser (notizie caricate con JavaScript)
-                html = rendi(f["url"])
+            if usa_proxy(f["url"]) or f.get("browser"):
+                # siti col proxy e fonti con "browser": prima la pagina aperta col browser (notizie caricate con
+                # JavaScript); il proxy solo per i siti di DOMINI_PROXY
+                html = rendi(f["url"], con_proxy=usa_proxy(f["url"]))
                 if html:
                     voci = leggi_pagina(html, f["url"], f.get("filtro_link"), f.get("titolo_min", 35))
                     modo = "browser" if voci else modo
             if not voci:
-                voci = leggi_pagina(r.content, f["url"], f.get("filtro_link"), f.get("titolo_min", 35))
+                voci = leggi_pagina(r.content, r.url, f.get("filtro_link"), f.get("titolo_min", 35))
             if f.get("tipo") == "rivista":  # delle riviste lette dalla pagina solo titolo, data e link
                 for v in voci:
                     v["sommario"] = ""
