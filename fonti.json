@@ -507,13 +507,11 @@
   },
   "condominioweb": {
    "nome": "Condominioweb",
-   "url": "https://www.condominioweb.com/",
+   "url": "https://www.condominioweb.com/condominio/feed/rss.php",
    "tipo": "rivista",
    "macro_predefinite": [
     "Consulenza e servizi"
    ],
-   "attiva": false,
-   "nota": "il sito rifiuta le letture automatiche (403)",
    "ambito": "IT"
   },
   "cosedicasa": {
