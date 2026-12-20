@@ -199,8 +199,9 @@
   "ultime_nuove": 5
  },
  "fiscooggi": {
-  "controllata": "2026-12-20T13:07:32+00:00",
-  "ultimo_errore": "2026-12-20"
+  "controllata": "2026-12-20T16:02:49+00:00",
+  "modo": "pagina",
+  "ultime_nuove": 55
  },
  "forense": {
   "controllata": "2026-12-20T14:56:04+00:00",
@@ -347,11 +348,13 @@
   "ultime_nuove": 0
  },
  "notariato": {
-  "controllata": "2026-12-20T12:51:55+00:00",
+  "controllata": "2026-12-20T16:02:49+00:00",
+  "errore": "errore HTTPSConnectionPool(host='notariato.it', port=443): Max retries exceeded with url: /it/notizie/ (Caused by SSLError(SSLCertVerificationError(1, '[SSL:",
   "ultimo_errore": "2026-12-20"
  },
  "oam": {
-  "controllata": "2026-12-20T12:51:55+00:00",
+  "controllata": "2026-12-20T16:02:49+00:00",
+  "errore": "risposta 403 da https://www.organismo-am.it/ (tramite proxy)",
   "ultimo_errore": "2026-12-20"
  },
  "periti": {
@@ -452,7 +455,8 @@
   "ultime_nuove": 0
  },
  "ue_consiglio": {
-  "controllata": "2026-12-20T13:17:25+00:00",
+  "controllata": "2026-12-20T16:02:49+00:00",
+  "errore": "risposta 403 da https://www.consilium.europa.eu/it/press/press-releases/",
   "ultimo_errore": "2026-12-20"
  },
  "ue_eba": {
@@ -461,7 +465,8 @@
   "ultime_nuove": 0
  },
  "ue_echa": {
-  "controllata": "2026-12-20T13:17:25+00:00",
+  "controllata": "2026-12-20T16:02:49+00:00",
+  "errore": "risposta 403 da https://echa.europa.eu/news",
   "ultimo_errore": "2026-12-20"
  },
  "ue_eea": {
@@ -521,8 +526,9 @@
   "ultime_nuove": 10
  },
  "vigili_fuoco": {
-  "controllata": "2026-12-20T12:51:55+00:00",
-  "ultimo_errore": "2026-12-20"
+  "controllata": "2026-12-20T16:02:49+00:00",
+  "modo": "pagina",
+  "ultime_nuove": 12
  },
  "zeroemission": {
   "controllata": "2026-12-20T14:56:04+00:00",
