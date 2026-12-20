@@ -955,6 +955,24 @@
    "macro_predefinite": [],
    "solo_con_categoria": true,
    "ambito": "IT"
+  },
+  "senato_comunicati": {
+   "nome": "Senato, comunicati stampa",
+   "url": "https://www.senato.it/rss/83538/rsscomunicatistampasenato.xml",
+   "tipo": "ufficiale",
+   "macro_predefinite": [],
+   "feed": "https://www.senato.it/rss/83538/rsscomunicatistampasenato.xml",
+   "solo_con_categoria": true,
+   "ambito": "IT"
+  },
+  "senato_notizie": {
+   "nome": "Senato, notizie",
+   "url": "https://www.senato.it/rss/83513/rssnotizie.xml",
+   "tipo": "ufficiale",
+   "macro_predefinite": [],
+   "feed": "https://www.senato.it/rss/83513/rssnotizie.xml",
+   "solo_con_categoria": true,
+   "ambito": "IT"
   }
  }
 }
