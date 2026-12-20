@@ -501,7 +501,12 @@ def main() -> int:
     stato = json.loads(STATO.read_text(encoding="utf-8")) if STATO.exists() else {}
     scelte = sys.argv[1:] or [k for k, f in fonti.items() if f.get("attiva", True)]
     nuove, date_lette, sommari_letti = [], {}, {}
+    sconosciute = [k for k in scelte if k not in fonti]
+    if sconosciute:
+        print(f"Chiavi non presenti in fonti.json, saltate: {' '.join(sconosciute)}")
     for k in scelte:
+        if k not in fonti:
+            continue
         f = fonti[k]
         print(f"== {f['nome']}", flush=True)
         st = stato.setdefault(k, {})
