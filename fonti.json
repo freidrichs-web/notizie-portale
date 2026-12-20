@@ -1,5 +1,5 @@
 {
- "_nota": "Fonti delle novità. 'ufficiale': enti pubblici; si salvano titolo, data, link e breve sommario del feed. 'rivista': riviste di settore; si salvano solo titolo, data, fonte e link, e solo dal feed RSS. 'macro_predefinite': macro-categorie da dare sempre alle novità della fonte. 'attiva': false per spegnere una fonte. 'associazione': associazioni di categoria; si salvano solo titolo, data e link ('solo_titoli'). Non si usano come fonte le notizie dei portali immobiliari concorrenti. 'ambito': IT per le fonti italiane, UE per le istituzioni dell'Unione europea, che valgono in tutti i Paesi dell'UE. 'feed': indirizzo del feed RSS, letto per primo (senza passare dalla home). 'filtro_link': espressione regolare che i link delle notizie di una pagina devono rispettare. 'solo_con_categoria': true per le fonti generaliste, di cui si tengono solo le novità a cui le parole chiave assegnano una categoria.",
+ "_nota": "Fonti delle novità. 'ufficiale': enti pubblici; si salvano titolo, data, link e breve sommario del feed. 'rivista': riviste di settore; si salvano solo titolo, data, fonte e link, e solo dal feed RSS. 'macro_predefinite': macro-categorie da dare sempre alle novità della fonte. 'attiva': false per spegnere una fonte. 'associazione': associazioni di categoria; si salvano solo titolo, data e link ('solo_titoli'). Non si usano come fonte le notizie dei portali immobiliari concorrenti, tranne Idealista, Immobiliare.it e Tecnocasa, accese per scelta. 'ambito': IT per le fonti italiane, UE per le istituzioni dell'Unione europea, che valgono in tutti i Paesi dell'UE. 'feed': indirizzo del feed RSS, letto per primo (senza passare dalla home). 'filtro_link': espressione regolare che i link delle notizie di una pagina devono rispettare. 'solo_con_categoria': true per le fonti generaliste, di cui si tengono solo le novità a cui le parole chiave assegnano una categoria.",
  "fonti": {
   "modifiche_norme": {
    "nome": "norme-portale, leggi modificate",
@@ -1204,8 +1204,8 @@
    "macro_predefinite": [],
    "solo_con_categoria": true,
    "ambito": "IT",
-   "attiva": false,
-   "nota": "rete di agenzie con portale di annunci: spenta per la regola sui concorrenti, 'attiva': true per accenderla"
+   "attiva": true,
+   "nota": "rete di agenzie con portale di annunci, accesa per scelta (eccezione alla regola sui concorrenti)"
   },
   "idealista": {
    "nome": "Idealista, news",
@@ -1214,8 +1214,8 @@
    "macro_predefinite": [],
    "solo_con_categoria": true,
    "ambito": "IT",
-   "attiva": false,
-   "nota": "portale immobiliare concorrente: spenta per la regola sui concorrenti, 'attiva': true per accenderla; da qui risponde 403"
+   "attiva": true,
+   "nota": "portale concorrente, acceso per scelta: eccezione alla regola sui concorrenti; da qui risponde 403"
   },
   "immobiliare_news": {
    "nome": "Immobiliare.it, news",
@@ -1224,8 +1224,8 @@
    "macro_predefinite": [],
    "solo_con_categoria": true,
    "ambito": "IT",
-   "attiva": false,
-   "nota": "portale immobiliare concorrente: spenta per la regola sui concorrenti, 'attiva': true per accenderla; da qui risponde 403"
+   "attiva": true,
+   "nota": "portale concorrente, acceso per scelta: eccezione alla regola sui concorrenti; da qui risponde 403"
   }
  }
 }
