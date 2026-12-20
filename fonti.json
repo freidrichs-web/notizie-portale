@@ -900,7 +900,9 @@
    "macro_predefinite": [
     "Progettazione e tecnici"
    ],
-   "ambito": "IT"
+   "ambito": "IT",
+   "attiva": false,
+   "nota": "risposta 522: il sito non risponde (20/12/2026)"
   },
   "geometra_info": {
    "nome": "Geometra.info",
@@ -909,7 +911,9 @@
    "macro_predefinite": [
     "Progettazione e tecnici"
    ],
-   "ambito": "IT"
+   "ambito": "IT",
+   "attiva": false,
+   "nota": "risposta 522: il sito non risponde (20/12/2026)"
   },
   "anci": {
    "nome": "ANCI, Comuni",
@@ -918,7 +922,9 @@
    "macro_predefinite": [],
    "solo_titoli": true,
    "solo_con_categoria": true,
-   "ambito": "IT"
+   "ambito": "IT",
+   "attiva": false,
+   "nota": "timeout anche da GitHub (20/12/2026)"
   },
   "federcasa": {
    "nome": "Federcasa, edilizia residenziale pubblica",
@@ -928,7 +934,9 @@
     "Edilizia e finiture"
    ],
    "solo_titoli": true,
-   "ambito": "IT"
+   "ambito": "IT",
+   "attiva": false,
+   "nota": "pagina letta senza notizie"
   },
   "assistal": {
    "nome": "Assistal, impiantisti",
