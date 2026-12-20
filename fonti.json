@@ -134,8 +134,7 @@
    "url": "https://www.vigilfuoco.it/",
    "tipo": "ufficiale",
    "macro_predefinite": [],
-   "attiva": false,
-   "nota": "robots.txt non permette la lettura automatica",
+   "attiva": true,
    "ambito": "IT"
   },
   "ivass": {
@@ -154,8 +153,7 @@
    "macro_predefinite": [
     "Consulenza e servizi"
    ],
-   "attiva": false,
-   "nota": "robots.txt non permette la lettura automatica",
+   "attiva": true,
    "ambito": "IT"
   },
   "banca_italia": {
@@ -174,8 +172,7 @@
    "macro_predefinite": [
     "Consulenza e servizi"
    ],
-   "attiva": false,
-   "nota": "robots.txt non permette la lettura automatica",
+   "attiva": true,
    "ambito": "IT"
   },
   "ingegneri": {
@@ -307,8 +304,7 @@
     "Consulenza e servizi"
    ],
    "solo_titoli": true,
-   "attiva": false,
-   "nota": "robots.txt non permette la lettura automatica",
+   "attiva": true,
    "ambito": "IT"
   },
   "masaf": {
@@ -552,8 +548,7 @@
    "tipo": "ufficiale",
    "ambito": "UE",
    "macro_predefinite": [],
-   "attiva": false,
-   "nota": "robots.txt non permette la lettura automatica"
+   "attiva": true
   },
   "ue_ambiente": {
    "nome": "Commissione europea, ambiente",
@@ -616,8 +611,7 @@
    "macro_predefinite": [
     "Cura della casa"
    ],
-   "attiva": false,
-   "nota": "robots.txt non permette la lettura automatica"
+   "attiva": true
   },
   "ue_bce": {
    "nome": "Banca centrale europea, comunicati",
