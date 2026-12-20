@@ -32,6 +32,7 @@ Novità per il mondo della casa, divise per macro-categoria e specializzazione d
 - **Fonti generaliste** (`solo_con_categoria` in `fonti.json`: Parlamento europeo, Conferenza delle Regioni, ministeri, ISPRA, INAIL, agenzie UE, Monitorimmobiliare, Requadro, Protezione Civile, Ministero della Cultura, ANIMA, CNA, Scenari Immobiliari, Il Giornale dell'Architettura, Nomisma, Greenreport, PuntoSicuro): si tengono solo le novità a cui le parole chiave assegnano una categoria, per non salvare notizie fuori tema.
 - **Date dalle pagine**: lo script cerca la data nel blocco della singola notizia (`<time>`, date come `16/12/2026`, `16 dicembre 2026`, `December 16, 2026`), poi nel link e nel titolo; `filtro_link` limita i link presi da una pagina a quelli delle notizie.
 - **Feed**: se una fonte ha un feed noto (`feed` in `fonti.json`, o quello trovato e salvato in `stato_fonti.json`), si legge direttamente quello, senza passare dalla home, che alcuni siti bloccano.
+- **Tutte le fonti a ogni giro**: ogni fonte di `fonti.json` si prova ogni mattina tramite proxy, anche se il giro prima ha dato errore; nessuna resta spenta per un errore.
 - **Errori**: in `stato_fonti.json` ogni fonte non letta ha `ultimo_errore` (data) ed `errore` (motivo, per esempio `risposta 403`). Per norme-portale un 404 vuol dire solo che `modifiche.csv` non c'è ancora, perché nessuna legge è cambiata.
 
 ## Aggiornamento

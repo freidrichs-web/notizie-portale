@@ -1,5 +1,5 @@
 {
- "_nota": "Fonti delle novità. 'ufficiale': enti pubblici; si salvano titolo, data, link e breve sommario del feed. 'rivista': riviste di settore; si salvano solo titolo, data, fonte e link; senza feed RSS basta la pagina o l'archivio delle notizie. 'macro_predefinite': macro-categorie da dare sempre alle novità della fonte. 'attiva': false per spegnere una fonte. 'associazione': associazioni di categoria; si salvano solo titolo, data e link ('solo_titoli'). Non si usano come fonte le notizie dei portali immobiliari concorrenti, tranne Idealista, Immobiliare.it e Tecnocasa, accese per scelta. 'ambito': IT per le fonti italiane, UE per le istituzioni dell'Unione europea, che valgono in tutti i Paesi dell'UE. 'feed': indirizzo del feed RSS, letto per primo (senza passare dalla home). 'titolo_min': lunghezza minima dei titoli letti da una pagina (35 se manca). 'filtro_link': espressione regolare che i link delle notizie di una pagina devono rispettare. 'solo_con_categoria': true per le fonti generaliste, di cui si tengono solo le novità a cui le parole chiave assegnano una categoria.",
+ "_nota": "Fonti delle novità. 'ufficiale': enti pubblici; si salvano titolo, data, link e breve sommario del feed. 'rivista': riviste di settore; si salvano solo titolo, data, fonte e link; senza feed RSS basta la pagina o l'archivio delle notizie. 'macro_predefinite': macro-categorie da dare sempre alle novità della fonte. 'attiva': false per spegnere una fonte (oggi tutte accese: ogni fonte si prova a ogni giro, anche se il giro prima ha dato errore). 'associazione': associazioni di categoria; si salvano solo titolo, data e link ('solo_titoli'). Non si usano come fonte le notizie dei portali immobiliari concorrenti, tranne Idealista, Immobiliare.it e Tecnocasa, accese per scelta. 'ambito': IT per le fonti italiane, UE per le istituzioni dell'Unione europea, che valgono in tutti i Paesi dell'UE. 'feed': indirizzo del feed RSS, letto per primo (senza passare dalla home). 'titolo_min': lunghezza minima dei titoli letti da una pagina (35 se manca). 'filtro_link': espressione regolare che i link delle notizie di una pagina devono rispettare. 'solo_con_categoria': true per le fonti generaliste, di cui si tengono solo le novità a cui le parole chiave assegnano una categoria.",
  "fonti": {
   "modifiche_norme": {
    "nome": "norme-portale, leggi modificate",
@@ -43,7 +43,6 @@
    "macro_predefinite": [
     "Impianti"
    ],
-   "attiva": false,
    "ambito": "IT",
    "feed": "https://www.gse.it/_layouts/15/GSE.Internet2016/pages/GenerateFeedRSSNews.aspx",
    "nota": "risposta 403 anche dal feed RSS ufficiale (20/12/2026): il sito rifiuta le letture automatiche"
@@ -89,7 +88,6 @@
    "url": "https://www.lavoro.gov.it/taxonomy/term/146",
    "tipo": "ufficiale",
    "macro_predefinite": [],
-   "attiva": false,
    "nota": "pagina letta senza notizie",
    "ambito": "IT"
   },
@@ -117,7 +115,6 @@
    "macro_predefinite": [
     "Cura della casa"
    ],
-   "attiva": false,
    "nota": "pagina delle notizie non trovata",
    "ambito": "IT"
   },
@@ -153,7 +150,6 @@
    "macro_predefinite": [
     "Consulenza e servizi"
    ],
-   "attiva": false,
    "ambito": "IT",
    "nota": "risposta 403 (20/12/2026): il sito rifiuta le letture automatiche"
   },
@@ -173,7 +169,6 @@
    "macro_predefinite": [
     "Consulenza e servizi"
    ],
-   "attiva": false,
    "ambito": "IT",
    "nota": "il certificato https del sito non si verifica (20/12/2026): finché non lo correggono la lettura fallisce (non si disattiva la verifica)"
   },
@@ -193,7 +188,6 @@
    "macro_predefinite": [
     "Progettazione e tecnici"
    ],
-   "attiva": false,
    "nota": "feed senza notizie",
    "ambito": "IT"
   },
@@ -327,7 +321,6 @@
    "macro_predefinite": [
     "Cura della casa"
    ],
-   "attiva": false,
    "nota": "pagina letta senza notizie",
    "ambito": "IT"
   },
@@ -367,7 +360,6 @@
     "Consulenza e servizi"
    ],
    "solo_titoli": true,
-   "attiva": false,
    "nota": "il sito blocca le letture automatiche",
    "ambito": "IT"
   },
@@ -399,7 +391,6 @@
     "Impianti"
    ],
    "solo_titoli": true,
-   "attiva": false,
    "nota": "pagina letta senza notizie",
    "ambito": "IT"
   },
@@ -411,7 +402,6 @@
     "Infissi e legno"
    ],
    "solo_titoli": true,
-   "attiva": false,
    "nota": "pagina letta senza notizie",
    "ambito": "IT"
   },
@@ -506,7 +496,6 @@
    "tipo": "rivista",
    "macro_predefinite": [],
    "ambito": "IT",
-   "attiva": false,
    "nota": "la pagina carica le notizie con JavaScript: non c'è un elenco leggibile né un feed"
   },
   "requadro": {
@@ -534,7 +523,6 @@
     "Cura della casa"
    ],
    "ambito": "IT",
-   "attiva": false,
    "nota": "la pagina carica le notizie con JavaScript: non c'è un elenco leggibile né un feed"
   },
   "ue_parlamento": {
@@ -616,7 +604,6 @@
    "macro_predefinite": [
     "Cura della casa"
    ],
-   "attiva": false,
    "nota": "risposta 403 (20/12/2026): il sito rifiuta le letture automatiche"
   },
   "ue_bce": {
@@ -903,7 +890,6 @@
     "Progettazione e tecnici"
    ],
    "ambito": "IT",
-   "attiva": false,
    "nota": "risposta 522: il sito non risponde (20/12/2026)"
   },
   "geometra_info": {
@@ -914,7 +900,6 @@
     "Progettazione e tecnici"
    ],
    "ambito": "IT",
-   "attiva": false,
    "nota": "risposta 522: il sito non risponde (20/12/2026)"
   },
   "anci": {
@@ -936,7 +921,6 @@
    ],
    "solo_titoli": true,
    "ambito": "IT",
-   "attiva": false,
    "nota": "pagina letta senza notizie"
   },
   "assistal": {
@@ -965,7 +949,6 @@
    "feed": "https://www.senato.it/rss/83538/rsscomunicatistampasenato.xml",
    "solo_con_categoria": true,
    "ambito": "IT",
-   "attiva": false,
    "nota": "risposta 202 (controllo anti-bot) anche dal feed RSS ufficiale (20/12/2026)"
   },
   "senato_notizie": {
@@ -976,7 +959,6 @@
    "feed": "https://www.senato.it/rss/83513/rssnotizie.xml",
    "solo_con_categoria": true,
    "ambito": "IT",
-   "attiva": false,
    "nota": "risposta 202 (controllo anti-bot) anche dal feed RSS ufficiale (20/12/2026)"
   },
   "anfus": {
