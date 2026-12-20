@@ -35,7 +35,12 @@ UA = "notizie-portale/1.0 (+https://github.com/addisfederico-web/notizie-portale
 S = requests.Session()
 S.headers.update({"User-Agent": UA, "Accept-Language": "it-IT,it;q=0.9"})
 ORA = datetime.now(timezone.utc)
-CAMPI = ["data", "trovata", "fonte", "tipo_fonte", "titolo", "sommario", "link", "macro", "specializzazioni"]
+PUBBLICATE = DATI / "pubblicate.csv"
+CAMPI = ["id", "data", "trovata", "fonte", "tipo_fonte", "ambito", "titolo", "sommario", "link", "macro",
+         "specializzazioni", "duplicato_di", "gia_pubblicata"]
+PAROLE_VUOTE = set("""il lo la i gli le un uno una di a da in con su per tra fra e o ed che del dello della dei degli delle
+al allo alla ai agli alle dal dallo dalla dai dagli dalle nel nello nella nei negli nelle sul sullo sulla sui sugli sulle
+è non come più anche ecco cosa quali quale quando dove nuovo nuova nuovi nuove the of and to for on with new""".split())
 ROBOTS: dict[str, RobotFileParser | None] = {}
 
 
@@ -195,6 +200,50 @@ def categorie(testo: str, cat: dict) -> tuple[list[str], list[str]]:
     return sorted(macro), spec
 
 
+def parole(titolo: str) -> set[str]:
+    t = re.sub(r"[^0-9a-zà-ù ]", " ", titolo.lower())
+    return {w[:7] for w in t.split() if len(w) > 2 and w not in PAROLE_VUOTE}
+
+
+def simili(a: set[str], b: set[str]) -> bool:
+    """Stessa notizia se i titoli hanno almeno il 60% di parole importanti in comune (radici di 7 lettere)."""
+    if len(a) < 3 or len(b) < 3:
+        return False
+    return len(a & b) / len(a | b) >= 0.6 or len(a & b) >= 5 and len(a & b) / min(len(a), len(b)) >= 0.8
+
+
+def gia_pubblicate() -> list[tuple[set[str], str, str]]:
+    """Articoli già pubblicati sul sito (dati/pubblicate.csv: titolo, link, data, fonte_ufficiale), se il file c'è."""
+    if not PUBBLICATE.exists():
+        return []
+    out = []
+    for r in csv.DictReader(PUBBLICATE.open(encoding="utf-8")):
+        out.append((parole(r.get("titolo", "")), r.get("link", ""), r.get("fonte_ufficiale", "")))
+    return out
+
+
+def segna_duplicati(righe: list[dict]) -> None:
+    """Per ogni novità: duplicato_di = id della prima novità uguale arrivata negli ultimi 21 giorni da un'altra fonte;
+    gia_pubblicata = link del nostro articolo se ne abbiamo già pubblicato uno sullo stesso fatto."""
+    pubbl = gia_pubblicate()
+    viste: list[tuple[set[str], str, str, str]] = []  # parole, id, data trovata, fonte
+    for r in righe:
+        p = parole(r["titolo"])
+        r["duplicato_di"] = ""
+        for pv, idv, dv, fv in reversed(viste):
+            if dv and r["trovata"] and (datetime.fromisoformat(r["trovata"]) - datetime.fromisoformat(dv)).days > 21:
+                break
+            if fv != r["fonte"] and simili(p, pv):
+                r["duplicato_di"] = idv
+                break
+        r["gia_pubblicata"] = ""
+        for pp, link, fonte_uff in pubbl:
+            if (fonte_uff and fonte_uff == r["link"]) or simili(p, pp):
+                r["gia_pubblicata"] = link or "si"
+                break
+        viste.append((p, r["id"], r["trovata"], r["fonte"]))
+
+
 def main() -> int:
     fonti = json.loads((BASE / "fonti.json").read_text(encoding="utf-8"))["fonti"]
     cat = json.loads((BASE / "categorie.json").read_text(encoding="utf-8"))
@@ -243,7 +292,7 @@ def main() -> int:
             for m in f.get("macro_predefinite", []):
                 if m not in macro:
                     macro.append(m)
-            nuove.append({"data": v["data"], "trovata": ORA.date().isoformat(), "fonte": f["nome"],
+            nuove.append({"id": chiave, "ambito": f.get("ambito", "IT"), "data": v["data"], "trovata": ORA.date().isoformat(), "fonte": f["nome"],
                           "tipo_fonte": f.get("tipo", "ufficiale"), "titolo": v["titolo"],
                           "sommario": "" if f.get("tipo") == "rivista" or f.get("solo_titoli") else v["sommario"],
                           "link": v["link"], "macro": "|".join(sorted(macro)), "specializzazioni": "|".join(spec)})
@@ -251,13 +300,20 @@ def main() -> int:
         st["ultime_nuove"] = n
         print(f"  {len(voci)} voci ({modo}), {n} nuove")
         time.sleep(2)
-    if nuove:
-        nuovo_file = not NOTIZIE.exists()
-        with NOTIZIE.open("a", encoding="utf-8", newline="") as fh:
-            w = csv.DictWriter(fh, fieldnames=CAMPI)
-            if nuovo_file:
-                w.writeheader()
-            w.writerows(nuove)
+    vecchie = list(csv.DictReader(NOTIZIE.open(encoding="utf-8"))) if NOTIZIE.exists() else []
+    for r in vecchie:  # righe salvate prima delle colonne nuove
+        r.setdefault("id", hashlib.sha1(r["link"].encode()).hexdigest()[:16])
+        if not r.get("ambito"):
+            r["ambito"] = next((x.get("ambito", "IT") for x in fonti.values() if x["nome"] == r["fonte"]), "IT")
+    tutte = vecchie + nuove
+    tutte.sort(key=lambda r: (r["trovata"], r["data"] or r["trovata"]))
+    segna_duplicati(tutte)
+    with NOTIZIE.open("w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=CAMPI, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(tutte)
+    print(f"Duplicati segnati: {sum(1 for r in tutte if r['duplicato_di'])}, già pubblicate: "
+          f"{sum(1 for r in tutte if r['gia_pubblicata'])}")
     VISTI.write_text(json.dumps(sorted(visti)), encoding="utf-8")
     STATO.write_text(json.dumps(stato, indent=1, ensure_ascii=False, sort_keys=True), encoding="utf-8")
     print(f"Totale nuove: {len(nuove)}")
