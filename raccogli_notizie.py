@@ -63,6 +63,24 @@ def permesso(url: str) -> bool:
     return rp is not None and rp.can_fetch(UA, url)
 
 
+def get(url: str) -> requests.Response | None:
+    if not permesso(url):
+        print(f"  robots.txt non permette la lettura di {url}")
+        return None
+    for n in range(3):
+        try:
+            r = S.get(url, timeout=60)
+            if r.status_code == 200:
+                return r
+            print(f"  risposta {r.status_code} da {url}")
+            if r.status_code in (403, 404, 410, 429):
+                return None
+        except requests.RequestException as e:
+            print(f"  errore {str(e)[:100]}")
+        time.sleep(5 * (n + 1))
+    return None
+
+
 def pulisci(t: str | None) -> str:
     t = re.sub(r"<[^>]+>", " ", t or "")
     return " ".join(t.split())
