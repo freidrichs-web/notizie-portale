@@ -1,5 +1,5 @@
 {
- "_nota": "Fonti delle novità. 'ufficiale': enti pubblici; si salvano titolo, data, link e breve sommario del feed. 'rivista': riviste di settore; si salvano titolo, data, fonte, link e sommario del feed; senza feed RSS basta la pagina o l'archivio delle notizie. 'macro_predefinite': macro-categorie da dare sempre alle novità della fonte. 'attiva': false per spegnere una fonte (oggi tutte accese: ogni fonte si prova a ogni giro, anche se il giro prima ha dato errore). 'associazione': associazioni di categoria; si salvano titolo, data, link e sommario del feed. Non si usano come fonte le notizie dei portali immobiliari concorrenti, tranne Idealista, Immobiliare.it e Tecnocasa, accese per scelta. 'ambito': IT per le fonti italiane, UE per le istituzioni dell'Unione europea, che valgono in tutti i Paesi dell'UE. 'feed': indirizzo del feed RSS, letto per primo (senza passare dalla home). 'titolo_min': lunghezza minima dei titoli letti da una pagina (35 se manca). 'filtro_link': espressione regolare che i link delle notizie di una pagina devono rispettare. 'solo_con_categoria': true per le fonti generaliste, di cui si tengono solo le novità a cui le parole chiave assegnano una categoria. 'specializzazioni_predefinite': specializzazioni da dare sempre alle novità della fonte (associazioni di un solo mestiere); ognuna porta la sua macro-categoria. 'browser': true per aprire col browser (senza proxy) la pagina di una fonte che carica le notizie con JavaScript. 'segui_link': per gli archivi divisi per anno, espressione regolare del link da aprire (il primo che la rispetta).",
+ "_nota": "Fonti delle novità. 'ufficiale': enti pubblici; si salvano titolo, data, link e breve sommario del feed. 'rivista': riviste di settore; si salvano titolo, data, fonte, link e sommario del feed; senza feed RSS basta la pagina o l'archivio delle notizie. 'macro_predefinite': macro-categorie da dare sempre alle novità della fonte. 'attiva': false per spegnere una fonte (oggi tutte accese: ogni fonte si prova a ogni giro, anche se il giro prima ha dato errore). 'associazione': associazioni di categoria; si salvano titolo, data, link e sommario del feed. Non si usano come fonte le notizie dei portali immobiliari concorrenti, tranne Idealista, Immobiliare.it e Tecnocasa, accese per scelta. 'ambito': IT per le fonti italiane, UE per le istituzioni dell'Unione europea, che valgono in tutti i Paesi dell'UE. 'feed': indirizzo del feed RSS, letto per primo (senza passare dalla home). 'titolo_min': lunghezza minima dei titoli letti da una pagina (35 se manca). 'filtro_link': espressione regolare che i link delle notizie di una pagina devono rispettare. 'solo_con_categoria': true per le fonti generaliste, di cui si tengono solo le novità a cui le parole chiave assegnano una categoria. 'specializzazioni_predefinite': specializzazioni da dare sempre alle novità della fonte (associazioni di un solo mestiere); ognuna porta la sua macro-categoria. 'browser': true per aprire col browser (senza proxy) la pagina di una fonte che carica le notizie con JavaScript. 'segui_link': per gli archivi divisi per anno, espressione regolare del link da aprire (il primo che la rispetta). 'altre_pagine': altri feed o pagine delle notizie dello stesso sito (comunicati stampa, archivi), letti allo stesso modo; una voce è un indirizzo o un oggetto con url, filtro_link e titolo_min.",
  "fonti": {
   "modifiche_norme": {
    "nome": "norme-portale, leggi modificate",
@@ -63,7 +63,10 @@
    "tipo": "ufficiale",
    "macro_predefinite": [],
    "ambito": "IT",
-   "solo_con_categoria": true
+   "solo_con_categoria": true,
+   "altre_pagine": [
+    "https://www.mimit.gov.it/index.php/it/per-i-media"
+   ]
   },
   "mase": {
    "nome": "Ministero dell'Ambiente e della Sicurezza Energetica",
@@ -89,9 +92,11 @@
    "url": "https://www.lavoro.gov.it/notizie/Pagine/Notizie",
    "tipo": "ufficiale",
    "macro_predefinite": [],
-   "nota": "pagina letta senza notizie",
+   "nota": "pagina letta senza notizie; feed RSS delle notizie; si tengono solo quelle con una categoria",
    "ambito": "IT",
-   "filtro_link": "/notizie/pagine/[^/]+$"
+   "filtro_link": "/notizie/pagine/[^/]+$",
+   "feed": "https://www.lavoro.gov.it/_layouts/15/Lavoro.Web/AppPages/RSS",
+   "solo_con_categoria": true
   },
   "inail": {
    "nome": "INAIL",
@@ -103,12 +108,14 @@
   },
   "ispettorato": {
    "nome": "Ispettorato Nazionale del Lavoro",
-   "url": "https://www.ispettorato.gov.it/",
+   "url": "https://www.ispettorato.gov.it/comunicazione/comunicati/news-inl/",
    "tipo": "ufficiale",
    "macro_predefinite": [
     "Edilizia e finiture"
    ],
-   "ambito": "IT"
+   "ambito": "IT",
+   "solo_con_categoria": true,
+   "nota": "pagina delle news INL (la home dava notizie vecchie)"
   },
   "albo_gestori": {
    "nome": "Albo Nazionale Gestori Ambientali",
@@ -170,7 +177,10 @@
    "macro_predefinite": [
     "Consulenza e servizi"
    ],
-   "ambito": "IT"
+   "ambito": "IT",
+   "altre_pagine": [
+    "https://www.bancaditalia.it/media/notizie/index.html"
+   ]
   },
   "notariato": {
    "nome": "Consiglio Nazionale del Notariato",
@@ -205,15 +215,16 @@
    "macro_predefinite": [
     "Progettazione e tecnici"
    ],
-   "nota": "feed senza notizie",
+   "nota": "feed senza notizie; feed RSS del sito (quello trovato prima era vuoto)",
    "ambito": "IT",
    "specializzazioni_predefinite": [
     "Architetti e geometri"
-   ]
+   ],
+   "feed": "https://www.awn.it/awn-api.php?action=getRSS"
   },
   "geometri": {
    "nome": "Consiglio Nazionale dei Geometri",
-   "url": "https://www.cng.it/",
+   "url": "https://www.cng.it/web/guest/news",
    "tipo": "ufficiale",
    "macro_predefinite": [
     "Progettazione e tecnici"
@@ -221,6 +232,9 @@
    "ambito": "IT",
    "specializzazioni_predefinite": [
     "Architetti e geometri"
+   ],
+   "altre_pagine": [
+    "https://www.cng.it/web/guest/comunicati-stampa"
    ]
   },
   "uni": {
@@ -239,7 +253,10 @@
    "macro_predefinite": [
     "Impianti"
    ],
-   "ambito": "IT"
+   "ambito": "IT",
+   "altre_pagine": [
+    "https://www.ceinorme.it/comunicati-stampa/"
+   ]
   },
   "commissione_ue_energia": {
    "nome": "Commissione europea, energia",
@@ -248,7 +265,9 @@
    "macro_predefinite": [
     "Impianti"
    ],
-   "ambito": "UE"
+   "ambito": "UE",
+   "feed": "https://energy.ec.europa.eu/node/2/rss_en",
+   "nota": "feed RSS della Commissione (più notizie della pagina)"
   },
   "edilportale": {
    "nome": "Edilportale",
@@ -390,7 +409,7 @@
   },
   "anit": {
    "nome": "ANIT, isolamento termico e acustico",
-   "url": "https://www.anit.it/",
+   "url": "https://www.anit.it/news/",
    "tipo": "associazione",
    "macro_predefinite": [
     "Edilizia e finiture"
@@ -425,7 +444,10 @@
    "specializzazioni_predefinite": [
     "Fotovoltaico"
    ],
-   "feed": "https://www.italiasolare.eu/feed/"
+   "feed": "https://www.italiasolare.eu/feed/",
+   "altre_pagine": [
+    "https://www.italiasolare.eu/news-e-media/comunicati-stampa/"
+   ]
   },
   "unicmi": {
    "nome": "UNICMI, serramenti e facciate",
@@ -481,7 +503,8 @@
    "macro_predefinite": [
     "Consulenza e servizi"
    ],
-   "ambito": "IT"
+   "ambito": "IT",
+   "feed": "https://commercialisti.it/feed/"
   },
   "forense": {
    "nome": "Consiglio Nazionale Forense",
@@ -569,11 +592,12 @@
   },
   "ue_parlamento": {
    "nome": "Parlamento europeo, notizie",
-   "url": "https://www.europarl.europa.eu/rss/doc/top-stories/it.xml",
+   "url": "https://www.europarl.europa.eu/rss/doc/press-releases/it.xml",
    "tipo": "ufficiale",
    "ambito": "UE",
    "macro_predefinite": [],
-   "solo_con_categoria": true
+   "solo_con_categoria": true,
+   "nota": "feed dei comunicati stampa (quello delle top stories era fermo al 2023)"
   },
   "ue_consiglio": {
    "nome": "Consiglio dell'UE, comunicati",
@@ -591,7 +615,9 @@
    "tipo": "ufficiale",
    "ambito": "UE",
    "macro_predefinite": [],
-   "solo_con_categoria": true
+   "solo_con_categoria": true,
+   "feed": "https://environment.ec.europa.eu/node/92/rss_en",
+   "nota": "feed RSS della Commissione (più notizie della pagina)"
   },
   "ue_mercato_interno": {
    "nome": "Commissione europea, mercato interno e prodotti da costruzione",
@@ -600,7 +626,9 @@
    "ambito": "UE",
    "macro_predefinite": [
     "Edilizia e finiture"
-   ]
+   ],
+   "feed": "https://single-market-economy.ec.europa.eu/node/2/rss_en",
+   "nota": "feed RSS della Commissione (più notizie della pagina)"
   },
   "ue_build_up": {
    "nome": "BUILD UP, portale UE sull'efficienza degli edifici",
@@ -619,7 +647,9 @@
    "tipo": "ufficiale",
    "ambito": "UE",
    "macro_predefinite": [],
-   "solo_con_categoria": true
+   "solo_con_categoria": true,
+   "feed": "https://joint-research-centre.ec.europa.eu/node/2/rss_en",
+   "nota": "feed RSS della Commissione (più notizie della pagina)"
   },
   "ue_eea": {
    "nome": "Agenzia europea dell'ambiente",
@@ -676,14 +706,18 @@
    ],
    "specializzazioni_predefinite": [
     "Assicurazioni"
-   ]
+   ],
+   "feed": "https://www.eiopa.europa.eu/node/4816/rss_en",
+   "nota": "feed RSS della Commissione (più notizie della pagina)"
   },
   "ue_cen_cenelec": {
    "nome": "CEN e CENELEC, norme europee",
    "url": "https://www.cencenelec.eu/news-events/news/",
    "tipo": "ufficiale",
    "ambito": "UE",
-   "macro_predefinite": []
+   "macro_predefinite": [],
+   "filtro_link": "/news-events/news/20\\d\\d/.+/.+",
+   "titolo_min": 25
   },
   "istat": {
    "nome": "ISTAT, comunicati",
@@ -702,7 +736,10 @@
     "Consulenza e servizi"
    ],
    "feed": "https://www.finanze.gov.it/it/rss.xml",
-   "ambito": "IT"
+   "ambito": "IT",
+   "altre_pagine": [
+    "https://www.finanze.gov.it/it/archivi/notizie/"
+   ]
   },
   "demanio": {
    "nome": "Agenzia del Demanio",
@@ -1178,7 +1215,13 @@
    "tipo": "rivista",
    "macro_predefinite": [],
    "solo_con_categoria": true,
-   "ambito": "IT"
+   "ambito": "IT",
+   "altre_pagine": [
+    {
+     "url": "https://www.nomisma.it/press-area/",
+     "filtro_link": "/press-area/[^/]+/$"
+    }
+   ]
   },
   "greenreport": {
    "nome": "Greenreport",
@@ -1196,7 +1239,11 @@
    "tipo": "rivista",
    "macro_predefinite": [],
    "solo_con_categoria": true,
-   "ambito": "IT"
+   "ambito": "IT",
+   "altre_pagine": [
+    "https://www.puntosicuro.it/archivio-news-brevi/"
+   ],
+   "nota": "il feed non ha le date: le news brevi si leggono anche dalla pagina dell'archivio, che le ha"
   },
   "ania": {
    "nome": "ANIA, imprese assicuratrici",
@@ -1307,7 +1354,10 @@
    "ambito": "IT",
    "filtro_link": "/entry_p/News/news/\\d+",
    "titolo_min": 15,
-   "nota": "pagina delle notizie (senza feed RSS)"
+   "nota": "pagina delle notizie (senza feed RSS)",
+   "altre_pagine": [
+    "https://assoambiente.org/media_e_stampa/comunicati_stampa"
+   ]
   },
   "afidamp": {
    "nome": "AFIDAMP, pulizia professionale",
@@ -1321,7 +1371,10 @@
     "Pulizie"
    ],
    "ambito": "IT",
-   "nota": "fabbricanti di macchine e prodotti per la pulizia professionale"
+   "nota": "fabbricanti di macchine e prodotti per la pulizia professionale",
+   "altre_pagine": [
+    "https://www.afidamp.it/news-afidamp"
+   ]
   },
   "piscineoggi": {
    "nome": "Piscine Oggi",

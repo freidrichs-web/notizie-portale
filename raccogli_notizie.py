@@ -349,17 +349,24 @@ def data_vicino(a, link: str, titolo_ok) -> str:
 
 
 def titolo_vicino(a) -> str:
-    """Titolo di una notizia il cui link dice solo "Leggi tutto": il primo titoletto (h1-h6) del blocco che
-    contiene il link, salendo al massimo di 4 livelli."""
+    """Titolo di una notizia il cui link dice solo "Leggi tutto" (o non ha testo): il titoletto (h1-h6, o un elemento
+    con "title"/"titolo"/"headline" nella classe) del blocco che contiene il link, salendo al massimo di 4 livelli.
+    Se a un livello i titoletti sono più di uno e nessuno è stato trovato prima, il blocco contiene più notizie:
+    si prende il primo solo se è il primo livello, altrimenti nessuno (per non dare a una notizia il titolo di un'altra)."""
     el = a
-    for _ in range(4):
+    for livello in range(4):
         el = el.getparent()
         if el is None:
             break
-        for h in el.xpath(".//h1|.//h2|.//h3|.//h4|.//h5|.//h6"):
-            testo = pulisci("".join(h.itertext()))
-            if testo:
-                return testo
+        titoli = [t for t in (pulisci("".join(h.itertext())) for h in el.xpath(
+            ".//h1|.//h2|.//h3|.//h4|.//h5|.//h6")) if t]
+        if not titoli:
+            titoli = [t for t in (pulisci("".join(h.itertext())) for h in el.xpath(
+                ".//*[contains(@class,'title') or contains(@class,'titolo') or contains(@class,'headline')]")) if t]
+        if len(titoli) == 1 or (titoli and livello == 0):
+            return titoli[0]
+        if titoli:
+            return ""
     return ""
 
 
@@ -369,7 +376,7 @@ RE_GENERICO = re.compile(r"^(leggi( di più| tutto| l'articolo)?|continua a legg
 # Link di navigazione presi per notizie ("Vedi tutti gli articoli di...", "Scopri la Federazione"): si scartano.
 RE_NAV = re.compile(r"^(vedi tutt|tutti gli |tutte le |scopri la |scopri il |scopri tutt|clicca qui|leggi tutt|vai all|"
                     r"informativa (privacy|sulla privacy|sull'utilizzo dei cookie)|condizioni generali|cookie policy|"
-                    r"privacy policy)|\bscopri di più$", re.I)
+                    r"privacy policy)", re.I)
 
 
 def leggi_pagina(html: bytes, base: str, filtro: str | None, titolo_min: int = 35) -> list[dict]:
@@ -398,6 +405,9 @@ def leggi_pagina(html: bytes, base: str, filtro: str | None, titolo_min: int = 3
         testo = pulisci("".join(a.itertext()))
         titolo = re.sub(r"^(leggi di più|leggi tutto|continua a leggere|read more|scopri di più)\s*:?\s*", "", testo,
                         flags=re.I)
+        # "Titolo... Scopri di più", "Titolo Leggi tutto >": l'invito a leggere non fa parte del titolo
+        titolo = re.sub(r"\s*(\.\.\.|…)?\s*(leggi tutto|leggi di più|continua a leggere|read more|scopri di più)\s*[>»›]*\s*$",
+                        "", titolo, flags=re.I)
         if RE_NAV.search(titolo):
             continue
         generico = not titolo or RE_GENERICO.match(titolo)
@@ -537,6 +547,8 @@ def sistema_vecchie(vecchie: list[dict], fonti: dict, cat: dict, date_lette: dic
             continue
         if RE_NAV.search(r["titolo"]):  # link di navigazione salvati prima del filtro
             continue
+        if re.search(r"scopri di più$", r["titolo"], re.I) and len(r["titolo"]) < 50:  # "Database ... SCOPRI DI PIÙ"
+            continue
         f = per_nome.get(r["fonte"], {})
         predef, spec_predef = predefinite(f, cat)
         macro, spec = categorie(r["titolo"] + " " + (r.get("sommario") or ""), cat)
@@ -619,6 +631,24 @@ def main() -> int:
             if f.get("tipo") == "rivista":  # delle riviste lette dalla pagina solo titolo, data e link
                 for v in voci:
                     v["sommario"] = ""
+        # "altre_pagine" di fonti.json: altri feed o pagine delle notizie dello stesso sito (comunicati, archivi...),
+        # letti allo stesso modo; le voci già trovate nella pagina principale non si ripetono
+        for extra in f.get("altre_pagine", []):
+            extra = {"url": extra} if isinstance(extra, str) else extra
+            rx = get(extra["url"])
+            if rx is None:
+                print(f"  altra pagina non letta: {extra['url']}")
+                continue
+            vx = leggi_feed(rx.content, extra["url"])
+            if vx is None:
+                vx = leggi_pagina(rx.content, rx.url, extra.get("filtro_link"), extra.get("titolo_min", 35))
+                if f.get("tipo") == "rivista":
+                    for v in vx:
+                        v["sommario"] = ""
+            gia = {v["link"] for v in voci}
+            aggiunte = [v for v in vx if v["link"] not in gia]
+            voci = voci + aggiunte
+            print(f"  altra pagina {extra['url']}: {len(vx)} voci, {len(aggiunte)} in più")
         st["modo"] = modo
         st.pop("ultimo_errore", None)
         st.pop("errore", None)
