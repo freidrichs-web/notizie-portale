@@ -54,7 +54,7 @@
   "ultime_nuove": 0
  },
  "anci": {
-  "controllata": "2026-12-20T17:18:02+00:00",
+  "controllata": "2026-12-20T17:45:47+00:00",
   "feed": "https://www.anci.it/feed/",
   "modo": "feed",
   "ultime_nuove": 0
@@ -148,8 +148,8 @@
   "ultime_nuove": 0
  },
  "cassa_geometri": {
-  "controllata": "2026-12-20T17:18:02+00:00",
-  "errore": "errore HTTPSConnectionPool(host='www.cassageometri.it', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CE",
+  "controllata": "2026-12-20T17:45:47+00:00",
+  "errore": "certificato https non valido per https://www.cassageometri.it/",
   "ultimo_errore": "2026-12-20"
  },
  "cei": {
@@ -267,7 +267,7 @@
   "ultime_nuove": 0
  },
  "forense": {
-  "controllata": "2026-12-20T17:18:02+00:00",
+  "controllata": "2026-12-20T17:45:47+00:00",
   "modo": "pagina",
   "ultime_nuove": 0
  },
@@ -307,9 +307,9 @@
   "ultime_nuove": 4
  },
  "gse": {
-  "controllata": "2026-12-20T17:18:02+00:00",
+  "controllata": "2026-12-20T17:45:47+00:00",
   "modo": "feed",
-  "ultime_nuove": 21
+  "ultime_nuove": 0
  },
  "guidafinestra": {
   "controllata": "2026-12-20T17:18:02+00:00",
@@ -454,12 +454,12 @@
   "ultime_nuove": 3
  },
  "notariato": {
-  "controllata": "2026-12-20T17:18:02+00:00",
+  "controllata": "2026-12-20T17:45:47+00:00",
   "errore": "certificato https non valido per https://notariato.it/it/notizie/",
   "ultimo_errore": "2026-12-20"
  },
  "oam": {
-  "controllata": "2026-12-20T17:18:02+00:00",
+  "controllata": "2026-12-20T17:45:47+00:00",
   "errore": "risposta 403 da https://www.organismo-am.it/ (tramite proxy)",
   "ultimo_errore": "2026-12-20"
  },
@@ -522,12 +522,12 @@
   "ultimo_errore": "2026-12-20"
  },
  "senato_comunicati": {
-  "controllata": "2026-12-20T17:18:02+00:00",
+  "controllata": "2026-12-20T17:45:47+00:00",
   "errore": "risposta 202 da https://www.senato.it/rss/83538/rsscomunicatistampasenato.xml (tramite proxy)",
   "ultimo_errore": "2026-12-20"
  },
  "senato_notizie": {
-  "controllata": "2026-12-20T17:18:02+00:00",
+  "controllata": "2026-12-20T17:45:47+00:00",
   "errore": "risposta 202 da https://www.senato.it/rss/83513/rssnotizie.xml (tramite proxy)",
   "ultimo_errore": "2026-12-20"
  },
@@ -583,7 +583,7 @@
   "ultime_nuove": 0
  },
  "ue_consiglio": {
-  "controllata": "2026-12-20T17:18:02+00:00",
+  "controllata": "2026-12-20T17:45:47+00:00",
   "modo": "feed",
   "ultime_nuove": 0
  },
@@ -593,7 +593,7 @@
   "ultime_nuove": 0
  },
  "ue_echa": {
-  "controllata": "2026-12-20T17:18:02+00:00",
+  "controllata": "2026-12-20T17:45:47+00:00",
   "errore": "risposta 403 da https://echa.europa.eu/news (tramite proxy)",
   "ultimo_errore": "2026-12-20"
  },
@@ -655,8 +655,8 @@
   "ultime_nuove": 0
  },
  "vigili_fuoco": {
-  "controllata": "2026-12-20T17:18:02+00:00",
-  "modo": "pagina",
+  "controllata": "2026-12-20T17:45:47+00:00",
+  "modo": "browser",
   "ultime_nuove": 0
  },
  "zeroemission": {
