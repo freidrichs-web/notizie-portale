@@ -40,10 +40,11 @@ ORA = datetime.now(timezone.utc)
 PUBBLICATE = DATI / "pubblicate.csv"
 MAX_GIORNI = 120
 ULTIMO_ERRORE = ""
-# Proxy di riserva, come nelle altre repo (proxy pubblici italiani da proxifly e proxyscrape). Si usa solo quando
-# il sito non risponde (timeout, connessione caduta, errore 5xx), mai dopo un rifiuto esplicito (403, 202, 429...):
-# un sito che rifiuta le letture automatiche resta escluso. Solo indirizzi https, con verifica del certificato:
-# il proxy fa da tunnel cifrato e non può leggere né cambiare le pagine.
+# Proxy di base, come nelle altre repo (proxy pubblici italiani da proxifly e proxyscrape): ogni pagina https si legge
+# prima tramite proxy; la lettura diretta si usa solo se nessun proxy risponde. Un rifiuto esplicito del sito
+# (403, 202, 429...) non si aggira cambiando proxy né leggendo direttamente: un sito che rifiuta le letture
+# automatiche resta escluso. Solo indirizzi https, con verifica del certificato: il proxy fa da tunnel cifrato e
+# non può leggere né cambiare le pagine.
 PROXY_ELENCHI = [
     "https://cdn.jsdelivr.net/gh/proxifly/free-proxy-list@main/proxies/countries/IT/data.txt",
     "https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&proxy_format=protocolipport"
@@ -72,11 +73,12 @@ def elenco_proxy() -> list[str]:
     return _proxy["elenco"]
 
 
-def get_proxy(url: str) -> requests.Response | None:
-    """Stessa richiesta tramite proxy: prima quello che ha già funzionato in questo giro, poi i successivi."""
+def get_proxy(url: str) -> tuple[requests.Response | None, bool]:
+    """Richiesta tramite proxy: prima quello che ha già funzionato in questo giro, poi i successivi.
+    Restituisce (pagina o None, il sito ha risposto)."""
     global ULTIMO_ERRORE
     if not url.startswith("https://"):
-        return None
+        return None, False
     candidati = ([_proxy["buono"]] if _proxy["buono"] else []) + elenco_proxy()
     for p in candidati:
         if p != _proxy["buono"]:
@@ -89,22 +91,35 @@ def get_proxy(url: str) -> requests.Response | None:
             if p == _proxy["buono"]:
                 _proxy["buono"] = None
             continue
+        if r.status_code >= 500 and r.status_code != 522:
+            # errore del sito: si tiene il proxy e si passa alla lettura diretta
+            _proxy["buono"] = p
+            ULTIMO_ERRORE = f"risposta {r.status_code} da {url} (tramite proxy)"
+            print(f"  {ULTIMO_ERRORE}")
+            return None, False
+        if r.status_code == 522:
+            continue  # il proxy non arriva al sito: si prova il successivo
         _proxy["buono"] = p
         if r.status_code == 200:
             print(f"  letta tramite proxy {p}")
             ULTIMO_ERRORE = ""
-            return r
+            return r, True
         ULTIMO_ERRORE = f"risposta {r.status_code} da {url} (tramite proxy)"
         print(f"  {ULTIMO_ERRORE}")
-        return None  # il sito ha risposto: un rifiuto non si aggira cambiando proxy
-    return None
+        return None, True  # il sito ha risposto: un rifiuto non si aggira cambiando proxy
+    return None, False
 
 
 def get(url: str) -> requests.Response | None:
     """Pagina con risposta 200, altrimenti None; il motivo resta in ULTIMO_ERRORE.
-    403, 404, 410, 429 e 202 (di solito un controllo anti-bot) non si ritentano e non passano dal proxy;
-    un timeout si ritenta una volta. Se il sito non risponde (rete o errore 5xx) si prova il proxy di riserva."""
+    Le pagine https passano prima dal proxy di base; se nessun proxy risponde si legge direttamente.
+    403, 404, 410, 429 e 202 (di solito un controllo anti-bot) non si ritentano; un timeout si ritenta una volta."""
     global ULTIMO_ERRORE
+    r, risposto = get_proxy(url)
+    if r is not None or risposto:
+        return r
+    if url.startswith("https://"):
+        print("  nessun proxy ha risposto: lettura diretta")
     timeout = 0
     for n in range(3):
         try:
@@ -126,7 +141,7 @@ def get(url: str) -> requests.Response | None:
             ULTIMO_ERRORE = f"errore {str(e)[:150]}"
             print(f"  {ULTIMO_ERRORE}")
         time.sleep(5 * (n + 1))
-    return get_proxy(url)
+    return None
 
 
 def pulisci(t: str | None) -> str:
