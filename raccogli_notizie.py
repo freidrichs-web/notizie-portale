@@ -51,7 +51,7 @@ PROXY_ELENCHI = [
     "https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&proxy_format=protocolipport"
     "&format=text&country=it&timeout=10000",
 ]
-MAX_PROXY_PER_PAGINA = 8    # proxy nuovi da provare per ogni pagina, prima di passare alla lettura diretta
+MAX_PROXY_PER_PAGINA = 15   # proxy nuovi da provare per ogni pagina, prima di passare alla lettura diretta
 MAX_PROXY_PER_GIRO = 150    # tetto complessivo di tentativi in un giro
 _proxy: dict = {"elenco": None, "buono": None, "provati": 0, "guasti": set()}
 CAMPI = ["id", "data", "trovata", "fonte", "tipo_fonte", "ambito", "titolo", "sommario", "link", "macro",
