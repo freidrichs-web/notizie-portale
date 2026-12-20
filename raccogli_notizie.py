@@ -51,6 +51,13 @@ PROXY_ELENCHI = [
     "https://api.proxyscrape.com/v4/free-proxy-list/get?request=display_proxies&proxy_format=protocolipport"
     "&format=text&country=it&timeout=10000",
 ]
+# Altri elenchi di proxy italiani. Righe ip:porta (proxy http): solproxy e ProxyGenerator (Stable/Italy);
+# JSON con il protocollo: xyzs996.
+PROXY_IT_RIGHE = [
+    "https://raw.githubusercontent.com/solproxy/sol-free-proxy-list/main/countries/IT.txt",
+    "https://raw.githubusercontent.com/proxygenerator1/ProxyGenerator/main/Stable/country/Italy/ALL.txt",
+]
+PROXY_IT_XYZS = "https://cdn.jsdelivr.net/gh/xyzs996/free-proxy-health-list@main/proxies/countries/it/data.json"
 MAX_PROXY_PER_PAGINA = 15   # proxy nuovi da provare per ogni pagina, prima di passare alla lettura diretta
 MAX_PROXY_PER_GIRO = 150    # tetto complessivo di tentativi in un giro
 _proxy: dict = {"elenco": None, "buono": None, "provati": 0, "guasti": set()}
@@ -69,6 +76,19 @@ def elenco_proxy() -> list[str]:
                 elenco += [r.strip() for r in requests.get(fonte, timeout=30).text.split() if "://" in r]
             except requests.RequestException as e:
                 print(f"  elenco proxy non disponibile: {str(e)[:80]}")
+        for fonte in PROXY_IT_RIGHE:
+            try:
+                elenco += [f"http://{r.strip()}" for r in requests.get(fonte, timeout=30).text.split()
+                           if re.fullmatch(r"[\d.]+:\d+", r.strip())]
+            except requests.RequestException as e:
+                print(f"  elenco proxy non disponibile: {str(e)[:80]}")
+        try:
+            schema = {"http": "http", "https": "http", "socks4": "socks4", "socks5": "socks5h"}
+            elenco += [f"{schema[p['protocol']]}://{p['host']}:{p['port']}"
+                       for p in requests.get(PROXY_IT_XYZS, timeout=30).json()
+                       if str(p.get("country", "")).upper() == "IT" and p.get("protocol") in schema]
+        except (requests.RequestException, ValueError, KeyError, TypeError) as e:
+            print(f"  elenco proxy non disponibile: {str(e)[:80]}")
         visti = set()
         _proxy["elenco"] = [u.replace("socks5://", "socks5h://") for u in elenco if not (u in visti or visti.add(u))]
         print(f"  {len(_proxy['elenco'])} proxy italiani nell'elenco")
