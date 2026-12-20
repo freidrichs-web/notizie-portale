@@ -15,7 +15,9 @@
    "salva casa",
    "testo unico dell'edilizia",
    "bonus casa",
-   "bonus ristrutturazioni"
+   "bonus ristrutturazioni",
+   "renovation",
+   "building stock"
   ],
   "Cappotto e isolamento": [
    "cappotto",
@@ -43,7 +45,8 @@
   ],
   "Bonifica amianto": [
    "amianto",
-   "eternit"
+   "eternit",
+   "asbestos"
   ],
   "Parquettisti": [
    "parquet"
@@ -104,7 +107,11 @@
    "sicurezza sul lavoro",
    "sismabonus",
    "norme tecniche per le costruzioni",
-   "ntc"
+   "ntc",
+   "construction products",
+   "construction sector",
+   "workers' safety",
+   "occupational safety"
   ]
  },
  "Impianti": {
@@ -125,7 +132,11 @@
    "comunità energetiche",
    "cer ",
    "autoconsumo",
-   "accumulo"
+   "accumulo",
+   "solar",
+   "photovoltaic",
+   "renewable",
+   "energy communit"
   ],
   "Caldaie e climatizzazione": [
    "caldai",
@@ -137,7 +148,11 @@
    "gas fluorurati",
    "libretto di impianto",
    "impianti termici",
-   "conto termico"
+   "conto termico",
+   "heat pump",
+   "fluorinated gas",
+   "boiler",
+   "heating and cooling"
   ],
   "Allarmi e domotica": [
    "allarm",
@@ -159,7 +174,9 @@
    "colonnin",
    "ricarica dei veicoli",
    "wallbox",
-   "auto elettric"
+   "auto elettric",
+   "charging point",
+   "electric vehicle"
   ],
   "Piscine": [
    "piscin"
@@ -179,7 +196,9 @@
   "Riparazione elettrodomestici": [
    "elettrodomestic",
    "etichetta energetica",
-   "ecodesign"
+   "ecodesign",
+   "energy label",
+   "right to repair"
   ],
   "Trattamento dell'acqua": [
    "addolcitor",
@@ -194,7 +213,10 @@
    "efficienza energetica",
    "prestazione energetica",
    "case green",
-   "epbd"
+   "epbd",
+   "energy performance of buildings",
+   "energy efficiency",
+   "renovation wave"
   ]
  },
  "Infissi e legno": {
@@ -251,7 +273,9 @@
    "derattizzaz",
    "zanzara tigre",
    "blatte",
-   "termiti"
+   "termiti",
+   "biocid",
+   "pest"
   ],
   "Spurghi": [
    "spurgo",
@@ -295,7 +319,9 @@
    "rifiuti",
    "macerie",
    "inerti",
-   "raee"
+   "raee",
+   "waste",
+   "circular economy"
   ]
  },
  "Progettazione e tecnici": {
@@ -376,14 +402,20 @@
    "euribor",
    "mediatori creditizi",
    "oam",
-   "surroga"
+   "surroga",
+   "mortgage",
+   "interest rate",
+   "monetary policy",
+   "credit"
   ],
   "Assicurazioni": [
    "assicuraz",
    "polizz",
    "ivass",
    "catastrofal",
-   "eventi catastrofali"
+   "eventi catastrofali",
+   "insurance",
+   "natural catastrophe"
   ],
   "Amministratori di condominio": [
    "condomin",
@@ -396,7 +428,9 @@
    "cin ",
    "codice identificativo nazionale",
    "airbnb",
-   "turistic"
+   "turistic",
+   "short-term rental",
+   "short-term rentals"
   ],
   "Portierato e vigilanza": [
    "vigilanza",

@@ -199,7 +199,8 @@
    "tipo": "ufficiale",
    "macro_predefinite": [
     "Impianti"
-   ]
+   ],
+   "ambito": "UE"
   },
   "edilportale": {
    "nome": "Edilportale",
@@ -469,6 +470,120 @@
    ],
    "attiva": false,
    "nota": "nessun feed RSS"
+  },
+  "ue_rappresentanza_italia": {
+   "nome": "Commissione europea, Rappresentanza in Italia",
+   "url": "https://italy.representation.ec.europa.eu/notizie-ed-eventi/notizie_it",
+   "tipo": "ufficiale",
+   "ambito": "UE",
+   "macro_predefinite": []
+  },
+  "ue_parlamento": {
+   "nome": "Parlamento europeo, notizie",
+   "url": "https://www.europarl.europa.eu/rss/doc/top-stories/it.xml",
+   "tipo": "ufficiale",
+   "ambito": "UE",
+   "macro_predefinite": []
+  },
+  "ue_consiglio": {
+   "nome": "Consiglio dell'UE, comunicati",
+   "url": "https://www.consilium.europa.eu/it/press/press-releases/",
+   "tipo": "ufficiale",
+   "ambito": "UE",
+   "macro_predefinite": []
+  },
+  "ue_ambiente": {
+   "nome": "Commissione europea, ambiente",
+   "url": "https://environment.ec.europa.eu/news_en",
+   "tipo": "ufficiale",
+   "ambito": "UE",
+   "macro_predefinite": []
+  },
+  "ue_mercato_interno": {
+   "nome": "Commissione europea, mercato interno e prodotti da costruzione",
+   "url": "https://single-market-economy.ec.europa.eu/news_en",
+   "tipo": "ufficiale",
+   "ambito": "UE",
+   "macro_predefinite": [
+    "Edilizia e finiture"
+   ]
+  },
+  "ue_build_up": {
+   "nome": "BUILD UP, portale UE sull'efficienza degli edifici",
+   "url": "https://build-up.ec.europa.eu/en/news-and-events/news",
+   "tipo": "ufficiale",
+   "ambito": "UE",
+   "macro_predefinite": [
+    "Edilizia e finiture",
+    "Impianti"
+   ]
+  },
+  "ue_jrc": {
+   "nome": "Centro comune di ricerca (JRC)",
+   "url": "https://joint-research-centre.ec.europa.eu/jrc-news-and-updates_en",
+   "tipo": "ufficiale",
+   "ambito": "UE",
+   "macro_predefinite": []
+  },
+  "ue_eea": {
+   "nome": "Agenzia europea dell'ambiente",
+   "url": "https://www.eea.europa.eu/en/newsroom/news",
+   "tipo": "ufficiale",
+   "ambito": "UE",
+   "macro_predefinite": []
+  },
+  "ue_osha": {
+   "nome": "EU-OSHA, sicurezza sul lavoro",
+   "url": "https://osha.europa.eu/it/oshnews",
+   "tipo": "ufficiale",
+   "ambito": "UE",
+   "macro_predefinite": [
+    "Edilizia e finiture"
+   ]
+  },
+  "ue_echa": {
+   "nome": "ECHA, sostanze chimiche e biocidi",
+   "url": "https://echa.europa.eu/news",
+   "tipo": "ufficiale",
+   "ambito": "UE",
+   "macro_predefinite": [
+    "Cura della casa"
+   ]
+  },
+  "ue_bce": {
+   "nome": "Banca centrale europea, comunicati",
+   "url": "https://www.ecb.europa.eu/rss/press.html",
+   "tipo": "ufficiale",
+   "ambito": "UE",
+   "macro_predefinite": [
+    "Consulenza e servizi"
+   ]
+  },
+  "ue_eba": {
+   "nome": "EBA, Autorità bancaria europea",
+   "url": "https://www.eba.europa.eu/publications-and-media/press-releases",
+   "tipo": "ufficiale",
+   "ambito": "UE",
+   "macro_predefinite": [
+    "Consulenza e servizi"
+   ]
+  },
+  "ue_eiopa": {
+   "nome": "EIOPA, assicurazioni",
+   "url": "https://www.eiopa.europa.eu/media/news_en",
+   "tipo": "ufficiale",
+   "ambito": "UE",
+   "macro_predefinite": [
+    "Consulenza e servizi"
+   ]
+  },
+  "ue_cen_cenelec": {
+   "nome": "CEN e CENELEC, norme europee (solo titoli)",
+   "url": "https://www.cencenelec.eu/news-events/news/",
+   "tipo": "ufficiale",
+   "ambito": "UE",
+   "macro_predefinite": [],
+   "solo_titoli": true
   }
  }
 }
