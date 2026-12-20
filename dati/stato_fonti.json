@@ -455,9 +455,9 @@
   "ultime_nuove": 0
  },
  "ue_consiglio": {
-  "controllata": "2026-12-20T16:02:49+00:00",
-  "errore": "risposta 403 da https://www.consilium.europa.eu/it/press/press-releases/",
-  "ultimo_errore": "2026-12-20"
+  "controllata": "2026-12-20T16:09:49+00:00",
+  "modo": "feed",
+  "ultime_nuove": 0
  },
  "ue_eba": {
   "controllata": "2026-12-20T14:56:04+00:00",
