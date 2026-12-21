@@ -25,7 +25,7 @@ import time
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urlencode, urljoin, urlparse
 
 import requests
 from lxml import etree
@@ -446,6 +446,52 @@ def leggi_modifiche_norme(testo_csv: str, link_base: str) -> list[dict]:
     return out
 
 
+# Disegni di legge dal portale open data del Senato (dati.senato.it, interrogazione SPARQL): i feed di www.senato.it
+# rispondono 202 (controllo anti-bot) dal 20/12/2026, dati.senato.it risponde normalmente.
+SPARQL_SENATO = "https://dati.senato.it/sparql"
+GIORNI_DDL = 30
+STATI_DDL = {"appr. definit. Legge": "Approvato definitivamente", "appr. def. non pubbl": "Approvato definitivamente",
+             "approvato": "Approvato dal Senato", "appr. con modificaz": "Approvato dal Senato con modifiche"}
+
+
+def url_ddl_senato() -> str:
+    """Interrogazione dei disegni di legge presentati o con uno stato nuovo negli ultimi GIORNI_DDL giorni."""
+    da = (ORA - timedelta(days=GIORNI_DDL)).strftime("%Y-%m-%d")
+    q = ("PREFIX osr: <http://dati.senato.it/osr/> "
+         "SELECT ?id ?legislatura ?titolo ?presentato ?stato ?dataStato ?fase WHERE { "
+         "?d a osr:Ddl ; osr:idDdl ?id ; osr:titolo ?titolo ; osr:dataPresentazione ?presentato ; "
+         "osr:legislatura ?legislatura ; osr:statoDdl ?stato ; osr:dataStatoDdl ?dataStato . "
+         "OPTIONAL { ?d osr:fase ?fase } "
+         f'FILTER(STR(?presentato) >= "{da}" || STR(?dataStato) >= "{da}") }} LIMIT 2000')
+    return SPARQL_SENATO + "?" + urlencode({"query": q, "format": "application/sparql-results+json"})
+
+
+def leggi_ddl_senato(contenuto: bytes) -> list[dict] | None:
+    """Una novità per ogni disegno di legge presentato e una per ogni approvazione (in Senato o definitiva)."""
+    try:
+        righe = json.loads(contenuto)["results"]["bindings"]
+    except (ValueError, KeyError, TypeError):
+        return None
+    da = (ORA - timedelta(days=GIORNI_DDL)).strftime("%Y-%m-%d")
+    out, visti = [], set()
+    for b in righe:
+        v = {k: x["value"] for k, x in b.items()}
+        scheda = f"https://www.senato.it/leg/{v['legislatura']}/BGT/Schede/Ddliter/{v['id']}.htm"
+        titolo = pulisci(v["titolo"])
+        fase = f" ({v['fase']})" if v.get("fase") else ""
+        eventi = []
+        if v["presentato"][:10] >= da:
+            eventi.append(("presentato", f"Disegno di legge presentato{fase}: {titolo}", v["presentato"][:10]))
+        if v["stato"] in STATI_DDL and v["dataStato"][:10] >= da:
+            eventi.append((v["stato"], f"{STATI_DDL[v['stato']]}{fase}: {titolo}", v["dataStato"][:10]))
+        for chiave, testo, data in eventi:
+            link = f"{scheda}#{re.sub(r'[^a-z]+', '-', chiave.lower()).strip('-')}"
+            if link not in visti:
+                visti.add(link)
+                out.append({"titolo": testo, "data": data, "link": link, "sommario": ""})
+    return out
+
+
 def predefinite(f: dict, cat: dict) -> tuple[list[str], list[str]]:
     """Macro-categorie e specializzazioni da dare sempre alle novità della fonte (associazioni di un solo mestiere):
     'macro_predefinite' e 'specializzazioni_predefinite' di fonti.json; ogni specializzazione porta la sua macro."""
@@ -586,6 +632,13 @@ def main() -> int:
         if feed and f.get("tipo") != "norme":  # feed già trovato: si legge quello, senza passare dalla home
             rf = get(feed)
             voci = leggi_feed(rf.content, feed) if rf is not None else None
+        if f.get("sparql") == "senato_ddl":
+            r = get(url_ddl_senato())
+            voci = leggi_ddl_senato(r.content) if r is not None else None
+            if voci is None:
+                segna_errore(st)
+                continue
+            modo = "sparql"
         if voci is None:
             r = get(f["url"])
             if r is not None and f.get("segui_link"):

@@ -1034,6 +1034,16 @@
    "ambito": "IT",
    "nota": "risposta 202 (controllo anti-bot) anche dal feed RSS ufficiale (20/12/2026)"
   },
+  "senato_ddl": {
+   "nome": "Senato, disegni di legge",
+   "url": "https://dati.senato.it/sparql",
+   "tipo": "ufficiale",
+   "macro_predefinite": [],
+   "sparql": "senato_ddl",
+   "solo_con_categoria": true,
+   "ambito": "IT",
+   "nota": "dati.senato.it (open data, SPARQL): disegni di legge presentati e approvati negli ultimi 30 giorni; si tengono solo quelli che toccano una categoria. I feed di www.senato.it rispondono 202 dal 20/12/2026"
+  },
   "anfus": {
    "nome": "ANFUS, fumisti e spazzacamini",
    "url": "https://anfus.org/",
