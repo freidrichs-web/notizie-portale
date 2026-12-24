@@ -53,6 +53,9 @@ ULTIMO_ERRORE = ""
 DOMINI_PROXY = ("anci.it", "vigilfuoco.it", "gse.it", "organismo-am.it", "consiglionazionaleforense.it", "senato.it",
                 "echa.europa.eu", "consilium.europa.eu", "notariato.it", "cassageometri.it", "ania.it", "cna.it",
                 "scenari-immobiliari.it", "tecnocasagroup.it", "idealista.it", "immobiliare.it")
+# sottodomini dei siti di DOMINI_PROXY che si leggono direttamente: gli open data del Senato rispondono a tutti,
+# ma rifiutano (403) gli indirizzi dei proxy pubblici
+SENZA_PROXY = ("dati.senato.it",)
 
 
 def usa_proxy(url: str) -> bool:
@@ -60,6 +63,8 @@ def usa_proxy(url: str) -> bool:
     if not url.startswith("https://"):
         return False
     host = (urlparse(url).hostname or "").lower()
+    if any(host == d or host.endswith("." + d) for d in SENZA_PROXY):
+        return False
     return any(host == d or host.endswith("." + d) for d in DOMINI_PROXY)
 
 
