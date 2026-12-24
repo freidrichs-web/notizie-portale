@@ -184,16 +184,16 @@
   },
   "notariato": {
    "nome": "Consiglio Nazionale del Notariato",
-   "url": "https://notariato.it/it/notizie/",
+   "url": "https://www.notariato.it/it/archivio-news/",
    "tipo": "ufficiale",
    "macro_predefinite": [
     "Consulenza e servizi"
    ],
    "ambito": "IT",
-   "nota": "il certificato https del sito non si verifica (20/12/2026): finché non lo correggono la lettura fallisce (non si disattiva la verifica)",
    "specializzazioni_predefinite": [
     "Notai"
-   ]
+   ],
+   "filtro_link": "/it/news/"
   },
   "ingegneri": {
    "nome": "Consiglio Nazionale degli Ingegneri",

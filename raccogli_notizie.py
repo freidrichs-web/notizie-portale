@@ -667,8 +667,10 @@ def main() -> int:
             if feed:
                 rf = get(feed)
                 voci = leggi_feed(rf.content, feed) if rf is not None else None
-                if voci is not None:
+                if voci:
                     st["feed"] = feed
+                else:  # un feed trovato ma vuoto (come quello del Notariato) non vale: si legge la pagina
+                    voci = None
         if voci is None:
             # senza feed basta la pagina o l'archivio delle notizie: le novità servono solo come spunto
             voci, modo = [], "pagina"
