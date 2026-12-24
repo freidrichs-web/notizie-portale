@@ -50,9 +50,11 @@ ULTIMO_ERRORE = ""
 # 429...) non si aggira cambiando proxy né leggendo direttamente: un sito che rifiuta le letture automatiche resta
 # escluso. Solo indirizzi https, con verifica del certificato: il proxy fa da tunnel cifrato e non può leggere né
 # cambiare le pagine.
-DOMINI_PROXY = ("anci.it", "vigilfuoco.it", "gse.it", "organismo-am.it", "consiglionazionaleforense.it", "senato.it",
-                "echa.europa.eu", "consilium.europa.eu", "notariato.it", "cassageometri.it", "ania.it", "cna.it",
-                "scenari-immobiliari.it", "tecnocasagroup.it", "idealista.it", "immobiliare.it")
+# (24/12/2026: provati tutti anche direttamente; tolti CNF, Notariato, Consiglio UE e Tecnocasa, che rispondono senza
+# proxy, e il CNF rifiutava proprio i proxy)
+DOMINI_PROXY = ("anci.it", "vigilfuoco.it", "gse.it", "organismo-am.it", "senato.it",
+                "echa.europa.eu", "cassageometri.it", "ania.it", "cna.it",
+                "scenari-immobiliari.it", "idealista.it", "immobiliare.it")
 # sottodomini dei siti di DOMINI_PROXY che si leggono direttamente: gli open data del Senato rispondono a tutti,
 # ma rifiutano (403) gli indirizzi dei proxy pubblici
 SENZA_PROXY = ("dati.senato.it",)
